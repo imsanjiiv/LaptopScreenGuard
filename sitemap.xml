@@ -15,5 +15,17 @@
     <image:image>
       <image:loc>https://imsanjiiv.github.io/assets/images/sanjeev-it-engineer.png</image:loc>
     </image:image>
+      <image:image>
+      <image:loc>https://laptopscreenguard.vercel.app/assets/edition-phone-only.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://laptopscreenguard.vercel.app/assets/edition-phone-shutter.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://laptopscreenguard.vercel.app/assets/edition-phone-shutter-cover.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://laptopscreenguard.vercel.app/assets/edition-face-only.svg</image:loc>
+    </image:image>
   </url>
 </urlset>

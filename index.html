@@ -1618,6 +1618,23 @@
       .creator-socials .btn-circle:hover { transform: none; }
     }
 
+    /* Detailed edition gallery */
+    #downloads .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    #downloads .edition-card { padding: 24px; min-height: 0; }
+    .edition-image { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 22px; background: #edf3f8; }
+    .edition-number { color: var(--orange-dark); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+    .edition-card p.edition-best { margin-bottom: 16px; }
+    .edition-checks { padding: 0; margin: 0 0 20px; list-style: none; color: var(--ink); font-size: 14px; line-height: 1.6; }
+    .edition-checks li { padding: 5px 0 5px 22px; position: relative; }
+    .edition-checks li::before { content: "✓"; color: var(--blue); font-weight: 700; position: absolute; left: 0; }
+    .edition-comparison { margin-top: 28px; padding: 24px; background: #fff; border-radius: 24px; }
+    .edition-comparison h3 { margin: 0 0 16px; font-size: 23px; letter-spacing: -.5px; }
+    .edition-table-scroll { overflow-x: auto; }
+    .edition-comparison table { width: 100%; border-collapse: collapse; min-width: 660px; font-size: 13px; text-align: left; }
+    .edition-comparison th, .edition-comparison td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .edition-comparison thead th { color: var(--navy); background: var(--surface); }
+    .edition-comparison p { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
+    @media (max-width: 680px) { #downloads .cards { grid-template-columns: 1fr; } #downloads .edition-card, .edition-comparison { padding: 18px; } }
   </style>
 </head>
 
@@ -1911,126 +1928,59 @@
         </div>
 
         <div class="cards">
-          <article class="card">
-            <div class="symbol" aria-hidden="true">
-              <svg
-                viewBox="0 0 32 32"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              >
-                <rect x="9" y="3" width="14" height="26" rx="3"/>
-                <path d="M13 7h6M14 25h4"/>
-              </svg>
-            </div>
-
+          <article class="card edition-card">
+            <img class="edition-image" src="assets/edition-phone-only.svg" width="640" height="400" alt="Phone Only: Phone detected activates the laptop privacy overlay" loading="lazy" decoding="async">
+            <span class="edition-number">Edition 01</span>
             <h3>Phone Only</h3>
-
-            <p>
-              Shows a black overlay when a mobile phone is
-              detected in your webcam’s view.
-            </p>
-
-            <a
-              class="download"
-              href="downloads/LaptopScreenGuard-01-Phone-Only.zip"
-              download
-            >
-              Download Phone Only
-            </a>
+            <p>When a mobile phone enters the webcam’s field of view, the app displays a black privacy overlay. Remove the phone from view to restore your workspace when the trigger clears.</p>
+            <p class="edition-best"><strong>Best for:</strong> For desks where you want phone-triggered privacy without camera-obstruction checks.</p>
+            <ul class="edition-checks"><li>Mobile phone detection</li><li>Automatic overlay recovery</li><li>PIN-protected Pause and Exit</li></ul>
+            <a class="download" href="downloads/LaptopScreenGuard-01-Phone-Only.zip" download>Download Phone Only</a>
           </article>
 
-          <article class="card">
-            <div class="symbol" aria-hidden="true">
-              <svg
-                viewBox="0 0 32 32"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              >
-                <rect x="4" y="8" width="24" height="17" rx="4"/>
-                <circle cx="16" cy="16.5" r="5"/>
-                <path d="m6 4 20 24"/>
-              </svg>
-            </div>
-
+          <article class="card edition-card">
+            <img class="edition-image" src="assets/edition-phone-shutter.svg" width="640" height="400" alt="Phone + Shutter: Phone or shutter-like feed activates the laptop privacy overlay" loading="lazy" decoding="async">
+            <span class="edition-number">Edition 02</span>
             <h3>Phone + Shutter</h3>
-
-            <p>
-              Adds checks for a dark, uniform or missing webcam
-              feed, including shutter-like changes.
-            </p>
-
-            <a
-              class="download"
-              href="downloads/LaptopScreenGuard-02-Phone-and-Shutter.zip"
-              download
-            >
-              Download Phone + Shutter
-            </a>
+            <p>Combines phone detection with checks for a dark, uniform or unavailable webcam feed. Closing a physical shutter may activate the overlay. Reopen it and clear the phone trigger to restore visibility.</p>
+            <p class="edition-best"><strong>Best for:</strong> For laptops with a built-in webcam privacy shutter.</p>
+            <ul class="edition-checks"><li>Mobile phone detection</li><li>Dark or unavailable camera feed</li><li>PIN-protected Pause and Exit</li></ul>
+            <a class="download" href="downloads/LaptopScreenGuard-02-Phone-and-Shutter.zip" download>Download Phone + Shutter</a>
           </article>
 
-          <article class="card">
-            <div class="symbol" aria-hidden="true">
-              <svg
-                viewBox="0 0 32 32"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              >
-                <path d="m16 3 11 5v8c0 7-5 11-11 14C10 27 5 23 5 16V8Z"/>
-                <path d="m11 16 3 3 7-7"/>
-              </svg>
-            </div>
-
-            <h3>Phone + Cover</h3>
-
-            <p>
-              Includes phone and shutter checks, plus blurred,
-              low-detail images from a close lens cover.
-            </p>
-
-            <a
-              class="download"
-              href="downloads/LaptopScreenGuard-03-Phone-Shutter-and-Cover.zip"
-              download
-            >
-              Download Phone + Cover
-            </a>
+          <article class="card edition-card">
+            <img class="edition-image" src="assets/edition-phone-shutter-cover.svg" width="640" height="400" alt="Phone + Shutter + Cover: Phone, shutter or lens cover activates the laptop privacy overlay" loading="lazy" decoding="async">
+            <span class="edition-number">Edition 03</span>
+            <h3>Phone + Shutter + Cover</h3>
+            <p>Adds low-detail and blur checks to the phone and shutter edition. A close obstruction may activate the overlay even when the camera feed is not completely dark. Clear the obstruction and other active triggers to resume.</p>
+            <p class="edition-best"><strong>Best for:</strong> For users wanting additional camera-obstruction checks.</p>
+            <ul class="edition-checks"><li>Mobile phone and shutter checks</li><li>Blurred or low-detail lens-cover checks</li><li>PIN-protected Pause and Exit</li></ul>
+            <a class="download" href="downloads/LaptopScreenGuard-03-Phone-Shutter-and-Cover.zip" download>Download Phone + Shutter + Cover</a>
           </article>
 
-          <article class="card">
-            <div class="symbol" aria-hidden="true">
-              <svg
-                viewBox="0 0 32 32"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              >
-                <path d="M10 4H5v6m17-6h5v6M5 22v6h5m17-6v6h-5"/>
-                <circle cx="16" cy="13" r="4"/>
-                <path d="M9 24v-2a7 7 0 0 1 14 0v2"/>
-              </svg>
-            </div>
-
+          <article class="card edition-card">
+            <img class="edition-image" src="assets/edition-face-only.svg" width="640" height="400" alt="Face Only: Enrolled face absent activates the laptop privacy overlay" loading="lazy" decoding="async">
+            <span class="edition-number">Edition 04</span>
             <h3>Face Only</h3>
-
-            <p>
-              Hides the display after about two seconds without
-              a match to your enrolled face. Return alone to
-              restore it.
-            </p>
-
-            <a
-              class="download"
-              href="downloads/LaptopScreenGuard-04-Face-Only.zip"
-              download
-            >
-              Download Face Only
-            </a>
+            <p>Enroll your face using the live camera preview. If no enrolled-face match is detected for about two seconds, the overlay hides the display. Return alone and face the camera to restore your workspace.</p>
+            <p class="edition-best"><strong>Best for:</strong> For people who regularly step away from their workstation.</p>
+            <ul class="edition-checks"><li>Local enrolled-face matching</li><li>Live enrollment preview</li><li>Enrollment PIN protects Pause and Exit</li></ul>
+            <a class="download" href="downloads/LaptopScreenGuard-04-Face-Only.zip" download>Download Face Only</a>
           </article>
         </div>
-
+        <div class="edition-comparison">
+          <h3>Compare privacy triggers</h3>
+          <div class="edition-table-scroll" tabindex="0" role="region" aria-label="Edition comparison table">
+            <table><thead><tr><th scope="col">Trigger</th><th scope="col">Phone Only</th><th scope="col">Phone + Shutter</th><th scope="col">Phone + Shutter + Cover</th><th scope="col">Face Only</th></tr></thead><tbody>
+              <tr><th scope="row">Phone in camera view</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+              <tr><th scope="row">Shutter-like / unavailable feed</th><td>No</td><td>Yes</td><td>Yes</td><td>No separate rule</td></tr>
+              <tr><th scope="row">Blur / close lens cover</th><td>No</td><td>No</td><td>Yes</td><td>No separate rule</td></tr>
+              <tr><th scope="row">Enrolled face absent</th><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+              <tr><th scope="row">PIN-protected Pause and Exit</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            </tbody></table>
+          </div>
+          <p>Face Only may still activate if covering the camera prevents a face match. The overlay is visual privacy, not a Windows security boundary; it does not prevent screenshots or screen recording. Illustrations are conceptual, not screenshots of the app.</p>
+        </div>
 
       <div class="shortcut" style="align-items:flex-start; margin-bottom:0;">
         <div>
