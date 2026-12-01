@@ -25,7 +25,7 @@ Automatically hide your workspace when your selected privacy trigger is detected
 
 [![Visit Website](https://img.shields.io/badge/Visit_Website-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://laptopscreenguard.vercel.app/)
 [![Downloads](https://img.shields.io/badge/Download-F47621?style=for-the-badge&logo=github&logoColor=white)](#-choose-your-edition)
-[![Report an Issue](https://img.shields.io/badge/Report_an_Issue-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/isanjiiv/LaptopScreenGuard/issues)
+[![Report an Issue](https://img.shields.io/badge/Report_an_Issue-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/imsanjiiv/LaptopScreenGuard/issues)
 
 </div>
 
@@ -41,7 +41,7 @@ Four standalone editions let you choose the behavior that fits your workspace.
 
 The latest packages include PIN-protected Pause and Exit controls, LaptopScreenGuard branding, and a compact live enrollment preview in Face Only.
 
-**Created by [Sanjeev Kumar](https://isanjiiv.github.io/) — IT Engineer.**
+**Created by [Sanjeev Kumar](https://imsanjiiv.github.io/) — IT Engineer.**
 
 > **Important:** LaptopScreenGuard provides an additional layer of visual privacy. It does not replace Windows account locking or prevent screenshots, screen recording, or all photography. PIN protection applies to application controls; it does not prevent termination through Task Manager or administrator actions.
 
@@ -694,7 +694,7 @@ Include:
 
 Do not upload your PIN, control-PIN file or enrollment file.
 
-[Open an issue](https://github.com/isanjiiv/LaptopScreenGuard/issues)
+[Open an issue](https://github.com/imsanjiiv/LaptopScreenGuard/issues)
 
 ---
 
@@ -703,13 +703,13 @@ Do not upload your PIN, control-PIN file or enrollment file.
 ## 🌐 Explore LaptopScreenGuard
 
 [![Visit Website](https://img.shields.io/badge/Visit_Website-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://laptopscreenguard.vercel.app/)
-[![GitHub Repository](https://img.shields.io/badge/GitHub_Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/isanjiiv/LaptopScreenGuard)
+[![GitHub Repository](https://img.shields.io/badge/GitHub_Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/imsanjiiv/LaptopScreenGuard)
 
 ## 👨‍💻 Meet the Creator
 
-<a href="https://isanjiiv.github.io/">
+<a href="https://imsanjiiv.github.io/">
   <img
-    src="https://isanjiiv.github.io/assets/images/sanjeev-it-engineer.png"
+    src="https://imsanjiiv.github.io/assets/images/sanjeev-it-engineer.png"
     alt="Sanjeev Kumar — IT Engineer and creator of LaptopScreenGuard"
     width="180"
   />
@@ -721,9 +721,9 @@ Do not upload your PIN, control-PIN file or enrollment file.
 
 Building practical tools through Python, automation and computer vision.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://isanjiiv.github.io/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://imsanjiiv.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/isanjiiv/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/isanjiiv)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/imsanjiiv)
 
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/isanjiiv/)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@isanjiiv)
