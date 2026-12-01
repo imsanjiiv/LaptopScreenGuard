@@ -1635,6 +1635,7 @@
     .edition-comparison thead th { color: var(--navy); background: var(--surface); }
     .edition-comparison p { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
     @media (max-width: 680px) { #downloads .cards { grid-template-columns: 1fr; } #downloads .edition-card, .edition-comparison { padding: 18px; } }
+    .edition-demo-note { margin: -12px 0 24px; color: var(--muted); font-size: 14px; line-height: 1.65; }
   </style>
 </head>
 
@@ -1927,9 +1928,10 @@
           </p>
         </div>
 
+        <p class="edition-demo-note">Watch each short animation: see your normal workspace, what makes the screen turn black, and how it becomes visible again. These are illustrated demonstrations; actual detection depends on camera conditions.</p>
         <div class="cards">
           <article class="card edition-card">
-            <img class="edition-image" src="assets/edition-phone-only.svg" width="640" height="400" alt="Phone Only: Phone detected activates the laptop privacy overlay" loading="lazy" decoding="async">
+            <img class="edition-image" src="assets/edition-phone-only.svg" width="640" height="400" alt="Phone Only animated demo: normal workspace, a phone appears, screen turns black, then workspace returns." loading="lazy" decoding="async">
             <span class="edition-number">Edition 01</span>
             <h3>Phone Only</h3>
             <p>Worried someone might take a photo of your confidential work? When your laptop camera detects a mobile phone in front of it, your screen automatically turns black to help keep your work private. Move the phone away and your screen becomes visible again.</p>
@@ -1939,7 +1941,7 @@
           </article>
 
           <article class="card edition-card">
-            <img class="edition-image" src="assets/edition-phone-shutter.svg" width="640" height="400" alt="Phone + Shutter: Phone or shutter-like feed activates the laptop privacy overlay" loading="lazy" decoding="async">
+            <img class="edition-image" src="assets/edition-phone-shutter.svg" width="640" height="400" alt="Phone + Shutter animated demo: normal workspace, camera shutter closes, screen turns black, then workspace returns." loading="lazy" decoding="async">
             <span class="edition-number">Edition 02</span>
             <h3>Phone + Shutter</h3>
             <p>Get all the benefits of Phone Only, with another easy way to hide your screen. Close your laptop’s built-in camera shutter (the small sliding camera cover) to help hide your work. Open it again and move any detected phone out of view to return to work.</p>
@@ -1949,7 +1951,7 @@
           </article>
 
           <article class="card edition-card">
-            <img class="edition-image" src="assets/edition-phone-shutter-cover.svg" width="640" height="400" alt="Phone + Shutter + Cover: Phone, shutter or lens cover activates the laptop privacy overlay" loading="lazy" decoding="async">
+            <img class="edition-image" src="assets/edition-phone-shutter-cover.svg" width="640" height="400" alt="Phone + Shutter + Cover animated demo: normal workspace, a hand covers the camera, screen turns black, then workspace returns." loading="lazy" decoding="async">
             <span class="edition-number">Edition 03</span>
             <h3>Phone + Shutter + Cover</h3>
             <p>Want to hide your work even if your laptop has no built-in camera cover? This edition can also hide your screen when you cover the webcam with your finger, hand or another object close to the lens. It includes phone and shutter protection too. Uncover the camera and remove any detected phone to return to work.</p>
@@ -1959,7 +1961,7 @@
           </article>
 
           <article class="card edition-card">
-            <img class="edition-image" src="assets/edition-face-only.svg" width="640" height="400" alt="Face Only: You step away or your face is not recognized activates the laptop privacy overlay" loading="lazy" decoding="async">
+            <img class="edition-image" src="assets/edition-face-only.svg" width="640" height="400" alt="Face Only animated demo: normal workspace, you leave your desk, screen turns black, then workspace returns." loading="lazy" decoding="async">
             <span class="edition-number">Edition 04</span>
             <h3>Face Only</h3>
             <p>Need to leave your desk for a moment? Register your face once using your laptop camera. When you step away or your face is no longer recognized for about two seconds, your screen automatically turns black. Return alone and look at the camera to see your work again.</p>
