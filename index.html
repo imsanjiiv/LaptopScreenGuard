@@ -1635,6 +1635,42 @@
     .edition-comparison thead th { color: var(--navy); background: var(--surface); }
     .edition-comparison p { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
     @media (max-width: 680px) { #downloads .cards { grid-template-columns: 1fr; } #downloads .edition-card, .edition-comparison { padding: 18px; } }
+    /* Product trust, everyday use and download refinements */
+    .trust-strip { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 20px; max-width:860px; padding:0; margin:24px auto 0; list-style:none; color:var(--muted); font-size:13px; }
+    .trust-strip li { display:inline-flex; align-items:center; gap:7px; }
+    .trust-strip i { color:var(--blue); }
+    .use-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+    .use-card { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:24px; }
+    .use-icon { display:grid; width:48px; height:48px; place-items:center; border-radius:15px; background:#fff; color:var(--blue); font-size:21px; }
+    .use-card h3 { margin:18px 0 8px; font-size:20px; letter-spacing:-.5px; }
+    .use-card p,.privacy-wrap p { color:var(--muted); line-height:1.7; font-size:14px; margin:0; }
+    .privacy-section { background:var(--surface); }
+    .privacy-wrap { display:grid; grid-template-columns: .85fr 1.15fr; gap:52px; align-items:start; }
+    .privacy-wrap h2 { margin:16px 0 20px; }
+    .privacy-details ul { margin:0; padding:0; list-style:none; display:grid; gap:20px; }
+    .privacy-details li { display:flex; gap:15px; align-items:flex-start; }
+    .privacy-details li i { color:var(--blue); width:24px; text-align:center; padding-top:4px; font-size:19px; flex:none; }
+    .privacy-details strong { display:block; margin-bottom:4px; }
+    .privacy-note { border:1px solid var(--border); background:#fff; border-radius:16px; padding:16px; margin-top:24px; font-size:13px; line-height:1.65; color:var(--muted); }
+    .requirements { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:24px; }
+    .requirements h3 { margin:0 0 18px; font-size:23px; }
+    .requirements-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+    .requirements-grid div { display:grid; gap:6px; align-content:start; }
+    .requirements-grid i { color:var(--blue); font-size:20px; }
+    .requirements-grid span,.requirements p { color:var(--muted); font-size:13px; line-height:1.65; }
+    .requirements-grid a { text-decoration:underline; color:var(--blue); }
+    .requirements p { margin:20px 0 0; }
+    #downloads .edition-card .download { justify-content:center; gap:9px; padding:12px 16px; background:var(--navy); color:#fff; border-radius:14px; text-align:center; text-decoration:none; }
+    #downloads .edition-card .download:hover { background:#164575; }
+    .download-note { font-size:12px; color:var(--muted); text-align:center; margin-top:8px; }
+    .cta { background:var(--navy); color:#fff; }
+    .cta p { color:#d4e1ef; }
+    .cta .pill.orange { background:#fff; color:var(--navy); }
+    .cta .pill.orange:hover { background:#edf3f8; }
+    .cta p.cta-note { margin:18px 0 0; font-size:13px; }
+    .back-top { white-space:nowrap; }
+    @media(max-width:900px) { .use-grid,.requirements-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .privacy-wrap { gap:28px; } }
+    @media(max-width:680px) { .privacy-wrap,.use-grid { grid-template-columns:1fr; } .trust-strip { gap:8px 14px; } .requirements { padding:18px; } .requirements-grid { gap:16px; } }
   </style>
 </head>
 
@@ -1701,6 +1737,14 @@
       <p class="compat">
         Windows 10 / 11 x64 · Python 3.12 · PIN-protected controls · Preview build
       </p>
+
+      <ul class="trust-strip" aria-label="Download and privacy highlights">
+        <li><i class="fa-solid fa-download" aria-hidden="true"></i> Free download</li>
+        <li><i class="fa-solid fa-wifi" aria-hidden="true"></i> Offline after setup</li>
+        <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Local camera processing</li>
+        <li><i class="fa-solid fa-lock" aria-hidden="true"></i> PIN-protected controls</li>
+        <li><i class="fa-solid fa-laptop" aria-hidden="true"></i> Windows 10 &amp; 11</li>
+      </ul>
 
       <div class="product">
         <img
@@ -1933,7 +1977,8 @@
             <h3>Phone Only</h3>
             <p>When your laptop camera detects a mobile phone in front of it, your screen automatically turns black to help protect confidential office documents, emails and personal information from unwanted phone photography. Move the phone away and your screen becomes visible again.</p>
             <ul class="edition-checks"><li>Hides your work when a phone is detected</li><li>Restores your screen when the phone is out of view</li><li>PIN-protected Pause and Exit</li></ul>
-            <a class="download" href="downloads/LaptopScreenGuard-01-Phone-Only.zip" download>Download Phone Only</a>
+            <a class="download" href="downloads/LaptopScreenGuard-01-Phone-Only.zip" download><i class="fa-solid fa-download" aria-hidden="true"></i> <span>Download Phone Only</span></a>
+            <span class="download-note">Free download · ZIP package</span>
           </article>
 
           <article class="card edition-card">
@@ -1942,7 +1987,8 @@
             <h3>Phone + Shutter</h3>
             <p>Get all the benefits of Phone Only, plus a quick way to hide confidential work by closing your laptop’s built-in camera shutter (the small sliding camera cover). Open it again and move any detected phone out of view to return to work.</p>
             <ul class="edition-checks"><li>Hides your work when a phone is detected</li><li>Can hide your screen when the camera shutter is closed or the camera stops showing a picture</li><li>PIN-protected Pause and Exit</li></ul>
-            <a class="download" href="downloads/LaptopScreenGuard-02-Phone-and-Shutter.zip" download>Download Phone + Shutter</a>
+            <a class="download" href="downloads/LaptopScreenGuard-02-Phone-and-Shutter.zip" download><i class="fa-solid fa-download" aria-hidden="true"></i> <span>Download Phone + Shutter</span></a>
+            <span class="download-note">Free download · ZIP package</span>
           </article>
 
           <article class="card edition-card">
@@ -1951,7 +1997,8 @@
             <h3>Phone + Shutter + Cover</h3>
             <p>Enjoy extra privacy in shared offices, even if your laptop has no built-in camera shutter. This edition includes phone and shutter detection and can also hide your screen when you cover the webcam with your finger, hand or another object close to the lens. Uncover the camera and remove any detected phone to return to work.</p>
             <ul class="edition-checks"><li>All Phone + Shutter features</li><li>Can hide your screen when you cover the camera by hand</li><li>PIN-protected Pause and Exit</li></ul>
-            <a class="download" href="downloads/LaptopScreenGuard-03-Phone-Shutter-and-Cover.zip" download>Download Phone + Shutter + Cover</a>
+            <a class="download" href="downloads/LaptopScreenGuard-03-Phone-Shutter-and-Cover.zip" download><i class="fa-solid fa-download" aria-hidden="true"></i> <span>Download Phone + Shutter + Cover</span></a>
+            <span class="download-note">Free download · ZIP package</span>
           </article>
 
           <article class="card edition-card">
@@ -1960,7 +2007,8 @@
             <h3>Face Only</h3>
             <p>Keep your confidential work out of sight during short breaks. Register your face once using your laptop camera. When you step away or your face is no longer recognized for about two seconds, your screen automatically turns black. Return alone and look at the camera to see your work again.</p>
             <ul class="edition-checks"><li>Hides your screen when your face is not recognized</li><li>Easy face registration using a live camera preview</li><li>Your PIN protects Pause and Exit</li></ul>
-            <a class="download" href="downloads/LaptopScreenGuard-04-Face-Only.zip" download>Download Face Only</a>
+            <a class="download" href="downloads/LaptopScreenGuard-04-Face-Only.zip" download><i class="fa-solid fa-download" aria-hidden="true"></i> <span>Download Face Only</span></a>
+            <span class="download-note">Free download · ZIP package</span>
           </article>
         </div>
         <div class="edition-comparison">
@@ -1995,6 +2043,31 @@
       </div>
     </section>
 
+    <section class="wrap use-cases" id="use-cases" aria-labelledby="use-cases-title">
+      <div class="section-head"><h2 id="use-cases-title">Privacy wherever<br><span>you work.</span></h2><p>Everyday situations. One extra layer of visual privacy.</p></div>
+      <div class="use-grid">
+        <article class="use-card"><span class="use-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><h3>At the office</h3><p>Help keep confidential emails, spreadsheets and documents out of sight when a phone is detected.</p></article>
+        <article class="use-card"><span class="use-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span><h3>In shared spaces</h3><p>Choose a phone or camera-cover edition for extra visual privacy around other people.</p></article>
+        <article class="use-card"><span class="use-icon"><i class="fa-solid fa-house-laptop" aria-hidden="true"></i></span><h3>Working from home</h3><p>Use a quick camera-cover action to hide personal or work information when needed.</p></article>
+        <article class="use-card"><span class="use-icon"><i class="fa-solid fa-plane" aria-hidden="true"></i></span><h3>While travelling</h3><p>Add visual privacy in public workspaces, while continuing to use Windows locking when leaving your device.</p></article>
+      </div>
+    </section>
+
+    <section class="privacy-section" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap privacy-wrap">
+        <div><div class="eyebrow">Privacy by design</div><h2 id="privacy-title">Your camera.<br>Your device.<br><span>Your control.</span></h2><p>Know what happens to your camera data before you install.</p></div>
+        <div class="privacy-details">
+          <ul>
+            <li><i class="fa-solid fa-laptop" aria-hidden="true"></i> <div><strong>Local processing</strong><p>Webcam monitoring runs on your laptop after setup; the app does not save webcam photos.</p></div></li>
+            <li><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <div><strong>Face data stays local</strong><p>Face Only stores a face embedding and a salted PIN hash on the device.</p></div></li>
+            <li><i class="fa-solid fa-lock" aria-hidden="true"></i> <div><strong>PIN-protected controls</strong><p>Pause and Exit require your app PIN. Resume does not require a PIN.</p></div></li>
+            <li><i class="fa-solid fa-wifi" aria-hidden="true"></i> <div><strong>Offline monitoring</strong><p>Internet is needed to download dependencies and models during installation, not for normal monitoring after setup.</p></div></li>
+          </ul>
+          <aside class="privacy-note"><strong>Good to know:</strong> This preview adds a visual privacy overlay, not a Windows security boundary. It cannot prevent all photography, screenshots or recording. Face matching can be fooled; use Windows + L to secure your session.</aside>
+        </div>
+      </div>
+    </section>
+
     <section
       class="wrap"
       id="setup"
@@ -2014,6 +2087,17 @@
         >
           Read the full setup guide
         </a>
+      </div>
+
+      <div class="requirements" aria-labelledby="requirements-title">
+        <h3 id="requirements-title">Before you download</h3>
+        <div class="requirements-grid">
+          <div><i class="fa-solid fa-desktop" aria-hidden="true"></i> <strong>Windows 10 or 11</strong><span>64-bit Windows account</span></div>
+          <div><i class="fa-solid fa-code" aria-hidden="true"></i> <strong>Python 3.12 x64</strong><span><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">Get Python</a> and enable PATH during installation</span></div>
+          <div><i class="fa-solid fa-camera" aria-hidden="true"></i> <strong>Working webcam</strong><span>Allow camera access; close other webcam privacy apps</span></div>
+          <div><i class="fa-solid fa-globe" aria-hidden="true"></i> <strong>Internet for setup</strong><span>Required for packages and detection models</span></div>
+        </div>
+        <p>Install only one edition per Windows account. Test detection and input recovery on your laptop before relying on it.</p>
       </div>
 
       <div class="steps">
@@ -2254,15 +2338,15 @@
 
     <section class="cta" aria-labelledby="cta-title">
       <h2 id="cta-title">
-        A little privacy.<br>
-        A little peace of mind.
+        Your work deserves privacy.
       </h2>
 
-      <p>Choose the edition that fits your workspace.</p>
+      <p>Take control of what others can see. Choose your privacy edition and experience LaptopScreenGuard today.</p>
 
       <a class="pill orange" href="#downloads">
-        Download LaptopScreenGuard
+        Get LaptopScreenGuard — Free
       </a>
+      <p class="cta-note">Built for Windows. Designed for everyday privacy.</p>
     </section>
   </main>
 
@@ -2289,6 +2373,7 @@
         Setup guide
       </a>
     </span>
+    <a class="back-top" href="#main-content" aria-label="Back to top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
 
   <script>
