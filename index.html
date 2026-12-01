@@ -1580,6 +1580,34 @@
       #desktop-shortcut {flex-direction:column; align-items:flex-start;}
       #desktop-shortcut .pill {max-width:100%; white-space:normal;}
     }
+    /* Creator social links */
+    .creator-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .creator-socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .creator-socials a:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
   </style>
 </head>
 
@@ -2134,6 +2162,14 @@
           >
             Meet the creator
           </a>
+          <div class="creator-socials" role="group" aria-label="Creator social profiles">
+            <a href="https://github.com/imsanjiiv" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/imsanjiiv/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.instagram.com/imsanjiiv/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.youtube.com/@imsanjiiv" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://x.com/imsanjiiv1" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+            <a href="mailto:sanjeev753304@gmail.com">Email</a>
+          </div>
         </div>
       </div>
     </section>
