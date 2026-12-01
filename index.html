@@ -1581,22 +1581,17 @@
       #desktop-shortcut {flex-direction:column; align-items:flex-start;}
       #desktop-shortcut .pill {max-width:100%; white-space:normal;}
     }
-    /* Portfolio-style circular social icons in the footer */
-    footer {
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .footer-socials {
+    /* Portfolio-style circular social icons in the creator section */
+.creator-socials {
       display: flex;
-      flex: 0 0 100%;
       flex-wrap: wrap;
-      justify-content: center;
+      justify-content: flex-start;
+      margin-top: 18px;
       align-items: center;
       gap: 12px;
     }
 
-    .footer-socials .btn-circle {
+    .creator-socials .btn-circle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1612,15 +1607,15 @@
       box-shadow: 0 4px 10px rgba(0,0,0,0.02);
     }
 
-    .footer-socials .btn-circle:hover {
+    .creator-socials .btn-circle:hover {
       background: #f0f0f0;
       color: var(--ink);
       transform: translateY(-2px);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .footer-socials .btn-circle { transition: none; }
-      .footer-socials .btn-circle:hover { transform: none; }
+      .creator-socials .btn-circle { transition: none; }
+      .creator-socials .btn-circle:hover { transform: none; }
     }
 
   </style>
@@ -2177,6 +2172,14 @@
           >
             Meet the creator
           </a>
+          <div class="creator-socials" role="group" aria-label="Social media links">
+            <a href="https://www.linkedin.com/in/imsanjiiv/" target="_blank" rel="noopener noreferrer" class="btn-circle light" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://github.com/imsanjiiv" target="_blank" rel="noopener noreferrer" class="btn-circle light" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/imsanjiiv/" target="_blank" rel="noopener noreferrer" class="btn-circle light" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.youtube.com/@imsanjiiv" target="_blank" rel="noopener noreferrer" class="btn-circle light" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            <a href="https://x.com/imsanjiiv1" target="_blank" rel="noopener noreferrer" class="btn-circle light" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="mailto:sanjeev753304@gmail.com" class="btn-circle light" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+          </div>
         </div>
       </div>
     </section>
@@ -2319,14 +2322,6 @@
   </main>
 
   <footer>
-    <div class="footer-socials" role="group" aria-label="Social media links">
-      <a href="https://www.linkedin.com/in/imsanjiiv/" target="_blank" rel="noopener noreferrer" class="btn-circle light" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-      <a href="https://github.com/imsanjiiv" target="_blank" rel="noopener noreferrer" class="btn-circle light" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-      <a href="https://www.instagram.com/imsanjiiv/" target="_blank" rel="noopener noreferrer" class="btn-circle light" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-      <a href="https://www.youtube.com/@imsanjiiv" target="_blank" rel="noopener noreferrer" class="btn-circle light" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-      <a href="https://x.com/imsanjiiv1" target="_blank" rel="noopener noreferrer" class="btn-circle light" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-      <a href="mailto:sanjeev753304@gmail.com" class="btn-circle light" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
-    </div>
     <span>
       © <span id="year">2026</span> LaptopScreenGuard · Created by
       <a href="https://imsanjiiv.github.io/">Sanjeev Kumar</a>
