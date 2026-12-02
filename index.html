@@ -1675,6 +1675,123 @@
     .back-top { white-space:nowrap; }
     @media(max-width:900px) { .use-grid,.requirements-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .privacy-wrap { gap:28px; } }
     @media(max-width:680px) { .privacy-wrap,.use-grid { grid-template-columns:1fr; } .trust-strip { gap:8px 14px; } .requirements { padding:18px; } .requirements-grid { gap:16px; } }
+
+    /* Small-display and touch layout */
+    .mobile-nav, .table-mobile-hint { display:none; }
+    .edition-table-scroll { max-width:100%; overscroll-behavior-x:contain; }
+    .edition-table-scroll:focus-visible, .mobile-nav summary:focus-visible { outline:3px solid #f47621; outline-offset:3px; }
+    .edition-card, .edition-comparison, .privacy-wrap > *, .requirements-grid > *, .use-grid > *, .creator-copy, .shortcut > * { min-width:0; }
+    .edition-image, .creator-photo, .product img { max-width:100%; height:auto; }
+    @media (max-width: 850px) {
+      html { scroll-padding-top:80px; }
+      .nav { position:relative; gap:10px; padding-inline:16px; height:66px; }
+      .brand { margin-right:auto; min-width:0; font-size:clamp(13px,2.7vw,17px); gap:6px; }
+      .brand img { flex:none; width:34px; height:34px; }
+      .nav .links { flex:none; }
+      .nav .links > a:not(.pill) { display:none; }
+      .nav .pill { padding:10px 14px; white-space:nowrap; }
+      .mobile-nav { display:block; flex:none; position:static; padding:0; border:0; }
+      .mobile-nav summary { display:flex; align-items:center; gap:6px; justify-content:center; min-height:44px; padding:8px 10px; font-size:13px; font-weight:600; border:1px solid var(--border); border-radius:12px; background:#fff; list-style:none; cursor:pointer; }
+      .mobile-nav summary::after { content:none; }
+      .mobile-nav summary::-webkit-details-marker { display:none; }
+      .mobile-nav-panel { position:absolute; z-index:40; top:100%; left:12px; right:12px; padding:8px; background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:0 12px 30px rgba(9,38,71,.14); max-height:calc(100vh - 85px); overflow-y:auto; }
+      .mobile-nav-panel a { display:flex; align-items:center; min-height:48px; padding:10px 14px; border-radius:8px; font-size:15px; }
+      .mobile-nav-panel a:hover, .mobile-nav-panel a:focus-visible { background:var(--surface); }
+      .wrap { padding-block:64px; }
+      .section-head p { max-width:100%; }
+      .table-mobile-hint { display:block; margin:0 0 12px !important; }
+      .edition-table-scroll table { min-width:660px; }
+      .edition-table-scroll th:first-child { position:sticky; left:0; z-index:1; background:#fff; min-width:150px; max-width:175px; overflow-wrap:anywhere; box-shadow:2px 0 3px rgba(9,38,71,.06); }
+      .edition-table-scroll thead th:first-child { background:var(--surface); }
+      .shortcut { flex-wrap:wrap; }
+      .shortcut > div { overflow-wrap:anywhere; }
+      .creator-section,.faq-section { padding-top:32px; }
+    }
+    @media (max-width:680px) {
+      .hero { padding:38px 16px 0; }
+      .hero h1 { font-size:clamp(32px,8.7vw,52px); line-height:1.08; margin:16px 0 20px; }
+      .hero p { font-size:16px; line-height:1.65; }
+      .hero .compat { font-size:12px; line-height:1.65; }
+      .hero .actions { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; max-width:420px; margin-inline:auto; }
+      .hero .actions .pill { min-height:50px; padding:12px 16px; }
+      .hero .actions .link { justify-content:center; }
+      .trust-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; text-align:left; max-width:420px; font-size:12px; }
+      .trust-strip li { align-items:flex-start; }
+      .trust-strip i { flex:none; margin-top:3px; }
+      .product { margin-top:18px; }
+      .product-label { max-width:75%; }
+      .product-label strong { font-size:clamp(10px,3vw,17px); }
+      .product-label span { font-size:clamp(7px,2vw,10px); margin-top:4px; }
+      .wrap { padding:48px 16px; }
+      h2 { font-size:clamp(29px,7.8vw,43px); line-height:1.15; }
+      .section-head { margin-bottom:24px; }
+      .section-head p { margin-top:14px; font-size:15px; line-height:1.65; }
+      .featurebar { grid-template-columns:1fr; gap:16px; }
+      .story { border-radius:20px; }
+      .story-visual { min-height:0; padding:24px 14px 36px; }
+      .scene-stage { max-width:420px; aspect-ratio:1.25; }
+      .scene-badge { bottom:0; right:0; max-width:95%; white-space:normal; font-size:10px; line-height:1.3; }
+      .story-copy { padding:24px 18px; }
+      .story-panel h3 { font-size:clamp(24px,6.8vw,32px); }
+      .story-panel p { font-size:15px; }
+      .story-note { font-size:12px; }
+      #downloads .cards { grid-template-columns:minmax(0,1fr); gap:16px; }
+      #downloads .edition-card { padding:16px; border-radius:20px; }
+      .edition-image { margin-bottom:16px; border-radius:12px; }
+      .card h3 { font-size:22px; }
+      .card p,.edition-checks { font-size:15px; line-height:1.65; }
+      #downloads .edition-card .download { width:100%; min-height:50px; font-size:14px; padding:12px; overflow-wrap:anywhere; }
+      .download-note { font-size:12px; }
+      .edition-comparison { padding:16px; border-radius:20px; }
+      .edition-comparison th,.edition-comparison td { padding:10px 8px; }
+      .edition-comparison p { font-size:13px; }
+      .use-card { padding:20px; border-radius:20px; }
+      .use-card p,.privacy-wrap p { font-size:15px; }
+      .privacy-wrap { grid-template-columns:minmax(0,1fr); gap:24px; }
+      .privacy-note { font-size:14px; overflow-wrap:anywhere; }
+      .requirements-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
+      .requirements-grid div { grid-template-columns:24px minmax(0,1fr); gap:4px 10px; }
+      .requirements-grid div span { grid-column:2; font-size:14px; }
+      .requirements-grid div i { grid-row:1 / span 2; }
+      .steps { grid-template-columns:minmax(0,1fr); gap:14px; margin-top:28px; }
+      .steps p { font-size:15px; line-height:1.7; }
+      .shortcut { flex-direction:column; align-items:stretch; padding:18px; gap:16px; }
+      .shortcut > .pill,.shortcut > .link { width:100%; justify-content:center; text-align:center; white-space:normal; }
+      .keys { flex-wrap:wrap; justify-content:flex-start; gap:5px; }
+      .keys kbd { padding:8px 9px; font-size:12px; }
+      .creator { grid-template-columns:minmax(0,1fr); }
+      .creator-image { padding:20px; }
+      .creator-photo { width:100%; max-width:270px; max-height:none; aspect-ratio:1; object-fit:cover; }
+      .creator-copy { padding:24px 18px; }
+      .creator-socials { gap:8px; }
+      .creator-socials .btn-circle { flex:none; width:44px; height:44px; font-size:17px; }
+      .faq-section { padding-top:32px; }
+      .faq { max-width:100%; padding:0; }
+      .faq summary { min-height:48px; font-size:16px; gap:10px; }
+      .faq details p { overflow-wrap:anywhere; font-size:15px; }
+      .cta { padding:48px 16px; }
+      .cta .pill { width:100%; max-width:420px; min-height:50px; }
+      footer { flex-direction:column; gap:8px; padding:24px 16px; font-size:13px; overflow-wrap:anywhere; }
+      footer a { display:inline-flex; min-height:44px; align-items:center; }
+    }
+    @media (max-width:380px) {
+      .nav { padding-inline:10px; gap:6px; }
+      .brand { font-size:12px; gap:4px; letter-spacing:-.5px; }
+      .brand img { width:27px; height:27px; }
+      .mobile-nav summary { font-size:12px; padding:7px; gap:4px; }
+      .nav .pill { padding:8px 9px; font-size:12px; }
+      .hero,.wrap { padding-inline:12px; }
+      .story-copy,.creator-copy { padding-inline:15px; }
+      .creator-socials { gap:7px; }
+    }
+    @media (hover:none), (pointer:coarse) {
+      .card:hover,.pill:hover,.creator-socials .btn-circle:hover { transform:none; }
+    }
+    @media (max-height:480px) and (orientation:landscape) {
+      .nav { height:56px; }
+      html { scroll-padding-top:66px; }
+      .mobile-nav-panel { max-height:calc(100vh - 66px); }
+    }
   </style>
 </head>
 
@@ -1699,6 +1816,17 @@
         LaptopScreenGuard
       </a>
 
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation menu"><span aria-hidden="true">☰</span> Menu</summary>
+        <div class="mobile-nav-panel">
+          <a href="#experience">How it works</a>
+          <a href="#downloads">Choose your edition</a>
+          <a href="#use-cases">Everyday privacy</a>
+          <a href="#privacy">Privacy &amp; security</a>
+          <a href="#setup">Setup guide</a>
+          <a href="#creator">The creator</a>
+        </div>
+      </details>
       <div class="links">
         <a href="#experience" class="optional">How it works</a>
         <a href="#setup" class="optional">Setup</a>
@@ -2017,7 +2145,7 @@
         </div>
         <div class="edition-comparison">
           <h3>Which edition is right for you?</h3>
-          <div class="edition-table-scroll" tabindex="0" role="region" aria-label="Edition comparison table">
+          <p class="table-mobile-hint">Swipe sideways to compare all four editions.</p><div class="edition-table-scroll" tabindex="0" role="region" aria-label="Edition comparison table">
             <table><thead><tr><th scope="col">Trigger</th><th scope="col">Phone Only</th><th scope="col">Phone + Shutter</th><th scope="col">Phone + Shutter + Cover</th><th scope="col">Face Only</th></tr></thead><tbody>
               <tr><th scope="row">A phone appears in front of the camera</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
               <tr><th scope="row">Camera shutter closed or camera picture unavailable</th><td>No</td><td>Yes</td><td>Yes</td><td>No separate rule</td></tr>
@@ -2353,6 +2481,16 @@
       <p class="cta-note">Built for Windows. Designed for everyday privacy.</p>
     </section>
   </main>
+  <script>
+    (() => {
+      const menu = document.querySelector('.mobile-nav');
+      if (!menu) return;
+      menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+      document.addEventListener('click', event => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+      window.matchMedia('(min-width:851px)').addEventListener('change', event => { if (event.matches) menu.open = false; });
+    })();
+  </script>
 
   <footer>
     <span>
