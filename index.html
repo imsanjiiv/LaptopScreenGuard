@@ -1792,6 +1792,19 @@
       html { scroll-padding-top:66px; }
       .mobile-nav-panel { max-height:calc(100vh - 66px); }
     }
+    /* Slightly more compact typography on phones and small displays */
+    @media (max-width:680px) {
+      .hero h1 { font-size:clamp(30px,8vw,47px); }
+      .hero p { font-size:15px; }
+      h2 { font-size:clamp(27px,7.2vw,39px); }
+      .section-head p,.story-panel p,.card p,.edition-checks,.use-card p,.privacy-wrap p,.steps p,.faq details p { font-size:14px; }
+      .story-panel h3 { font-size:clamp(22px,6.2vw,29px); }
+      .card h3,.steps h3,.requirements h3,.edition-comparison h3 { font-size:21px; }
+      .use-card h3 { font-size:19px; }
+      .creator h2 { font-size:clamp(26px,7.4vw,34px); }
+      .faq summary,.hero .actions .link,.cta p { font-size:15px; }
+      .hero .actions .pill,.cta .pill { font-size:14px; }
+    }
   </style>
 </head>
 
