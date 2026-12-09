@@ -1,11 +1,49 @@
+<div align="center">
+
+<img src="assets/laptop-shield-logo.png" width="96" alt="LaptopScreenGuard logo">
+
 # LaptopScreenGuard
 
-**Webcam screen privacy for Windows — three editions, simple setup.**
-Created by **Sanjeev Kumar**.
+### Your screen. Your space.
 
-[Website](https://laptopscreenguard.vercel.app/) · [Choose an edition](https://laptopscreenguard.vercel.app/#downloads) · [Setup guide](https://laptopscreenguard.vercel.app/#setup)
+**Webcam-triggered screen privacy for Windows.**
 
-LaptopScreenGuard hides your workspace behind a privacy overlay when your selected trigger is detected. It processes webcam frames on your laptop and restores visibility when the trigger clears.
+Automatically hide your workspace when your selected privacy trigger is detected.
+
+[![Windows](https://img.shields.io/badge/Windows_10_/_11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#install-and-start)
+[![Python](https://img.shields.io/badge/Python_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](#install-and-start)
+[![PIN Protection](https://img.shields.io/badge/PIN_Protected_Controls-092647?style=for-the-badge)](#controls-and-local-data)
+[![Status](https://img.shields.io/badge/Preview_Release-F47621?style=for-the-badge)](#limits-and-troubleshooting)
+
+<br>
+
+<a href="https://laptopscreenguard.vercel.app/">
+  <img src="assets/laptop-1040.webp" alt="LaptopScreenGuard — screen privacy for Windows" width="800">
+</a>
+
+[![Visit Website](https://img.shields.io/badge/Visit_Website-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://laptopscreenguard.vercel.app/)
+[![Downloads](https://img.shields.io/badge/Download-F47621?style=for-the-badge&logo=github&logoColor=white)](#choose-your-edition)
+[![Report an Issue](https://img.shields.io/badge/Report_an_Issue-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/imsanjiiv/LaptopScreenGuard/issues)
+
+</div>
+
+---
+
+## About
+
+LaptopScreenGuard covers your workspace with a branded privacy overlay while your selected webcam trigger is active. Choose **Phone & Camera Guard**, **Personal Face Guard**, or **Multi-User Face Guard**. Webcam processing stays on your laptop after setup.
+
+Every edition includes **Install**, **Update** and **Uninstall** controls. Install also starts an already installed app. The face editions include automatic guided enrollment and eyes-close detection.
+
+> A visual privacy overlay complements Windows security. It does not replace Windows + L or prevent screenshots, recording, Task Manager termination or administrator actions.
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-phone-camera.svg" width="260" alt="Phone and Camera Guard"></a><br><strong>01 · Phone &amp; Camera</strong><br>Phone, shutter and lens cover</td>
+<td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-personal-face.svg" width="260" alt="Personal Face Guard"></a><br><strong>02 · Personal Face</strong><br>One face + eyes-close detection</td>
+<td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-multi-user-face.svg" width="260" alt="Multi-User Face Guard"></a><br><strong>03 · Multi-User Face</strong><br>Up to four faces + eyes-close detection</td>
+</tr>
+</table>
 
 ## Choose your edition
 
@@ -42,8 +80,6 @@ Every ZIP has exactly these five top-level items:
 Keep the `app/` folder beside all three CMD files. Run the scripts from the extracted folder, not from inside the ZIP.
 
 ## Automatic face enrollment
-
-![Horizontal enrollment interface; illustrative camera preview, no personal camera data](assets/face-enrollment-preview.png)
 
 The camera preview stays **on the left**, with name/details and controls **on the right**, using the navy and orange design.
 
@@ -109,7 +145,52 @@ Package/data/UI checks are included in CI. Clean Windows install, live webcam be
 
 `src/` contains exactly the three edition folders, each with the same five-item structure as its ZIP. `downloads/` contains the three packages and [SHA-256 checksums](downloads/SHA256SUMS.txt). Run `python tools/package_editions.py` to rebuild downloads after changing source.
 
-## Creator
+## Dependencies and licenses
 
-**Sanjeev Kumar — IT Engineer**
-[Portfolio](https://imsanjiiv.github.io/) · [GitHub](https://github.com/imsanjiiv) · [LinkedIn](https://www.linkedin.com/in/imsanjiiv/) · [Instagram](https://www.instagram.com/imsanjiiv/) · [YouTube](https://www.youtube.com/@imsanjiiv) · [X](https://x.com/imsanjiiv1)
+Dependencies and models retain their own terms: [Ultralytics](https://www.ultralytics.com/license), [OpenCV Zoo](https://github.com/opencv/opencv_zoo), [MediaPipe](https://github.com/google-ai-edge/mediapipe), and [Qt for Python](https://doc.qt.io/qtforpython-6/licenses.html).
+
+## Report an issue
+
+Share your edition, Windows version, laptop model, steps and relevant log messages in [GitHub Issues](https://github.com/imsanjiiv/LaptopScreenGuard/issues). Do not upload PIN files, face profiles or personal camera images.
+
+---
+
+<div align="center">
+
+## 🌐 Explore LaptopScreenGuard
+
+[![Visit Website](https://img.shields.io/badge/Visit_Website-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://laptopscreenguard.vercel.app/)
+[![GitHub Repository](https://img.shields.io/badge/GitHub_Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/imsanjiiv/LaptopScreenGuard)
+
+## 👨‍💻 Meet the Creator
+
+<a href="https://imsanjiiv.github.io/">
+  <img
+    src="https://imsanjiiv.github.io/assets/images/sanjeev-it-engineer.png"
+    alt="Sanjeev Kumar — IT Engineer and creator of LaptopScreenGuard"
+    width="180"
+  />
+</a>
+
+### Sanjeev Kumar
+
+**IT Engineer · System Administration · Networking · Cloud · Cybersecurity**
+
+Building practical tools through Python, automation and computer vision.
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://imsanjiiv.github.io/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/imsanjiiv/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/imsanjiiv)
+
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/imsanjiiv/)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@imsanjiiv)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/imsanjiiv1)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sanjeev753304@gmail.com)
+
+<br>
+
+💬 **Feedback, testing suggestions and contributions are welcome.**
+
+⭐ **Found this useful? Give LaptopScreenGuard a star on GitHub!**
+
+</div>

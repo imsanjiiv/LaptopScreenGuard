@@ -87,12 +87,29 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(schema['@graph'][0]['downloadUrl'], 'https://laptopscreenguard.vercel.app/#downloads')
         self.assertIn('Eyes-close detection in both face editions', schema['@graph'][0]['featureList'])
 
+    def test_readme_matches_current_editions(self):
+        text = (ROOT / 'README.md').read_text()
+        self.assertIn('<div align="center">', text)
+        self.assertIn('Meet the Creator', text)
+        self.assertIn('img.shields.io', text)
+        self.assertNotIn('face-enrollment-preview.png', text)
+        self.assertNotIn('five-editions', text)
+        for edition in EDITIONS:
+            self.assertIn(edition['download'], text)
+        links = re.findall(r'\]\(([^)]+)\)|(?:src|href)="([^"]+)"', text)
+        for match in links:
+            link = next(value for value in match if value)
+            parsed = urllib.parse.urlsplit(link)
+            if parsed.path and not parsed.scheme and not parsed.netloc:
+                self.assertTrue((ROOT / parsed.path).is_file(), link)
+
     def test_site_assets_and_sitemap(self):
         ET.parse(ROOT / 'sitemap.xml')
         for path in (ROOT / 'assets').glob('edition-*-face.svg'):
             ET.parse(path)
             self.assertNotIn('EDITION 05', path.read_text())
-        self.assertTrue((ROOT / 'assets/face-enrollment-preview.png').is_file())
+        self.assertFalse((ROOT / 'assets/face-enrollment-preview.png').exists())
+        self.assertNotIn('enrollment-preview', (ROOT / 'index.html').read_text())
         self.assertNotIn("f'Edition {self.edition", (ROOT / 'src/03-Multi-User-Face-Guard/app/privacy_overlay.py').read_text())
         redirects = json.loads((ROOT / 'vercel.json').read_text())['redirects']
         for rule in redirects:
