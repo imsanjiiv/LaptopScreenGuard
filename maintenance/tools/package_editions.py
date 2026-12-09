@@ -9,7 +9,7 @@ ITEMS = {'Install.cmd', 'Update.cmd', 'Uninstall.cmd', 'README.txt', 'app'}
 
 
 def main():
-    editions = json.loads((ROOT / 'editions.json').read_text(encoding='utf-8'))
+    editions = json.loads((ROOT / 'maintenance/editions.json').read_text(encoding='utf-8'))
     checksums = []
     for edition in editions:
         source = ROOT / 'src' / edition['id']

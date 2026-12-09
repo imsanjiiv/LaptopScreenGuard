@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-EDITIONS = json.loads((ROOT / 'editions.json').read_text(encoding='utf-8'))
+EDITIONS = json.loads((ROOT / 'maintenance/editions.json').read_text(encoding='utf-8'))
 
 
 class Page(HTMLParser):

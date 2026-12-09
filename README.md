@@ -18,7 +18,7 @@ Automatically hide your workspace when your selected privacy trigger is detected
 <br>
 
 <a href="https://laptopscreenguard.vercel.app/">
-  <img src="assets/laptop-1040.webp" alt="LaptopScreenGuard — screen privacy for Windows" width="800">
+  <img src="assets/laptopscreenguard-three-editions.webp" alt="LaptopScreenGuard — three privacy editions, setup steps and local processing" width="100%">
 </a>
 
 [![Visit Website](https://img.shields.io/badge/Visit_Website-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://laptopscreenguard.vercel.app/)
