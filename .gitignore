@@ -22,3 +22,10 @@ owner-face.npz
 # Downloaded detection models
 *.pt
 *.onnx
+
+# App PINs, biometric backups and enrollment temporary downloads
+control-pin.json
+update-backups/
+*.npz
+*.download
+*.setup.tmp

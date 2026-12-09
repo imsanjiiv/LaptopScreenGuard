@@ -8,7 +8,7 @@
 
   <meta
     name="description"
-    content="Explore four LaptopScreenGuard webcam privacy editions for Windows, with PIN-protected Pause and Exit controls and live face enrollment. Created by Sanjeev Kumar."
+    content="Explore five LaptopScreenGuard webcam privacy editions for Windows, with PIN-protected Pause and Exit controls and live face enrollment. Created by Sanjeev Kumar."
   >
   <meta name="author" content="Sanjeev Kumar">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -22,7 +22,7 @@
   >
   <meta
     property="og:description"
-    content="Automatically hide your laptop screen when your chosen privacy trigger is detected. Four free Windows editions with PIN-protected controls."
+    content="Automatically hide your laptop screen when your chosen privacy trigger is detected. Five free Windows editions with PIN-protected controls."
   >
   <meta property="og:image" content="https://laptopscreenguard.vercel.app/assets/lsg-social-preview.jpg">
   <meta property="og:image:secure_url" content="https://laptopscreenguard.vercel.app/assets/lsg-social-preview.jpg">
@@ -90,6 +90,10 @@
       "Phone detection",
       "Shutter and lens-cover checks in selected editions",
       "Enrolled-face monitoring in Face Only",
+      "Edition 5: one required and three optional authorized faces",
+      "Local profile photos and full names",
+      "Single-file setup in Edition 5",
+      "Edition-specific privacy screen messages in all five editions",
       "PIN-protected Pause and Exit",
       "Local webcam processing after setup"
     ],
@@ -1580,7 +1584,7 @@
         transform: none;
       }
     }
-  
+
     @media (max-width: 850px) {
       #desktop-shortcut {flex-direction:column; align-items:flex-start;}
       #desktop-shortcut .pill {max-width:100%; white-space:normal;}
@@ -1805,6 +1809,28 @@
       .faq summary,.hero .actions .link,.cta p { font-size:15px; }
       .hero .actions .pill,.cta .pill { font-size:14px; }
     }
+
+    /* Edition 5 keeps the original cards and visual language. */
+    #downloads .edition-five {grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px;border:1px solid #dce4ed;}
+    #downloads .edition-five .edition-image {height:auto;max-width:100%;margin:0;}
+    .edition-five-body {min-width:0;}
+    .edition-five-note {font-size:14px;line-height:1.65;color:var(--muted,#606b78);margin-top:14px;}
+    .edition5-guide {background:#f2f5f9;border:1px solid #dce4ed;border-radius:24px;padding:28px;margin:24px 0;scroll-margin-top:100px;}
+    .edition5-guide h3 {font-size:clamp(23px,3vw,32px);margin:12px 0;}
+    .edition5-guide p,.edition5-guide li {font-size:16px;line-height:1.75;}
+    .edition5-guide ol {padding-left:22px;margin:14px 0;}
+    .legacy-setup-label {font-size:16px;margin:24px 0;}
+    @media(max-width:680px){#downloads .edition-five{grid-template-columns:1fr;gap:16px}.edition5-guide{padding:20px;border-radius:20px}}
+
+    .screen-previews {margin:34px 0;}
+    .screen-previews h3 {font-size:clamp(24px,3vw,34px);margin:0 0 12px;}
+    .screen-previews>p {font-size:16px;line-height:1.7;}
+    .screen-preview-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0;}
+    .screen-preview-grid figure {margin:0;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #dce4ed;}
+    .screen-preview-grid img {display:block;width:100%;height:auto;}
+    .screen-preview-grid figcaption {padding:16px;display:grid;gap:6px;font-size:14px;line-height:1.5;}
+    .screen-preview-grid figcaption strong {font-size:16px;}
+    @media(max-width:680px){.screen-preview-grid{grid-template-columns:1fr}}
   </style>
 </head>
 
@@ -1871,7 +1897,7 @@
 
       <p>
         Someone points a phone at your laptop? Need to step away?<br>
-        LaptopScreenGuard automatically hides your screen when your chosen privacy trigger is detected. Get back to work when the trigger clears. Choose from four editions and enjoy a little more peace of mind.
+        LaptopScreenGuard automatically hides your screen when your chosen privacy trigger is detected. Get back to work when the trigger clears. Choose from five editions and enjoy a little more peace of mind.
       </p>
 
       <div class="actions">
@@ -1913,7 +1939,7 @@
       </div>
 
       <div>
-        <b>Four ways to guard.</b>
+        <b>Five ways to guard.</b>
         Choose the trigger you need.
       </div>
 
@@ -2109,9 +2135,7 @@
           </h2>
 
           <p>
-            Four standalone editions with PIN-protected controls. Each ZIP includes
-            the app, PIN-control module, logo, installer, removal script
-            and a step-by-step guide.
+            Five editions with PIN-protected controls. Keep the original four ZIP editions, or choose Edition 5 for a single setup file, 1–4 authorized faces, profile photos and a protected-screen message.
           </p>
         </div>
 
@@ -2155,21 +2179,43 @@
             <a class="download" href="downloads/LaptopScreenGuard-04-Face-Only.zip" download><i class="fa-solid fa-download" aria-hidden="true"></i> <span>Download Face Only</span></a>
             <span class="download-note">Free download · ZIP package</span>
           </article>
+
+          <article class="card edition-card edition-five" id="edition-5">
+            <img class="edition-image" src="assets/edition-face-multi-user.svg" width="804" height="372" alt="Edition 5 Face Only Multi-User: one required face and three optional authorized profiles" loading="lazy" decoding="async">
+            <div class="edition-five-body">
+              <span class="edition-number">Edition 05 · New preview</span>
+              <h3>Face Only Multi-User</h3>
+              <p>Show your work to the people you choose. Keep one registered face or add up to three more. Your screen stays visible when any registered person is recognized—even when someone else is beside them. When no registered person is recognized for about two seconds, a branded privacy message covers the workspace.</p>
+              <ul class="edition-checks"><li>1 required face + 3 optional faces</li><li>Photo and full name for every new profile</li><li>PIN-protected Add, Replace and Remove</li><li>One setup file checks Python, installs and starts the app</li></ul>
+              <a class="download" href="downloads/LaptopScreenGuard-05-Face-Only-Multi-User-Setup.cmd" download><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download Edition 5 Setup</span></a>
+              <span class="download-note">Windows x64 · Internet for first setup · <a href="downloads/LaptopScreenGuard-05-Face-Only-Multi-User.zip" download>ZIP option</a></span>
+              <p class="edition-five-note"><a href="#edition5-setup">Read the fresh-install steps</a>. Register your first face, then add optional people.</p>
+            </div>
+          </article>
         </div>
         <div class="edition-comparison">
           <h3>Which edition is right for you?</h3>
-          <p class="table-mobile-hint">Swipe sideways to compare all four editions.</p><div class="edition-table-scroll" tabindex="0" role="region" aria-label="Edition comparison table">
-            <table><thead><tr><th scope="col">Trigger</th><th scope="col">Phone Only</th><th scope="col">Phone + Shutter</th><th scope="col">Phone + Shutter + Cover</th><th scope="col">Face Only</th></tr></thead><tbody>
-              <tr><th scope="row">A phone appears in front of the camera</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-              <tr><th scope="row">Camera shutter closed or camera picture unavailable</th><td>No</td><td>Yes</td><td>Yes</td><td>No separate rule</td></tr>
-              <tr><th scope="row">Camera covered by hand or an object</th><td>No</td><td>No</td><td>Yes</td><td>No separate rule</td></tr>
-              <tr><th scope="row">Enrolled face absent</th><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
-              <tr><th scope="row">PIN-protected Pause and Exit</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-            </tbody></table>
+          <p class="table-mobile-hint">Swipe sideways to compare all five editions.</p><div class="edition-table-scroll" tabindex="0" role="region" aria-label="Edition comparison table">
+            <table><thead><tr><th scope="col">Trigger</th><th scope="col">Phone Only</th><th scope="col">Phone + Shutter</th><th scope="col">Phone + Shutter + Cover</th><th scope="col">Face Only (04)</th><th scope="col">Multi-User (05)</th></tr></thead><tbody>
+              <tr><th scope="row">A phone appears in front of the camera</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+              <tr><th scope="row">Camera shutter closed or camera picture unavailable</th><td>No</td><td>Yes</td><td>Yes</td><td>No separate rule</td><td>No separate rule</td></tr>
+              <tr><th scope="row">Camera covered by hand or an object</th><td>No</td><td>No</td><td>Yes</td><td>No separate rule</td><td>No separate rule</td></tr>
+              <tr><th scope="row">Enrolled face absent</th><td>No</td><td>No</td><td>No</td><td>Yes</td><td>No registered face recognized</td></tr>
+              <tr><th scope="row">PIN-protected Pause and Exit</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+
+              <tr><th scope="row">Branded privacy screen with trigger message</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Authorized profiles</th><td>Not used</td><td>Not used</td><td>Not used</td><td>1</td><td>1–4</td></tr>
+              <tr><th scope="row">Multi-user photo/name manager</th><td>No</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+</tbody></table>
           </div>
           <p>Face Only may also hide your screen if the camera is covered and cannot recognize your face. Detection depends on your camera, lighting and surroundings. LaptopScreenGuard helps hide your work from view; it cannot guarantee prevention of photography, screenshots or screen recording, and does not replace Windows locking. Images illustrate how the features work, rather than showing actual software screenshots.</p>
         </div>
 
+      <section class="screen-previews" aria-labelledby="screen-previews-title">
+        <h3 id="screen-previews-title">A clear message. For every edition.</h3>
+        <p>Your workspace is covered by a branded privacy screen. Phone and camera messages follow the active trigger; face editions wait for the relevant registered person.</p>
+        <div class="screen-preview-grid"><figure><img src="assets/privacy-screen-edition-01.png" width="1280" height="720" alt="Edition 1: Phone detected" loading="lazy" decoding="async"><figcaption><strong>Edition 01 · Phone Only</strong><span>Phone detected</span></figcaption></figure><figure><img src="assets/privacy-screen-edition-02.png" width="1280" height="720" alt="Edition 2: Camera view unavailable" loading="lazy" decoding="async"><figcaption><strong>Edition 02 · Phone + Shutter</strong><span>Camera view unavailable</span></figcaption></figure><figure><img src="assets/privacy-screen-edition-03.png" width="1280" height="720" alt="Edition 3: Camera view covered or unavailable" loading="lazy" decoding="async"><figcaption><strong>Edition 03 · Phone + Shutter + Cover</strong><span>Camera view covered or unavailable</span></figcaption></figure><figure><img src="assets/privacy-screen-edition-04.png" width="1280" height="720" alt="Edition 4: Waiting for your registered face" loading="lazy" decoding="async"><figcaption><strong>Edition 04 · Face Only</strong><span>Waiting for your registered face</span></figcaption></figure><figure><img src="assets/privacy-screen-edition-05.png" width="1280" height="720" alt="Edition 5: Waiting for an authorized face" loading="lazy" decoding="async"><figcaption><strong>Edition 05 · Face Only Multi-User</strong><span>Waiting for an authorized face</span></figcaption></figure></div><p class="edition-five-note">Actual offscreen UI previews. Camera messages describe the feed rather than proving a physical shutter is closed. Detection and input recovery still depend on your laptop.</p>
+      </section>
       <div class="shortcut" style="align-items:flex-start; margin-bottom:0;">
         <div>
           <strong>Privacy controls. Protected by your PIN.</strong><br>
@@ -2203,8 +2249,8 @@
         <div><div class="eyebrow">Privacy by design</div><h2 id="privacy-title">Your camera.<br>Your device.<br><span>Your control.</span></h2><p>Know what happens to your camera data before you install.</p></div>
         <div class="privacy-details">
           <ul>
-            <li><i class="fa-solid fa-laptop" aria-hidden="true"></i> <div><strong>Local processing</strong><p>Webcam monitoring runs on your laptop after setup; the app does not save webcam photos.</p></div></li>
-            <li><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <div><strong>Face data stays local</strong><p>Face Only stores a face embedding and a salted PIN hash on the device.</p></div></li>
+            <li><i class="fa-solid fa-laptop" aria-hidden="true"></i> <div><strong>Local processing</strong><p>Webcam monitoring runs on your laptop after setup; Edition 5 saves small profile photos locally; other editions do not save webcam photos.</p></div></li>
+            <li><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <div><strong>Face data stays local</strong><p>Edition 4 stores an embedding and salted PIN hash. Edition 5 also saves names and small profile photos locally.</p></div></li>
             <li><i class="fa-solid fa-lock" aria-hidden="true"></i> <div><strong>PIN-protected controls</strong><p>Pause and Exit require your app PIN. Resume does not require a PIN.</p></div></li>
             <li><i class="fa-solid fa-wifi" aria-hidden="true"></i> <div><strong>Offline monitoring</strong><p>Internet is needed to download dependencies and models during installation, not for normal monitoring after setup.</p></div></li>
           </ul>
@@ -2238,13 +2284,23 @@
         <h3 id="requirements-title">Before you download</h3>
         <div class="requirements-grid">
           <div><i class="fa-solid fa-desktop" aria-hidden="true"></i> <strong>Windows 10 or 11</strong><span>64-bit Windows account</span></div>
-          <div><i class="fa-solid fa-code" aria-hidden="true"></i> <strong>Python 3.12 x64</strong><span><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">Get Python</a> and enable PATH during installation</span></div>
+          <div><i class="fa-solid fa-code" aria-hidden="true"></i> <strong>Python 3.12 x64</strong><span><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">Get Python</a> for Editions 1–4; Edition 5 setup checks/installs it automatically</span></div>
           <div><i class="fa-solid fa-camera" aria-hidden="true"></i> <strong>Working webcam</strong><span>Allow camera access; close other webcam privacy apps</span></div>
           <div><i class="fa-solid fa-globe" aria-hidden="true"></i> <strong>Internet for setup</strong><span>Required for packages and detection models</span></div>
         </div>
         <p>Install only one edition per Windows account. Test detection and input recovery on your laptop before relying on it.</p>
       </div>
 
+
+      <div class="edition5-guide" id="edition5-setup">
+        <span class="edition-number">Edition 05 setup</span>
+        <h3>One download. Your trusted people.</h3>
+        <p>Download the single setup file, double-click it and keep internet connected while Python, packages and models are checked. No separate Python installer is needed.</p>
+        <ol><li>On a new install, enter your full name, choose and confirm a 6+ digit app PIN, and capture your face in the live preview.</li><li>Tray → Manage Authorised Faces → PIN → Add Face. Enter the next person’s full name and capture them alone.</li><li>Click Done · Resume monitoring. One face is enough; the other three are optional.</li></ol>
+        <p>Each new capture saves a small profile photo beside the full name. Use Replace to change a profile and Done to resume monitoring.</p>
+        <p class="edition-five-note">Install one edition for your Windows account. Local photos and embeddings are not encrypted by this app. This is a preview; test webcam matching and input recovery on your laptop.</p>
+      </div>
+      <p class="legacy-setup-label">Using Editions 1–4? Follow the original ZIP setup below.</p>
       <div class="steps">
         <div>
           <span class="step-label">Download</span>
@@ -2299,14 +2355,11 @@
       <div class="shortcut" id="desktop-shortcut" style="align-items:flex-start;">
         <div>
           <strong>Closed the app? Start it from your Desktop.</strong><br>
-          <small>After installing, run the shortcut creator once. Choose 1 for Face Only
-          or 2 for a phone edition. Then double-click the new Desktop shortcut whenever
+          <small>Every edition creates a branded LaptopScreenGuard Desktop shortcut during installation. Double-click it whenever
           you want to launch the app again—no sign-out required.</small>
-          <small>This download creates a shortcut; it does not install or immediately start
-          the app. If monitoring is only paused, use the tray control or Ctrl + Shift + F12 to resume.</small>
+          <small>No separate shortcut download is needed. If monitoring is only paused, use the tray control or Ctrl + Shift + F12 to resume.</small>
         </div>
-        <a class="pill" href="downloads/Start-LaptopGuardScreen-App.cmd" download
-           style="flex-shrink:0;">Get shortcut creator</a>
+        <span class="download-note">Included with every edition</span>
       </div>
     </section>
 
@@ -2364,14 +2417,12 @@
     >
       <div class="faq">
         <h2 id="faq-title">Good to know.</h2>
+        <details><summary>Can I register my boss or another trusted person?</summary><p>Yes. Edition 5 supports one required face and up to three optional faces. Any registered person keeps the screen visible, even alongside unregistered people. Use Manage Authorised Faces to add, replace or remove profiles with your PIN.</p></details>
+        <details><summary>Does Edition 5 save photos?</summary><p>It stores a small profile photo, full name, embedding and salted PIN hash locally in owner-face.npz. Photos appear beside names in the face manager. New profiles show the photo captured during enrollment. Do not share enrollment data.</p></details>
 
         <details>
           <summary>Can I reopen the app without signing out?</summary>
-          <p>Yes. Download the <a href="downloads/Start-LaptopGuardScreen-App.cmd" download>Desktop shortcut creator</a>
-          after installing the app. Run it under the same Windows account and select your edition.
-          It creates a Desktop shortcut; double-click that shortcut to launch LaptopScreenGuard again.
-          Saved PIN and enrollment data remain available. If the app is paused instead of exited,
-          resume it from the tray or use Ctrl + Shift + F12.</p>
+          <p>Yes. Every edition automatically creates a branded LaptopScreenGuard shortcut on your Desktop during setup. Double-click it to reopen an exited app without signing out. Saved PIN and face profiles remain available. If the app is only paused, use Resume from the tray or Ctrl + Shift + F12. A running app is not started a second time.</p>
         </details>
 
 
@@ -2384,7 +2435,7 @@
         </details>
         <details>
           <summary>How do I set up or replace my enrolled face?</summary>
-          <p>Choose Enroll My Face from the Face Only tray menu. The compact horizontal window
+          <p>In Edition 5, use Manage Authorised Faces, then Add Face or Replace. In Edition 4, choose Enroll My Face from the tray menu. The compact horizontal window
           shows your live camera preview on the left and PIN fields and Capture &amp; Enroll
           on the right. Follow the guidance until one suitable face is detected, then capture.
           Replace Enrolled Face requires the existing PIN before opening the preview and
@@ -2418,7 +2469,7 @@
           <p>
             Yes. Installation downloads the packages and detection
             models. After setup, webcam processing runs on your
-            laptop. The app does not save webcam photos.
+            laptop. Edition 5 saves small profile photos locally; other editions do not save webcam photos.
           </p>
         </details>
 

@@ -1,0 +1,26 @@
+LaptopScreenGuard - Edition 04 - Fresh installation
+
+1. Install Python 3.12 x64 and select Add Python to PATH.
+2. Extract the entire edition ZIP. Keep every file together.
+3. Double-click Install-LaptopScreenGuard.cmd under your Windows account.
+4. Keep internet connected for packages and model downloads.
+5. Find the app icon under the Windows system tray arrow.
+6. Choose Enroll My Face, set/confirm a 6+ digit PIN, then capture your face.
+
+The privacy overlay includes the logo, trigger icon and edition message.
+Keep privacy_overlay.py and control_security.py beside LaptopScreenGuard.pyw.
+Pause and Exit require your app PIN. Resume does not require PIN.
+Ctrl+Shift+F12 requests Pause/Resume. A paused running app needs Resume.
+App launch starts at sign-in for this Windows account.
+
+This is a visual overlay, not a Windows lock or anti-tamper boundary.
+Task Manager/admin termination, screenshots and recording are not prevented.
+Test trigger/recovery, keyboard/mouse restoration and startup on your laptop.
+Use Windows+L when you need a real session lock.
+
+To uninstall, exit with your PIN, then run Uninstall-LaptopScreenGuard.cmd.
+Uninstall deletes app data, including its PIN and enrolled face if applicable.
+
+A branded LaptopScreenGuard shortcut is created on your Desktop during setup.
+If you Exit the app, double-click that shortcut to start it again.
+If the app is only Paused, use Resume from its tray menu.
