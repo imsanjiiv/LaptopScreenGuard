@@ -1,0 +1,45 @@
+name: Three-edition checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  package-and-ui:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONPATH: src/03-Multi-User-Face-Guard/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==1.26.4 PySide6==6.8.3
+      - name: Distribution, website and face storage
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Phone package / update rollback / uninstall decisions
+        run: python tests/check_package.py src/01-Phone-Camera-Guard
+      - name: Personal face manager and package
+        run: python tests/check_package.py src/02-Personal-Face-Guard
+      - name: Multi-user manager and package
+        run: python tests/check_package.py src/03-Multi-User-Face-Guard
+      - name: Personal face PIN-session flow
+        run: python tests/check_pin_session.py src/02-Personal-Face-Guard
+      - name: Multi-user PIN-session flow
+        run: python tests/check_pin_session.py src/03-Multi-User-Face-Guard
+      - name: Parse Windows setup scripts
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $failed=$false
+          Get-ChildItem -Path src -Filter bootstrap.ps1 -Recurse | ForEach-Object {
+            $tokens=$null; $errors=$null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errors) | Out-Null
+            if($errors.Count -gt 0) { $errors | ForEach-Object { Write-Error $_.Message }; $failed=$true }
+          }
+          if($failed) { exit 1 }

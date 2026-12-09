@@ -1,0 +1,8 @@
+{
+  "id": "02-Personal-Face-Guard",
+  "name": "Personal Face Guard",
+  "kind": "personal",
+  "max_faces": 1,
+  "previous": "04",
+  "version": "1.0.1-local-preview"
+}

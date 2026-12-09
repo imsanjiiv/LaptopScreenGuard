@@ -1,0 +1,29 @@
+[
+  {
+    "id": "01-Phone-Camera-Guard",
+    "name": "Phone & Camera Guard",
+    "kind": "phone",
+    "max_faces": 0,
+    "previous": "03",
+    "version": "1.0.0-local-preview",
+    "download": "LaptopScreenGuard-01-Phone-Camera-Guard.zip"
+  },
+  {
+    "id": "02-Personal-Face-Guard",
+    "name": "Personal Face Guard",
+    "kind": "personal",
+    "max_faces": 1,
+    "previous": "04",
+    "version": "1.0.1-local-preview",
+    "download": "LaptopScreenGuard-02-Personal-Face-Guard.zip"
+  },
+  {
+    "id": "03-Multi-User-Face-Guard",
+    "name": "Multi-User Face Guard",
+    "kind": "multi",
+    "max_faces": 4,
+    "previous": "05",
+    "version": "1.0.1-local-preview",
+    "download": "LaptopScreenGuard-03-Multi-User-Face-Guard.zip"
+  }
+]

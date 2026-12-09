@@ -1,20 +1,17 @@
-## Privacy screens
+# Privacy screens
 
 | Edition | Message |
 | --- | --- |
-| 01 | **Phone detected.** |
-| 02 | **Phone detected.** or **Camera view unavailable.** |
-| 03 | **Phone detected.** or **Camera view covered or unavailable.** |
-| 04 | Waiting for your registered face |
-| 05 | Waiting for an authorized face |
+| 01 — Phone & Camera Guard | Phone detected, or camera covered/unavailable |
+| 02 — Personal Face Guard | Waiting for your registered face |
+| 03 — Multi-User Face Guard | Waiting for an authorized face |
 
-Camera messages take precedence if a phone and unusable camera view overlap. Shutter/cover rules infer conditions from the feed; they cannot always distinguish physical shutter closure, low light, obstruction or camera failure. Restore waits for the normal recovery rule.
+The footer shows LaptopScreenGuard without an edition number. The face-edition screen also appears when an authorized open-eyed face is unavailable due to sustained eye closure.
 
-These are actual offscreen UI renders, not detection-performance results:
+Camera messages infer the feed condition; they cannot prove physical shutter closure or distinguish every cause of darkness. The app uses an overlay rather than powering off a monitor.
 
-![Phone Only privacy screen](../assets/privacy-screen-edition-01.png)
-![Phone and Shutter privacy screen](../assets/privacy-screen-edition-02.png)
-![Phone Shutter Cover privacy screen](../assets/privacy-screen-edition-03.png)
-![Face Only privacy screen](../assets/privacy-screen-edition-04.png)
-![Multi-User privacy screen](../assets/privacy-screen-edition-05.png)
+![Phone and camera privacy screen](../assets/privacy-phone-camera.png)
+![Personal face privacy screen](../assets/privacy-personal-face.png)
+![Multi-user privacy screen](../assets/privacy-multi-user-face.png)
 
+These are actual offscreen UI renders, not detection-performance results.

@@ -3,3 +3,6 @@
 
 # Preserve Windows setup bytes and published checksums
 *.cmd -text
+
+# Source files must keep exactly the bytes recorded in ZIP payload manifests.
+src/** -text
