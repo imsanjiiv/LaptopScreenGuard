@@ -10,7 +10,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 EDITIONS = json.loads((ROOT / 'editions.json').read_text())
 
 
@@ -101,7 +101,7 @@ class DistributionTests(unittest.TestCase):
             link = next(value for value in match if value)
             parsed = urllib.parse.urlsplit(link)
             if parsed.path and not parsed.scheme and not parsed.netloc:
-                self.assertTrue((ROOT / parsed.path).is_file(), link)
+                self.assertTrue((ROOT / parsed.path).exists(), link)
 
     def test_site_assets_and_sitemap(self):
         ET.parse(ROOT / 'sitemap.xml')

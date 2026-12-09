@@ -10,8 +10,8 @@ The footer shows LaptopScreenGuard without an edition number. The face-edition s
 
 Camera messages infer the feed condition; they cannot prove physical shutter closure or distinguish every cause of darkness. The app uses an overlay rather than powering off a monitor.
 
-![Phone and camera privacy screen](../assets/privacy-phone-camera.png)
-![Personal face privacy screen](../assets/privacy-personal-face.png)
-![Multi-user privacy screen](../assets/privacy-multi-user-face.png)
+![Phone and camera privacy screen](../../assets/privacy-phone-camera.png)
+![Personal face privacy screen](../../assets/privacy-personal-face.png)
+![Multi-user privacy screen](../../assets/privacy-multi-user-face.png)
 
 These are actual offscreen UI renders, not detection-performance results.

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 ITEMS = {'Install.cmd', 'Update.cmd', 'Uninstall.cmd', 'README.txt', 'app'}
 
 

@@ -139,11 +139,13 @@ Lighting, glasses, camera angle, background, partial covers and CPU load can aff
 
 If setup fails, preserve the exact console error. If the app fails, inspect `LaptopScreenGuard.log` in its installation folder. Verify camera permissions and close apps that compete for the webcam. Keep your PIN safe; there is no built-in forgotten-PIN reset flow.
 
-Package/data/UI checks are included in CI. Clean Windows install, live webcam behavior, handoff, multi-monitor recovery, sign-in startup and uninstall still need target-PC acceptance testing. See [Contributing](CONTRIBUTING.md).
+Package/data/UI checks are included in CI. Clean Windows install, live webcam behavior, handoff, multi-monitor recovery, sign-in startup and uninstall still need target-PC acceptance testing. See [maintenance guide](maintenance/README.md).
 
 ## Repository
 
-`src/` contains exactly the three edition folders, each with the same five-item structure as its ZIP. `downloads/` contains the three packages and [SHA-256 checksums](downloads/SHA256SUMS.txt). Run `python tools/package_editions.py` to rebuild downloads after changing source.
+[`maintenance/`](maintenance/) groups the extra guides, tests and package-building helpers.
+
+`src/` contains exactly the three edition folders, each with the same five-item structure as its ZIP. `downloads/` contains the three packages and [SHA-256 checksums](downloads/SHA256SUMS.txt). Run `python maintenance/tools/package_editions.py` to rebuild downloads after changing source.
 
 ## Dependencies and licenses
 

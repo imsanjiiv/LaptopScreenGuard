@@ -1,4 +1,4 @@
-"""Run: python -m unittest discover -s tests -v"""
+"""Run: python -m unittest discover -s maintenance/tests -v"""
 import hashlib
 from pathlib import Path
 import tempfile

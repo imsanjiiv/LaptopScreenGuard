@@ -76,6 +76,11 @@
       "source": "/downloads/LaptopScreenGuard-05-Face-Only-Multi-User-Setup.cmd",
       "destination": "/#downloads",
       "permanent": false
+    },
+    {
+      "source": "/favicon.png",
+      "destination": "/assets/favicon.png",
+      "permanent": true
     }
   ]
 }
