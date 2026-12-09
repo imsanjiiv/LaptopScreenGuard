@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🛡️ LaptopScreenGuard
+<img src="assets/laptop-shield-logo.png" width="96" alt="LaptopScreenGuard logo">
+
+# LaptopScreenGuard
 
 ### Your screen. Your space.
 
@@ -17,8 +19,8 @@ Automatically hide your workspace when your selected privacy trigger is detected
 
 <a href="https://laptopscreenguard.vercel.app/">
   <img
-    src="assets/laptopscreenguard-infographic.png"
-    alt="LaptopScreenGuard infographic showing webcam-triggered privacy features"
+    src="assets/laptopscreenguard-five-editions.png"
+    alt="LaptopScreenGuard — all five editions including Face Only Multi-User"
     width="100%"
   />
 </a>
