@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-EDITIONS = json.loads((ROOT / 'editions.json').read_text())
+EDITIONS = json.loads((ROOT / 'editions.json').read_text(encoding='utf-8'))
 
 
 class Page(HTMLParser):
@@ -39,9 +39,9 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual({p.name for p in (ROOT / 'src').iterdir()}, {e['id'] for e in EDITIONS})
         for edition in EDITIONS:
             folder = ROOT / 'src' / edition['id']
-            config = json.loads((folder / 'app/edition.json').read_text())
+            config = json.loads((folder / 'app/edition.json').read_text(encoding='utf-8'))
             self.assertEqual(config['max_faces'], {'phone': 0, 'personal': 1, 'multi': 4}[config['kind']])
-            manifest = json.loads((folder / 'app/manifest.json').read_text())
+            manifest = json.loads((folder / 'app/manifest.json').read_text(encoding='utf-8'))
             for name, digest in manifest.items():
                 data = (folder / 'app' / name).read_bytes()
                 self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
@@ -61,13 +61,13 @@ class DistributionTests(unittest.TestCase):
     def test_download_checksums(self):
         expected = {e['download'] for e in EDITIONS}
         self.assertEqual({p.name for p in (ROOT / 'downloads').iterdir()}, expected | {'SHA256SUMS.txt'})
-        for row in (ROOT / 'downloads/SHA256SUMS.txt').read_text().splitlines():
+        for row in (ROOT / 'downloads/SHA256SUMS.txt').read_text(encoding='utf-8').splitlines():
             digest, name = row.split('  ', 1)
             self.assertIn(name, expected)
             self.assertEqual(hashlib.sha256((ROOT / 'downloads' / name).read_bytes()).hexdigest(), digest)
 
     def test_website_and_structured_data(self):
-        text = (ROOT / 'index.html').read_text()
+        text = (ROOT / 'index.html').read_text(encoding='utf-8')
         page = Page(text)
         self.assertEqual(len(page.ids), len(set(page.ids)), 'duplicate HTML IDs')
         self.assertEqual(page.cards, ['edition-1', 'edition-2', 'edition-3'])
@@ -88,7 +88,7 @@ class DistributionTests(unittest.TestCase):
         self.assertIn('Eyes-close detection in both face editions', schema['@graph'][0]['featureList'])
 
     def test_readme_matches_current_editions(self):
-        text = (ROOT / 'README.md').read_text()
+        text = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn('<div align="center">', text)
         self.assertIn('Meet the Creator', text)
         self.assertIn('img.shields.io', text)
@@ -107,11 +107,11 @@ class DistributionTests(unittest.TestCase):
         ET.parse(ROOT / 'sitemap.xml')
         for path in (ROOT / 'assets').glob('edition-*-face.svg'):
             ET.parse(path)
-            self.assertNotIn('EDITION 05', path.read_text())
+            self.assertNotIn('EDITION 05', path.read_text(encoding='utf-8'))
         self.assertFalse((ROOT / 'assets/face-enrollment-preview.png').exists())
-        self.assertNotIn('enrollment-preview', (ROOT / 'index.html').read_text())
-        self.assertNotIn("f'Edition {self.edition", (ROOT / 'src/03-Multi-User-Face-Guard/app/privacy_overlay.py').read_text())
-        redirects = json.loads((ROOT / 'vercel.json').read_text())['redirects']
+        self.assertNotIn('enrollment-preview', (ROOT / 'index.html').read_text(encoding='utf-8'))
+        self.assertNotIn("f'Edition {self.edition", (ROOT / 'src/03-Multi-User-Face-Guard/app/privacy_overlay.py').read_text(encoding='utf-8'))
+        redirects = json.loads((ROOT / 'vercel.json').read_text(encoding='utf-8'))['redirects']
         for rule in redirects:
             destination = urllib.parse.urlsplit(rule['destination']).path
             if destination.startswith('/downloads/'):

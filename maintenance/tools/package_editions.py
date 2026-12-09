@@ -9,14 +9,14 @@ ITEMS = {'Install.cmd', 'Update.cmd', 'Uninstall.cmd', 'README.txt', 'app'}
 
 
 def main():
-    editions = json.loads((ROOT / 'editions.json').read_text())
+    editions = json.loads((ROOT / 'editions.json').read_text(encoding='utf-8'))
     checksums = []
     for edition in editions:
         source = ROOT / 'src' / edition['id']
         if {p.name for p in source.iterdir()} != ITEMS:
             raise RuntimeError('The edition must have exactly five top-level items: ' + edition['id'])
         app = source / 'app'
-        manifest = json.loads((app / 'manifest.json').read_text())
+        manifest = json.loads((app / 'manifest.json').read_text(encoding='utf-8'))
         for name in manifest:
             if Path(name).name != name:
                 raise RuntimeError('Invalid payload path')
