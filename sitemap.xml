@@ -11,10 +11,7 @@
       <image:loc>https://laptopscreenguard.vercel.app/assets/laptop-shield-logo.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://laptopscreenguard.vercel.app/assets/laptopscreenguard-infographic.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://imsanjiiv.github.io/assets/images/sanjeev-it-engineer.png</image:loc>
+      <image:loc>https://laptopscreenguard.vercel.app/assets/laptopscreenguard-five-editions.png</image:loc>
     </image:image>
       <image:image>
       <image:loc>https://laptopscreenguard.vercel.app/assets/edition-phone-only.webp</image:loc>
@@ -28,7 +25,7 @@
     <image:image>
       <image:loc>https://laptopscreenguard.vercel.app/assets/edition-face-only.webp</image:loc>
     </image:image>
-    <image:image><image:loc>https://laptopscreenguard.vercel.app/assets/edition-face-multi-user.svg</image:loc></image:image>
+    <image:image><image:loc>https://laptopscreenguard.vercel.app/assets/edition-face-multi-user.png</image:loc></image:image>
     <image:image><image:loc>https://laptopscreenguard.vercel.app/assets/privacy-screen-edition-01.png</image:loc></image:image>
     <image:image><image:loc>https://laptopscreenguard.vercel.app/assets/privacy-screen-edition-02.png</image:loc></image:image>
     <image:image><image:loc>https://laptopscreenguard.vercel.app/assets/privacy-screen-edition-03.png</image:loc></image:image>

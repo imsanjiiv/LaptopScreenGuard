@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>LaptopScreenGuard | Webcam Screen Privacy for Windows</title>
+  <title>LaptopScreenGuard | Free Webcam Privacy for Windows 10 & 11</title>
 
   <meta
     name="description"
-    content="Explore five LaptopScreenGuard webcam privacy editions for Windows, with PIN-protected Pause and Exit controls and live face enrollment. Created by Sanjeev Kumar."
+    content="Free webcam screen privacy for Windows 10 and 11. Choose phone detection or face recognition, including up to four authorized faces. Download LaptopScreenGuard."
   >
   <meta name="author" content="Sanjeev Kumar">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#092647">
 
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="LaptopScreenGuard">
   <meta
     property="og:title"
@@ -45,7 +46,8 @@
   <meta name="twitter:site" content="@imsanjiiv1">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/webp" href="assets/laptop-shield-logo-96.webp">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -57,54 +59,83 @@
   <meta property="og:url" content="https://laptopscreenguard.vercel.app/">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "LaptopScreenGuard",
-    "applicationCategory": "SecurityApplication",
-    "operatingSystem": "Windows 10, Windows 11",
-    "description": "A webcam-triggered visual privacy overlay for Windows with phone, shutter, lens cover and enrolled-face editions.",
-    "author": {
-      "@type": "Person",
-      "name": "Sanjeev Kumar",
-      "url": "https://imsanjiiv.github.io/",
-      "image": "https://imsanjiiv.github.io/assets/images/sanjeev-it-engineer.png",
-      "jobTitle": "IT Engineer",
-      "sameAs": [
-        "https://github.com/imsanjiiv",
-        "https://www.linkedin.com/in/imsanjiiv/",
-        "https://www.instagram.com/imsanjiiv/",
-        "https://www.youtube.com/@imsanjiiv",
-        "https://x.com/imsanjiiv1"
-      ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "LaptopScreenGuard",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "description": "Free Windows webcam visual privacy with phone detection, camera-cover checks and single or multi-user face recognition.",
+      "author": {
+        "@type": "Person",
+        "name": "Sanjeev Kumar",
+        "url": "https://imsanjiiv.github.io/",
+        "image": "https://imsanjiiv.github.io/assets/images/sanjeev-it-engineer.png",
+        "jobTitle": "IT Engineer",
+        "sameAs": [
+          "https://github.com/imsanjiiv",
+          "https://www.linkedin.com/in/imsanjiiv/",
+          "https://www.instagram.com/imsanjiiv/",
+          "https://www.youtube.com/@imsanjiiv",
+          "https://x.com/imsanjiiv1"
+        ]
+      },
+      "@id": "https://laptopscreenguard.vercel.app/#software",
+      "url": "https://laptopscreenguard.vercel.app/",
+      "image": [
+        "https://laptopscreenguard.vercel.app/assets/laptopscreenguard-five-editions.png",
+        "https://laptopscreenguard.vercel.app/assets/laptop.png"
+      ],
+      "downloadUrl": "https://laptopscreenguard.vercel.app/downloads/LaptopScreenGuard-05-Face-Only-Multi-User-Setup.cmd",
+      "softwareRequirements": "Windows 10 or 11, Python 3.12 x64, webcam",
+      "featureList": [
+        "Phone detection",
+        "Shutter and lens-cover checks in selected editions",
+        "Enrolled-face monitoring in Face Only",
+        "Edition 5: one required and three optional authorized faces",
+        "Local profile photos and full names",
+        "Single-file setup in Edition 5",
+        "Edition-specific privacy screen messages in all five editions",
+        "PIN-protected Pause and Exit",
+        "Local webcam processing after setup"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD",
+        "url": "https://laptopscreenguard.vercel.app/#downloads"
+      },
+      "inLanguage": "en",
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "url": "https://laptopscreenguard.vercel.app/#setup"
+      }
     },
-    "@id": "https://laptopscreenguard.vercel.app/#software",
-    "url": "https://laptopscreenguard.vercel.app/",
-    "image": [
-      "https://laptopscreenguard.vercel.app/assets/laptopscreenguard-infographic.png",
-      "https://laptopscreenguard.vercel.app/assets/laptop.png"
-    ],
-    "downloadUrl": "https://laptopscreenguard.vercel.app/#downloads",
-    "softwareRequirements": "Windows 10 or 11, Python 3.12 x64, webcam",
-    "featureList": [
-      "Phone detection",
-      "Shutter and lens-cover checks in selected editions",
-      "Enrolled-face monitoring in Face Only",
-      "Edition 5: one required and three optional authorized faces",
-      "Local profile photos and full names",
-      "Single-file setup in Edition 5",
-      "Edition-specific privacy screen messages in all five editions",
-      "PIN-protected Pause and Exit",
-      "Local webcam processing after setup"
-    ],
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": 0,
-      "priceCurrency": "USD",
-      "url": "https://laptopscreenguard.vercel.app/#downloads"
+    {
+      "@type": "WebSite",
+      "@id": "https://laptopscreenguard.vercel.app/#website",
+      "url": "https://laptopscreenguard.vercel.app/",
+      "name": "LaptopScreenGuard",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://laptopscreenguard.vercel.app/#webpage",
+      "url": "https://laptopscreenguard.vercel.app/",
+      "name": "LaptopScreenGuard \u2014 Free Webcam Privacy for Windows",
+      "isPartOf": {
+        "@id": "https://laptopscreenguard.vercel.app/#website"
+      },
+      "about": {
+        "@id": "https://laptopscreenguard.vercel.app/#software"
+      },
+      "inLanguage": "en"
     }
-  }
+  ]
+}
   </script>
 
   <style>
@@ -1831,6 +1862,24 @@
     .screen-preview-grid figcaption {padding:16px;display:grid;gap:6px;font-size:14px;line-height:1.5;}
     .screen-preview-grid figcaption strong {font-size:16px;}
     @media(max-width:680px){.screen-preview-grid{grid-template-columns:1fr}}
+  
+    /* Reflow, keyboard access and touch targets across small screens. */
+    img { height:auto; }
+    button:focus-visible { outline:3px solid #ff9a55; outline-offset:4px; }
+    .edition-five-body .download-note { display:block; margin-top:10px; }
+    .edition-table-scroll { touch-action:pan-x pan-y; }
+    @media(max-width:850px) {
+      .mobile-nav-panel { max-height:calc(100dvh - 85px); }
+      .edition-five-body .download-note a { display:inline-flex; align-items:center; min-height:44px; padding-inline:6px; }
+    }
+    @media(max-width:360px) {
+      .nav { gap:4px; padding-inline:8px; }
+      .brand { font-size:11px; letter-spacing:-.4px; }
+      .brand img { width:24px; height:24px; }
+      .mobile-nav summary { font-size:11px; padding:6px; }
+      .nav .pill { font-size:11px; padding-inline:8px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
 
@@ -1847,7 +1896,7 @@
         aria-label="LaptopScreenGuard home"
       >
         <img
-          src="assets/laptop-shield-logo.png"
+          src="assets/laptop-shield-logo-96.webp"
           alt=""
           width="42"
           height="42"
@@ -1919,7 +1968,10 @@
 
       <div class="product">
         <img
-          src="assets/laptop.png"
+          src="assets/laptop-1040.webp"
+          srcset="assets/laptop-640.webp 640w, assets/laptop-1040.webp 1040w, assets/laptop-1672.webp 1672w"
+          sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 1100px) calc(100vw - 48px), 1040px"
+          width="1672" height="941"
           alt="Laptop with a black display illustrating the LaptopScreenGuard privacy overlay"
           fetchpriority="high"
           decoding="async"
