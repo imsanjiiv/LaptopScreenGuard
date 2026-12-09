@@ -81,7 +81,6 @@ class PrivacyOverlay(QtWidgets.QWidget):
             (414,22,'#c8cdd6',detail,False),
             (460,18,'#9ca5b3',help_text,False),
             (541,18,'#ffb465',waiting,False),
-            (653,16,'#8a929e',f'Edition {self.edition:02d} · {EDITION_NAMES[self.edition]}  |  LaptopScreenGuard',False),
         ):
             font.setPixelSize(size);font.setBold(bold);p.setFont(font)
             p.setPen(QtGui.QColor(color))
