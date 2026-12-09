@@ -1,5 +1,5 @@
 LaptopScreenGuard - Phone & Camera Guard
-Version: 1.0.0-local-preview | Local review build | Previous edition 03
+Version: 1.0.2-preview | Preview build
 
 WHAT IT DOES
 Phone detection + physical shutter/dark camera + lens cover detection. No eye-close detection.
@@ -14,7 +14,7 @@ app/ - required files. Keep this folder beside all three CMD files.
 
 INSTALL
 1. Extract the entire ZIP to a normal folder. Do not run inside the ZIP.
-2. Exit any older LaptopScreenGuard from its tray menu using its app PIN.
+2. Exit any running LaptopScreenGuard instance from its tray menu using its app PIN.
 3. Double-click Install.cmd. No administrator required.
 4. First setup downloads official signed Python 3.12 x64 if needed, libraries and models.
    Keep internet available and the setup window open. Phone detection downloads CPU
@@ -32,16 +32,10 @@ All three can be installed under the same Windows account in separate folders:
 %LOCALAPPDATA%\LaptopScreenGuard\01-Phone-Camera-Guard
 Only one edition uses the webcam at a time. Starting another edition offers to stop
 the active one; approve its normal PIN Exit prompt, then the selected edition starts.
-An older pre-migration app must be closed manually using its existing tray/PIN.
-Only the last selected NEW edition is set to start at Windows sign-in.
+Close another running instance using its tray menu and app PIN if prompted.
+Only the last selected edition is set to start at Windows sign-in.
 Each edition has its own PIN and data; different editions do not share faces.
 
-OLDER INSTALLATIONS
-Matching legacy data is COPIED on first setup when the new edition has no saved data.
-Old phone editions 1/2 are not silently converted. Old edition 3 maps to new edition 1;
-old single-face 4 maps to new 2; old multi-user 5/V4 trial maps to new 3.
-Old files are kept. Matching old startup entries are backed up and disabled after a
-successful migration. Unrelated startup entries are untouched.
 
 FACE EDITIONS
 Opening Manage Authorised Faces verifies the PIN once for that open window.
@@ -67,7 +61,7 @@ Windows cleanup completes just after the helper closes; the result is written to
 REQUIREMENTS / STATUS
 Windows 10/11 Intel/AMD x64, working webcam, first-install internet.
 Local review build: package/logic/UI checks are performed here; clean Windows install,
-webcam, handoff and uninstall acceptance must be confirmed on a Windows PC before publishing.
+webcam, handoff and uninstall acceptance must be confirmed on a Windows PC during target-PC testing.
 If installation fails, keep the exact console error and retry after correcting it.
 If the desktop app fails, see LaptopScreenGuard.log in the installation folder.
 

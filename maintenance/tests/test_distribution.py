@@ -71,6 +71,8 @@ class DistributionTests(unittest.TestCase):
         page = Page(text)
         self.assertEqual(len(page.ids), len(set(page.ids)), 'duplicate HTML IDs')
         self.assertEqual(page.cards, ['edition-1', 'edition-2', 'edition-3'])
+        self.assertNotIn('id="face-enrollment"', text)
+        self.assertNotIn('id="manage-installation"', text)
         for link in page.links:
             parsed = urllib.parse.urlsplit(link)
             if parsed.scheme or parsed.netloc:
@@ -90,7 +92,6 @@ class DistributionTests(unittest.TestCase):
     def test_readme_matches_current_editions(self):
         text = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn('<div align="center">', text)
-        self.assertIn('Meet the Creator', text)
         self.assertIn('img.shields.io', text)
         self.assertNotIn('face-enrollment-preview.png', text)
         self.assertNotIn('five-editions', text)

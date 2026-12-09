@@ -3,6 +3,5 @@
   "name": "Phone & Camera Guard",
   "kind": "phone",
   "max_faces": 0,
-  "previous": "03",
-  "version": "1.0.0-local-preview"
+  "version": "1.0.2-preview"
 }

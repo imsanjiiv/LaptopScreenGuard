@@ -282,7 +282,7 @@ class Guard(ProtectedControls):
             active_overlay.set_reason(reason)
         if cover and not self.overlays:
             for screen in self.app.screens():
-                overlay = PrivacyOverlay(3, reason, BASE / "LaptopScreenGuard.png")
+                overlay = PrivacyOverlay(1, reason, BASE / "LaptopScreenGuard.png")
                 overlay.setWindowFlags(
                     QtCore.Qt.WindowType.FramelessWindowHint
                     | QtCore.Qt.WindowType.WindowStaysOnTopHint

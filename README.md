@@ -60,7 +60,7 @@ Phone/camera checks infer conditions from the feed. A dark image, partial cover,
 ## Install and start
 
 1. Download your edition and **extract the complete ZIP**.
-2. Exit older LaptopScreenGuard installations through their tray menu and PIN.
+2. Exit any running LaptopScreenGuard instance through their tray menu and PIN.
 3. Double-click **Install.cmd** and keep the window open until setup completes.
 4. Set your app PIN. Face editions also guide you through enrollment.
 5. Start it later using its desktop shortcut or **Install.cmd** again.
@@ -102,17 +102,7 @@ All three can coexist under the same Windows account. Each has a separate folder
 
 Only **one edition monitors the webcam at a time**. Starting a different edition offers to stop the active app; approve its normal PIN-protected Exit prompt before the new one starts. If automatic handoff is unavailable, exit the active app manually using its tray menu and PIN.
 
-Only the **last selected new edition** starts at Windows sign-in. Different editions do not share PINs or face data.
-
-### Older installation mapping
-
-| Previous edition | Current edition |
-| --- | --- |
-| 03 — Phone + Shutter + Cover | 01 — Phone & Camera Guard |
-| 04 — Face Only | 02 — Personal Face Guard |
-| 05 — Face Only Multi-User / local V4 trial | 03 — Multi-User Face Guard |
-
-First installation copies matching legacy data when the new edition has no existing/saved data. Old files are kept; matching old sign-in entries are backed up and disabled after migration. Original phone editions 01/02 are not silently converted. Exit an older app manually before installing or launching a new edition. Old download links redirect to the corresponding current package or download section.
+Only the **last selected edition** starts at Windows sign-in. Different editions do not share PINs or face data.
 
 ## Update, backup and uninstall
 

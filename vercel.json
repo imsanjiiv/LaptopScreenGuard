@@ -48,36 +48,6 @@
       "permanent": true
     },
     {
-      "source": "/downloads/LaptopScreenGuard-01-Phone-Only.zip",
-      "destination": "/downloads/LaptopScreenGuard-01-Phone-Camera-Guard.zip",
-      "permanent": true
-    },
-    {
-      "source": "/downloads/LaptopScreenGuard-02-Phone-and-Shutter.zip",
-      "destination": "/downloads/LaptopScreenGuard-01-Phone-Camera-Guard.zip",
-      "permanent": true
-    },
-    {
-      "source": "/downloads/LaptopScreenGuard-03-Phone-Shutter-and-Cover.zip",
-      "destination": "/downloads/LaptopScreenGuard-01-Phone-Camera-Guard.zip",
-      "permanent": true
-    },
-    {
-      "source": "/downloads/LaptopScreenGuard-04-Face-Only.zip",
-      "destination": "/downloads/LaptopScreenGuard-02-Personal-Face-Guard.zip",
-      "permanent": true
-    },
-    {
-      "source": "/downloads/LaptopScreenGuard-05-Face-Only-Multi-User.zip",
-      "destination": "/downloads/LaptopScreenGuard-03-Multi-User-Face-Guard.zip",
-      "permanent": true
-    },
-    {
-      "source": "/downloads/LaptopScreenGuard-05-Face-Only-Multi-User-Setup.cmd",
-      "destination": "/#downloads",
-      "permanent": false
-    },
-    {
       "source": "/favicon.png",
       "destination": "/assets/favicon.png",
       "permanent": true

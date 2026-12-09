@@ -3,6 +3,5 @@
   "name": "Multi-User Face Guard",
   "kind": "multi",
   "max_faces": 4,
-  "previous": "05",
-  "version": "1.0.1-local-preview"
+  "version": "1.0.2-preview"
 }

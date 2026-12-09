@@ -43,7 +43,7 @@ def launch():
 
 
 def migrate_legacy():
-    """Choose the matching old edition only; never overwrite existing local data."""
+    """Copy compatible saved settings only; never overwrite existing local data."""
     legacy = Path(os.environ['USERPROFILE']) / ('LaptopScreenGuard' if CONFIG['kind'] == 'phone' else 'LaptopScreenGuard-Face-Only')
     source = legacy / 'LaptopScreenGuard.pyw'
     if not source.exists():
@@ -67,7 +67,7 @@ def migrate_legacy():
     for name in DATA_FILES:
         if (legacy / name).exists() and not (TARGET / name).exists():
             shutil.copy2(legacy / name, TARGET / name)
-    print('Matching older edition data copied; original installation is unchanged.')
+    print('Compatible saved settings copied; source data is unchanged.')
     return legacy
 
 
@@ -170,7 +170,7 @@ def stop_installed():
     from PySide6 import QtCore
     from edition_runtime import request_stop, legacy_running
     if legacy_running():
-        raise RuntimeError('An older LaptopScreenGuard is running. Exit it using its tray PIN, then retry.')
+        raise RuntimeError('Another LaptopScreenGuard instance is running. Exit it using its tray PIN, then retry.')
     lock = QtCore.QLockFile(str(TARGET / 'LaptopScreenGuard.lock'))
     lock.setStaleLockTime(0)
     if not lock.tryLock(0):
@@ -182,7 +182,7 @@ def stop_installed():
 
 def uninstall():
     if not (TARGET / 'edition.json').exists():
-        print('This edition is not installed. Older installations are not removed by this package.')
+        print('This edition is not installed. Other installations are not removed by this package.')
         return
     from PySide6 import QtCore
     app = QtCore.QCoreApplication.instance() or QtCore.QCoreApplication([])

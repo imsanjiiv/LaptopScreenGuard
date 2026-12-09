@@ -2,10 +2,6 @@
 from pathlib import Path
 from PySide6 import QtCore, QtGui, QtWidgets
 
-EDITION_NAMES = {
-    1: 'Phone Only', 2: 'Phone + Shutter', 3: 'Phone + Shutter + Cover',
-    4: 'Face Only', 5: 'Face Only Multi-User',
-}
 SCREENS = {
     'phone': ('Phone detected.',
               'Your workspace is hidden while a phone is detected.',

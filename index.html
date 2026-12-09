@@ -86,7 +86,7 @@
       "url": "https://laptopscreenguard.vercel.app/",
       "image": [
         "https://laptopscreenguard.vercel.app/assets/edition-phone-camera.svg",
-        "https://laptopscreenguard.vercel.app/assets/laptop.png"
+        "https://laptopscreenguard.vercel.app/assets/laptop-1040.webp"
       ],
       "downloadUrl": "https://laptopscreenguard.vercel.app/#downloads",
       "softwareRequirements": "Windows 10 or 11 Intel/AMD x64, webcam and first-install internet; setup installs Python 3.12 x64 if needed",
@@ -1846,13 +1846,8 @@
     #downloads .edition-card .download {margin-top:auto;}
     #downloads .edition-image {aspect-ratio:8/5;object-fit:contain;}
     #downloads .edition-card .download-note {display:block;margin-top:12px;}
-    .enrollment-guide {background:#f2f5f9;border:1px solid #dce4ed;border-radius:24px;padding:28px;margin:24px 0;scroll-margin-top:100px;}
-    .enrollment-guide h3 {font-size:clamp(23px,3vw,32px);margin:12px 0;}
-    .enrollment-guide p,.enrollment-guide li {font-size:16px;line-height:1.75;}
-    .enrollment-guide ol {padding-left:22px;margin:14px 0;}
     .edition-note {font-size:14px;line-height:1.65;color:var(--muted);margin-top:14px;}
     @media(max-width:1000px){#downloads .cards{grid-template-columns:1fr}#downloads .edition-card{max-width:720px;width:100%;margin-inline:auto}}
-    @media(max-width:680px){.enrollment-guide{padding:20px;border-radius:20px}}
 
     .screen-previews {margin:34px 0;}
     .screen-previews h3 {font-size:clamp(24px,3vw,34px);margin:0 0 12px;}
@@ -2246,12 +2241,10 @@
       <div class="requirements" aria-labelledby="requirements-title"><h3 id="requirements-title">Before you install</h3><div class="requirements-grid">
  <div><i class="fa-solid fa-desktop" aria-hidden="true"></i><strong>Windows 10 or 11</strong><span>Intel/AMD x64 account</span></div>
  <div><i class="fa-solid fa-code" aria-hidden="true"></i><strong>Automatic Python setup</strong><span>Installs Python 3.12 x64 if needed</span></div>
- <div><i class="fa-solid fa-camera" aria-hidden="true"></i><strong>Working webcam</strong><span>Allow camera access and exit older webcam privacy apps</span></div>
+ <div><i class="fa-solid fa-camera" aria-hidden="true"></i><strong>Working webcam</strong><span>Allow camera access and close apps that compete for the webcam</span></div>
  <div><i class="fa-solid fa-globe" aria-hidden="true"></i><strong>First-install internet</strong><span>Downloads libraries and models; monitoring works locally afterward</span></div></div>
  <p>Phone &amp; Camera Guard downloads CPU PyTorch, so first setup is larger and can take longer. Keep the installer open until it finishes.</p></div>
  <div class="steps"><div><span class="step-label">Download</span><h3>Choose and extract.</h3><p>Download your edition ZIP and extract the entire folder. Keep <strong>Install.cmd</strong>, <strong>Update.cmd</strong>, <strong>Uninstall.cmd</strong>, <strong>README.txt</strong> and <strong>app/</strong> together.</p></div><div><span class="step-label">Install</span><h3>One double-click.</h3><p>Run <strong>Install.cmd</strong>. It checks Python, installs requirements, creates a desktop shortcut and starts the app. Running it again starts your installed edition.</p></div><div><span class="step-label">Personalize</span><h3>Set your PIN.</h3><p>Choose a six-digit-or-longer app PIN. Face editions also guide you through an automatic face scan. No Capture click is needed.</p></div></div>
- <div class="enrollment-guide" id="face-enrollment"><span class="edition-number">Personal &amp; Multi-User Face Guard</span><h3>Your face. An easier setup.</h3><ol><li>On first launch, enter your name, choose and confirm your app PIN.</li><li>Use the camera preview on the left. Look straight, turn slightly left and right, then look straight again.</li><li>Follow scan progress; your face is saved automatically. Click Continue, then Done to resume monitoring.</li></ol><p>To manage faces later: tray → Manage Authorised Faces → enter PIN once. Add/Replace do not ask again while that window is open. Removing a face asks for your PIN once. Closing the manager ends that session.</p></div>
- <div class="enrollment-guide" id="manage-installation"><h3>Start. Update. Remove.</h3><p><strong>Start:</strong> use the desktop shortcut or Install.cmd. <strong>Update:</strong> extract the newer ZIP and run Update.cmd; app files and data are backed up. <strong>Uninstall:</strong> run Uninstall.cmd, verify your app PIN and choose whether to keep or delete saved data.</p><p>All three editions use separate installation folders and shortcuts. To switch, open the edition you want and approve the current app's normal PIN-protected Exit prompt. Only the last selected edition starts at Windows sign-in. Exit an older pre-migration installation manually before setup.</p><p class="edition-note">Old edition 03 maps to new 01; old 04 maps to new 02; old 05 maps to new 03. Matching legacy data is copied when appropriate; old installation files are kept.</p></div>
 
       <div class="shortcut">
         <div>

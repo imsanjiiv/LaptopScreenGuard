@@ -43,7 +43,7 @@ Get-CimInstance Win32_Process -Filter "Name = 'pythonw.exe' OR Name = 'python.ex
                             capture_output=True, text=True, timeout=30,
                             creationflags=subprocess.CREATE_NO_WINDOW)
     if result.returncode:
-        raise RuntimeError('Unable to check older apps. Exit older LaptopScreenGuard editions and retry.')
+        raise RuntimeError('Unable to check running instances. Exit other LaptopScreenGuard instances and retry.')
     return bool(result.stdout.strip())
 
 
@@ -94,8 +94,8 @@ def run(guard_type, base):
     server = None
     try:
         if legacy_running():
-            QtWidgets.QMessageBox.information(None, 'Older edition is running',
-                'Exit the older LaptopScreenGuard using its tray menu and PIN, then open this edition again.')
+            QtWidgets.QMessageBox.information(None, 'Another instance is running',
+                'Exit the running LaptopScreenGuard using its tray menu and PIN, then open this edition again.')
             return
         installation_lock = QtCore.QLockFile(str(base / 'LaptopScreenGuard.lock'))
         installation_lock.setStaleLockTime(0)
