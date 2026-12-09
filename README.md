@@ -1,13 +1,39 @@
 <div align="center">
-  <img src="assets/laptop-shield-logo.png" width="180" alt="LaptopScreenGuard logo">
-  <h1>LaptopScreenGuard</h1>
-  <p>Webcam-triggered visual privacy for Windows · Created by Sanjeev Kumar</p>
-  <p><a href="https://laptopscreenguard.vercel.app/">Website</a> · <a href="#choose-your-edition">Downloads</a> · <a href="#install-edition-5--single-setup">Edition 5 setup</a></p>
+
+# 🛡️ LaptopScreenGuard
+
+### Your screen. Your space.
+
+**Webcam-triggered screen privacy for Windows.**
+
+Automatically hide your workspace when your selected privacy trigger is detected.
+
+[![Windows](https://img.shields.io/badge/Windows_10_/_11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#requirements)
+[![Python](https://img.shields.io/badge/Python_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](#install-edition-5--single-setup)
+[![PIN Protection](https://img.shields.io/badge/PIN_Protected_Controls-092647?style=for-the-badge)](#everyday-use)
+[![Status](https://img.shields.io/badge/Preview_Release-F47621?style=for-the-badge)](#test-after-setup)
+
+<br>
+
+<a href="https://laptopscreenguard.vercel.app/">
+  <img
+    src="assets/laptopscreenguard-infographic.png"
+    alt="LaptopScreenGuard infographic showing webcam-triggered privacy features"
+    width="100%"
+  />
+</a>
+
+[![Visit Website](https://img.shields.io/badge/Visit_Website-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://laptopscreenguard.vercel.app/)
+[![Downloads](https://img.shields.io/badge/Download-F47621?style=for-the-badge&logo=github&logoColor=white)](#choose-your-edition)
+[![Report an Issue](https://img.shields.io/badge/Report_an_Issue-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/imsanjiiv/LaptopScreenGuard/issues)
+
 </div>
+
+---
 
 ## About
 
-LaptopScreenGuard hides your workspace with a branded privacy overlay when the selected webcam trigger is active. Each edition shows its logo, shield/trigger icon and a clear message. When its trigger clears and the restore rule is satisfied, your screen and input return.
+LaptopScreenGuard hides your workspace with a branded privacy overlay when the selected webcam trigger is active. The privacy screen shows the app logo, shield/trigger icon and a clear message, without an edition label. When its trigger clears and the restore rule is satisfied, your screen and input return.
 
 This guide covers **fresh installations**. Choose one edition for a Windows account.
 
@@ -102,14 +128,6 @@ Keep `control_security.py`, `privacy_overlay.py`, `LaptopScreenGuard.pyw` and th
 | 05 | Waiting for an authorized face |
 
 Camera messages take precedence if a phone and unusable camera view overlap. Shutter/cover rules infer conditions from the feed; they cannot always distinguish physical shutter closure, low light, obstruction or camera failure. Restore waits for the normal recovery rule.
-
-These are actual offscreen UI renders, not detection-performance results:
-
-![Phone Only privacy screen](assets/privacy-screen-edition-01.png)
-![Phone and Shutter privacy screen](assets/privacy-screen-edition-02.png)
-![Phone Shutter Cover privacy screen](assets/privacy-screen-edition-03.png)
-![Face Only privacy screen](assets/privacy-screen-edition-04.png)
-![Multi-User privacy screen](assets/privacy-screen-edition-05.png)
 
 ## Everyday use
 
@@ -208,6 +226,10 @@ Dependencies and models retain their own terms: [Ultralytics](https://www.ultral
 ## Report an issue
 
 Share your edition, Windows version, laptop model, steps and relevant log messages in [GitHub Issues](https://github.com/imsanjiiv/LaptopScreenGuard/issues). Do not upload PIN files, profiles or personal camera images.
+
+---
+
+<div align="center">
 
 ## 🌐 Explore LaptopScreenGuard
 
