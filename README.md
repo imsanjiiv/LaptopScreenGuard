@@ -164,32 +164,6 @@ Share your edition, Windows version, laptop model, steps and relevant log messag
 [![Visit Website](https://img.shields.io/badge/Visit_Website-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://laptopscreenguard.vercel.app/)
 [![GitHub Repository](https://img.shields.io/badge/GitHub_Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/imsanjiiv/LaptopScreenGuard)
 
-## 👨‍💻 Meet the Creator
-
-<a href="https://imsanjiiv.github.io/">
-  <img
-    src="https://imsanjiiv.github.io/assets/images/sanjeev-it-engineer.png"
-    alt="Sanjeev Kumar — IT Engineer and creator of LaptopScreenGuard"
-    width="180"
-  />
-</a>
-
-### Sanjeev Kumar
-
-**IT Engineer · System Administration · Networking · Cloud · Cybersecurity**
-
-Building practical tools through Python, automation and computer vision.
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://imsanjiiv.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/imsanjiiv/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/imsanjiiv)
-
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/imsanjiiv/)
-[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@imsanjiiv)
-[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/imsanjiiv1)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sanjeev753304@gmail.com)
-
-<br>
 
 💬 **Feedback, testing suggestions and contributions are welcome.**
 
