@@ -49,9 +49,9 @@ Every edition includes **Install**, **Update** and **Uninstall** controls. Insta
 
 | Edition | What hides the screen | Authorized faces | Download |
 | --- | --- | --- | --- |
-| **01 — Phone & Camera Guard** | Detected phone; shutter, covered lens or unusable camera feed | Not used | [Download ZIP](downloads/LaptopScreenGuard-01-Phone-Camera-Guard.zip) |
-| **02 — Personal Face Guard** | Your registered face is not recognized, or your eyes stay closed | 1 | [Download ZIP](downloads/LaptopScreenGuard-02-Personal-Face-Guard.zip) |
-| **03 — Multi-User Face Guard** | No registered open-eyed person is recognized | 1 required + 3 optional | [Download ZIP](downloads/LaptopScreenGuard-03-Multi-User-Face-Guard.zip) |
+| **01 Phone & Camera Guard** | Detected phone; shutter, covered lens or unusable camera feed | Not used | [Download ZIP](downloads/LaptopScreenGuard-01-Phone-Camera-Guard.zip) |
+| **02 Personal Face Guard** | Your registered face is not recognized, or your eyes stay closed | 1 | [Download ZIP](downloads/LaptopScreenGuard-02-Personal-Face-Guard.zip) |
+| **03 Multi-User Face Guard** | No registered open-eyed person is recognized | 1 required + 3 optional | [Download ZIP](downloads/LaptopScreenGuard-03-Multi-User-Face-Guard.zip) |
 
 Eyes-close detection is included **only in editions 02 and 03**. An authorized person's sustained eye closure activates privacy after about **0.8 seconds**; normal blinks should be ignored. No recognized open-eyed authorized person for about **two seconds** also hides the screen. In Multi-User, another recognized authorized person with open eyes can keep it visible.
 
