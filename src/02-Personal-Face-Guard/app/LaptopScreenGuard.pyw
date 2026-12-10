@@ -13,6 +13,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from control_security import ProtectedControls
 from privacy_overlay import PrivacyOverlay
 from face_store import FaceStore, authorized_present
+from monitoring import FacePresence, load_eyes_enabled, save_eyes_enabled
 
 BASE = Path(__file__).resolve().parent
 logging.basicConfig(
@@ -132,13 +133,23 @@ class OwnerFace:
         self.path = BASE / "owner-face.npz"
         self.store = FaceStore(self.path)
         self.enabled = self.path.exists()
-        self.last_seen = float("-inf")
+        self.presence = FacePresence(load_eyes_enabled(BASE))
         self.request = None
         self.message = None
         self.preview = None
         self.error = None
-        self.eye_closed = False
         self.pose = None
+
+    @property
+    def last_seen(self):
+        return self.presence.last_seen
+
+    @last_seen.setter
+    def last_seen(self, value):
+        # Existing enrollment/removal controls invalidate recognition here.
+        with self.presence._lock:
+            self.presence.last_seen = value
+            self.presence.closed_since = None
 
     @staticmethod
     def digest(pin, salt):
@@ -184,11 +195,13 @@ class OwnerFace:
                 # Associate eye landmarks with each matched face, never with a bystander.
                 observations = attention.inspect(small)
                 self.pose = observations[0][1] if len(observations) == 1 and len(features) == 1 else None
+                authorized = False
                 open_authorized = False
                 closed_authorized = False
                 for face, embedding in zip([] if faces is None else faces, features):
                     if not authorized_present(matcher, [embedding], profiles, cv2.FaceRecognizerSF_FR_COSINE):
                         continue
+                    authorized = True
                     x, y, w, h = face[:4]
                     associated = [o for o in observations if x <= o[0][0]*320 <= x+w and y <= o[0][1]*240 <= y+h]
                     if len(associated) == 1:
@@ -196,9 +209,7 @@ class OwnerFace:
                             open_authorized = True
                         else:
                             closed_authorized = True
-                self.eye_closed = closed_authorized and not open_authorized
-                if open_authorized:
-                    self.last_seen = previous
+                self.presence.observe(previous, authorized, open_authorized, closed_authorized)
         except Exception:
             logging.exception("Face recognition stopped")
             self.error = "Face engine unavailable. Check models and LaptopScreenGuard.log."
@@ -674,6 +685,11 @@ class Guard(ProtectedControls):
         self.pause_action = self.menu.addAction("Pause monitoring")
         self.pause_action.setCheckable(True)
         self.pause_action.toggled.connect(self.set_paused)
+        self.eyes_action = self.menu.addAction("Enable eyes-close detection")
+        self.eyes_action.setCheckable(True)
+        self.eyes_action.setChecked(self.owner.presence.eyes_enabled)
+        self.eyes_action.setToolTip("Optional: hide after eyes stay closed for 1.5 seconds. Default OFF.")
+        self.eyes_action.toggled.connect(self.set_eyes_enabled)
         self.menu.addAction("Manage Authorised Faces", self.manage_faces)
         self.menu.addAction("Exit LaptopScreenGuard", self.request_exit)
         self.tray.setContextMenu(self.menu)
@@ -692,6 +708,26 @@ class Guard(ProtectedControls):
         self.init_controls(face=True)
         if not self.owner.enabled:
             QtCore.QTimer.singleShot(300, self.enroll_face)
+
+    def set_eyes_enabled(self, enabled):
+        previous = self.owner.presence.eyes_enabled
+        if enabled == previous:
+            return
+        in_management = self.management is not None and self._management_pin is not None
+        if not in_management and not self.authorize_control("Change eyes-close detection"):
+            blocker = QtCore.QSignalBlocker(self.eyes_action)
+            self.eyes_action.setChecked(previous)
+            return
+        try:
+            save_eyes_enabled(BASE, enabled)
+        except OSError:
+            logging.exception("Unable to save eyes-close preference")
+            blocker = QtCore.QSignalBlocker(self.eyes_action)
+            self.eyes_action.setChecked(previous)
+            QtWidgets.QMessageBox.warning(None, "Eyes-close detection", "Could not save the setting. Please check free space and folder access.")
+            return
+        self.owner.presence.set_eyes_enabled(enabled)
+        self.tray.showMessage("LaptopScreenGuard", "Eyes-close detection ON · 1.5 seconds" if enabled else "Eyes-close detection OFF · Face recognition remains ON")
 
     def start_owner(self):
         if self.owner_thread is None or not self.owner_thread.is_alive():
@@ -790,7 +826,7 @@ class Guard(ProtectedControls):
         if message is not None and self.enrollment is None:
             self.owner.message = None
             self.tray.showMessage("LaptopScreenGuard", message)
-        owner_away = self.owner.enabled and now - self.owner.last_seen >= (0.8 if self.owner.eye_closed else 2.0)
+        owner_away = self.owner.enabled and self.owner.presence.away(now)
         cover = owner_away and not self.paused and self.enrollment is None and self.management is None
         if cover and not self.overlays:
             for screen in self.app.screens():
@@ -818,6 +854,7 @@ class Guard(ProtectedControls):
         status = "Enrolling face" if self.enrollment is not None else ("Paused" if self.paused else self.detector.status)
         if self.input_unavailable:
             status = "Input blocking unavailable. See LaptopScreenGuard.log."
+        status += " | Eyes: " + ("ON" if self.owner.presence.eyes_enabled else "OFF")
         self.tray.setToolTip(f"LaptopScreenGuard | Personal Face Guard | {status}")
 
 

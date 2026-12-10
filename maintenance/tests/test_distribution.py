@@ -87,7 +87,9 @@ class DistributionTests(unittest.TestCase):
             self.assertNotIn(old, text)
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S).group(1))
         self.assertEqual(schema['@graph'][0]['downloadUrl'], 'https://laptopscreenguard.vercel.app/#downloads')
-        self.assertIn('Eyes-close detection in both face editions', schema['@graph'][0]['featureList'])
+        self.assertIn('Optional eyes-close detection in both face editions; OFF by default', schema['@graph'][0]['featureList'])
+        self.assertIn('eyes must stay continuously closed for 1.5 seconds', text)
+        self.assertNotIn('0.8 seconds', text)
 
     def test_readme_matches_current_editions(self):
         text = (ROOT / 'README.md').read_text(encoding='utf-8')

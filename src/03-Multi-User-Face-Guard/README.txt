@@ -1,8 +1,8 @@
 LaptopScreenGuard - Multi-User Face Guard
-Version: 1.0.2-preview | Preview build
+Version: 1.0.3-preview | Preview build
 
 WHAT IT DOES
-Up to four registered people; any authorized person can restore the view. Automatic guided enrollment and eyes-close detection.
+Up to four registered people; any authorized person can restore the view. Automatic guided enrollment and optional eyes-close detection (default OFF).
 Screen privacy uses an overlay; this does not switch monitor power off.
 
 THE FIVE ITEMS
@@ -43,9 +43,16 @@ Add/Replace then need no additional PIN entry. Remove asks for the PIN once.
 Done/Close ends the authorization; reopening management requires the PIN again.
 On first setup, enter name + choose and confirm the app PIN. Guided pose scanning
 saves automatically. Cancel/Done closes management and resumes monitoring.
-Eyes closed about 0.8 seconds hides the screen; normal blinks should be ignored.
-No recognized open-eyed authorized person for about 2 seconds also hides it.
-Use good front lighting; glasses and camera position can affect eye measurement.
+EYES-CLOSE OPTION (DEFAULT OFF, including upgrades from the current release)
+Face recognition remains ON. Blinking/closed eyes do not trigger the eye rule.
+Right-click the tray icon > Enable eyes-close detection; tick to enable it.
+Changing this setting asks for the app PIN outside an authorized manager session.
+When enabled, eyes must stay continuously closed for 1.5 seconds to hide the screen.
+A normal blink resets on reopening. In Multi-User, any authorized open-eyed face wins.
+No recognized authorized face for about 2 seconds still hides the screen in either mode.
+The option is saved separately per edition and stays selected after restart/update.
+Use good front lighting; glasses and camera position can affect recognition.
+
 Ctrl+Shift+F12 opens the normal PIN-protected pause control.
 Face templates/photos stay locally on this account; do not share owner-face.npz.
 Webcam recognition is not Windows Hello or hardware-backed face unlock.

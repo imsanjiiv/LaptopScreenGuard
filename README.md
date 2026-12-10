@@ -33,15 +33,15 @@ Automatically hide your workspace when your selected privacy trigger is detected
 
 LaptopScreenGuard covers your workspace with a branded privacy overlay while your selected webcam trigger is active. Choose **Phone & Camera Guard**, **Personal Face Guard**, or **Multi-User Face Guard**. Webcam processing stays on your laptop after setup.
 
-Every edition includes **Install**, **Update** and **Uninstall** controls. Install also starts an already installed app. The face editions include automatic guided enrollment and eyes-close detection.
+Every edition includes **Install**, **Update** and **Uninstall** controls. Install also starts an already installed app. The face editions include automatic guided enrollment and optional eyes-close detection, **OFF by default**.
 
 > A visual privacy overlay complements Windows security. It does not replace Windows + L or prevent screenshots, recording, Task Manager termination or administrator actions.
 
 <table>
 <tr>
 <td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-phone-camera.svg" width="260" alt="Phone and Camera Guard"></a><br><strong>01 · Phone &amp; Camera</strong><br>Phone, shutter and lens cover</td>
-<td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-personal-face.svg" width="260" alt="Personal Face Guard"></a><br><strong>02 · Personal Face</strong><br>One face + eyes-close detection</td>
-<td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-multi-user-face.svg" width="260" alt="Multi-User Face Guard"></a><br><strong>03 · Multi-User Face</strong><br>Up to four faces + eyes-close detection</td>
+<td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-personal-face.svg" width="260" alt="Personal Face Guard"></a><br><strong>02 · Personal Face</strong><br>One face + optional eyes detection</td>
+<td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-multi-user-face.svg" width="260" alt="Multi-User Face Guard"></a><br><strong>03 · Multi-User Face</strong><br>Up to four faces + optional eyes detection</td>
 </tr>
 </table>
 
@@ -50,10 +50,12 @@ Every edition includes **Install**, **Update** and **Uninstall** controls. Insta
 | Edition | What hides the screen | Authorized faces | Download |
 | --- | --- | --- | --- |
 | **01 Phone & Camera Guard** | Detected phone; shutter, covered lens or unusable camera feed | Not used | [Download](downloads/LaptopScreenGuard-01-Phone-Camera-Guard.zip) |
-| **02 Personal Face Guard** | Your registered face is not recognized, or your eyes stay closed | 1 | [Download](downloads/LaptopScreenGuard-02-Personal-Face-Guard.zip) |
-| **03 Multi-User Face Guard** | No registered open-eyed person is recognized | 1 required + 3 optional | [Download](downloads/LaptopScreenGuard-03-Multi-User-Face-Guard.zip) |
+| **02 Personal Face Guard** | Your registered face is not recognized; optional eyes-close rule | 1 | [Download](downloads/LaptopScreenGuard-02-Personal-Face-Guard.zip) |
+| **03 Multi-User Face Guard** | No registered person is recognized; optional eyes-close rule | 1 required + 3 optional | [Download](downloads/LaptopScreenGuard-03-Multi-User-Face-Guard.zip) |
 
-Eyes-close detection is included **only in editions 02 and 03**. An authorized person's sustained eye closure activates privacy after about **0.8 seconds**; normal blinks should be ignored. No recognized open-eyed authorized person for about **two seconds** also hides the screen. In Multi-User, another recognized authorized person with open eyes can keep it visible.
+Eyes-close detection is optional **only in editions 02 and 03**, and **OFF by default**, including updates from versions without this option. Face recognition remains active. To enable it, right-click the tray icon → **Enable eyes-close detection** and verify your app PIN. The setting is saved per edition and remembered after restart/update.
+
+When enabled, eyes must stay continuously closed for **1.5 seconds** to activate privacy; reopening resets the timer. In Multi-User, any recognized authorized person with open eyes keeps the screen visible. With either setting, no recognized authorized face for about **two seconds** hides the screen. Camera/recognition conditions can affect detection.
 
 Phone/camera checks infer conditions from the feed. A dark image, partial cover, camera permissions or other conditions can affect detection.
 
@@ -106,7 +108,7 @@ Only the **last selected edition** starts at Windows sign-in. Different editions
 
 ## Update, backup and uninstall
 
-**Update:** download and extract the new ZIP for the **same edition**, then run **Update.cmd**. Exit the active edition or authorize its Exit prompt. The script applies the files in that downloaded package; it is not an automatic online updater. Local PIN/faces are preserved. Application/data backups are saved under the installation's `update-backups` folder. Dependency downloads may require internet; dependency/environment changes are not part of the application-file rollback.
+**Update:** download and extract the new ZIP for the **same edition**, then run **Update.cmd**. Exit the active edition or authorize its Exit prompt. The script applies the files in that downloaded package; it is not an automatic online updater. Local PIN/faces and the eyes-close preference are preserved. Application/data backups are saved under the installation's `update-backups` folder. Dependency downloads may require internet; dependency/environment changes are not part of the application-file rollback.
 
 **Uninstall:** run **Uninstall.cmd** from the extracted package. Verify the edition's app PIN, confirm removal, and press Enter to keep saved data or type `DELETE` to delete it. Only that edition is removed; other editions and shared Python stay. Kept data is stored in `%LOCALAPPDATA%\LaptopScreenGuard\saved-data\<edition-id>` for reinstall. Windows cleanup finishes after the helper exits; check the edition's `-uninstall.log` in `%LOCALAPPDATA%\LaptopScreenGuard` if needed. Keep the extracted ZIP/scripts until removal completes.
 

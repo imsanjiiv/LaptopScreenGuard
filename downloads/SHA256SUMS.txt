@@ -1,3 +1,3 @@
 ae3c460b6e22bd6f87cc78df45545d03ecd37de796ce6b8f13408404bf54ace2  LaptopScreenGuard-01-Phone-Camera-Guard.zip
-1ffcaf0adf68f09783d567d3adc846d7e90adeb1f79035cc2dc571314c6fa122  LaptopScreenGuard-02-Personal-Face-Guard.zip
-b7bd26f9081968797ff5634627c74b698ae3c6f49d453a2303dde125bb8ceeb2  LaptopScreenGuard-03-Multi-User-Face-Guard.zip
+e56ac43913cfd9e5866b2ca5e2427a31a1564cd106530f4868292eba19a63339  LaptopScreenGuard-02-Personal-Face-Guard.zip
+21ff4de7a851f9ca61ac2f78c4494b6a9911cada70a344ae0ced209546e1ed24  LaptopScreenGuard-03-Multi-User-Face-Guard.zip

@@ -12,7 +12,7 @@
     "name": "Personal Face Guard",
     "kind": "personal",
     "max_faces": 1,
-    "version": "1.0.2-preview",
+    "version": "1.0.3-preview",
     "download": "LaptopScreenGuard-02-Personal-Face-Guard.zip"
   },
   {
@@ -20,7 +20,7 @@
     "name": "Multi-User Face Guard",
     "kind": "multi",
     "max_faces": 4,
-    "version": "1.0.2-preview",
+    "version": "1.0.3-preview",
     "download": "LaptopScreenGuard-03-Multi-User-Face-Guard.zip"
   }
 ]

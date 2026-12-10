@@ -32,6 +32,7 @@ with tempfile.TemporaryDirectory() as temporary:
   (setup.TARGET/name).write_bytes(b'old '+name.encode())
  (setup.TARGET/'manifest.json').write_bytes(b'old manifest')
  (setup.TARGET/'control-pin.json').write_bytes(b'original PIN')
+ (setup.TARGET/'monitoring-settings.json').write_text('{"eyes_enabled":true}')
  replace=os.replace
  count=[0]
  def broken_replace(src,dst):
@@ -42,6 +43,7 @@ with tempfile.TemporaryDirectory() as temporary:
   try:setup.install_files(manifest);raise AssertionError('failure expected')
   except OSError:pass
  assert (setup.TARGET/'control-pin.json').read_bytes()==b'original PIN'
+ assert (setup.TARGET/'monitoring-settings.json').read_text()=='{"eyes_enabled":true}'
  for name in manifest:assert (setup.TARGET/name).read_bytes()==b'old '+name.encode()
  setup.install_files(manifest)
  for name in manifest:assert (setup.TARGET/name).read_bytes()==(folder/'app'/name).read_bytes()
@@ -96,6 +98,7 @@ with tempfile.TemporaryDirectory() as temporary:
  setup.TARGET=setup.ROOT/config['id'];setup.TARGET.mkdir(parents=True)
  (setup.TARGET/'edition.json').write_text(json.dumps(config))
  (setup.TARGET/'control-pin.json').write_bytes(b'PIN bytes preserved')
+ (setup.TARGET/'monitoring-settings.json').write_text('{"eyes_enabled":true}')
  dummy_lock=SimpleNamespace(unlock=lambda:None)
  from control_security import ControlPIN
  with patch.object(setup,'stop_installed',return_value=dummy_lock), patch.object(setup,'shortcuts'), patch.object(ControlPIN,'exists',return_value=True), patch.object(ControlPIN,'verify',return_value=False), patch('getpass.getpass',return_value='bad'), patch.object(setup.subprocess,'Popen') as process:
@@ -110,6 +113,10 @@ with tempfile.TemporaryDirectory() as temporary:
    saved=setup.ROOT/'saved-data'/config['id']/'control-pin.json'
    assert saved.exists()!=purge
    if not purge:assert saved.read_bytes()==b'PIN bytes preserved'
+   if config['kind']!='phone':
+    settings=setup.ROOT/'saved-data'/config['id']/'monitoring-settings.json'
+    assert settings.exists()!=purge
+    if not purge:assert settings.read_text()=='{"eyes_enabled":true}'
 # Install on an existing healthy edition starts it without dependency downloads.
 with tempfile.TemporaryDirectory() as temporary:
  setup.TARGET=Path(temporary)

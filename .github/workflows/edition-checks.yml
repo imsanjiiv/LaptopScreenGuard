@@ -37,6 +37,10 @@ jobs:
         run: python maintenance/tests/check_pin_session.py src/02-Personal-Face-Guard
       - name: Multi-user PIN-session flow
         run: python maintenance/tests/check_pin_session.py src/03-Multi-User-Face-Guard
+      - name: Personal face eyes opt-in and blink regression
+        run: python maintenance/tests/check_eyes_option.py src/02-Personal-Face-Guard
+      - name: Multi-user eyes opt-in and blink regression
+        run: python maintenance/tests/check_eyes_option.py src/03-Multi-User-Face-Guard
       - name: Parse Windows setup scripts
         if: runner.os == 'Windows'
         shell: powershell

@@ -14,7 +14,7 @@ SOURCE = Path(__file__).resolve().parent
 CONFIG = json.loads((SOURCE / 'edition.json').read_text(encoding='utf-8'))
 ROOT = Path(os.environ.get('LOCALAPPDATA', Path.home())) / 'LaptopScreenGuard'
 TARGET = ROOT / CONFIG['id']
-DATA_FILES = ('owner-face.npz', 'control-pin.json')
+DATA_FILES = ('owner-face.npz', 'control-pin.json', 'monitoring-settings.json')
 FACE_MODELS = {
     'face_detection_yunet_2023mar.onnx': 'https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx',
     'face_recognition_sface_2021dec.onnx': 'https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx',

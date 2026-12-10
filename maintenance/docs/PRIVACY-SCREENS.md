@@ -6,7 +6,7 @@
 | 02 — Personal Face Guard | Waiting for your registered face |
 | 03 — Multi-User Face Guard | Waiting for an authorized face |
 
-The footer shows LaptopScreenGuard without an edition number. The face-edition screen also appears when an authorized open-eyed face is unavailable due to sustained eye closure.
+The footer shows LaptopScreenGuard without an edition number. In the face editions, eyes-close detection is optional and OFF by default. If enabled from the tray menu, continuous eye closure for 1.5 seconds also activates the overlay. Face recognition remains active in either mode.
 
 Camera messages infer the feed condition; they cannot prove physical shutter closure or distinguish every cause of darkness. The app uses an overlay rather than powering off a monitor.
 
