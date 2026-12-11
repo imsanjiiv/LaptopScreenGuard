@@ -1,0 +1,10 @@
+Third-party components retain their original licenses.
+Python 3.12.10: https://www.python.org/psf/license/
+Qt/PySide6 Essentials 6.8.3: LGPLv3/GPLv3/commercial; https://doc.qt.io/qtforpython-6/licenses.html
+OpenCV 4.11: https://github.com/opencv/opencv
+Ultralytics 8.3.161 and YOLO11n model: AGPL-3.0; https://github.com/ultralytics/ultralytics
+PyTorch 2.6.0+cpu: BSD-style; https://github.com/pytorch/pytorch
+Torchvision 0.21.0+cpu: BSD-style; https://github.com/pytorch/vision
+Wheel license files and metadata are retained in runtime/Lib/site-packages.
+Runtime DLLs and Python modules remain separate/replaceable. Unused Torch static
+C/C++ development import libraries, headers and debug files are excluded.

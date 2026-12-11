@@ -29,3 +29,7 @@ update-backups/
 *.npz
 *.download
 *.setup.tmp
+
+# Rebuilt desktop installers and private runtime
+/build/
+*.res

@@ -91,35 +91,47 @@ class ProtectedControls:
             self.auth_active = False
 
     def authorize_control(self, action, on_verified=None):
-        if self.auth_active:
-            return False
-        # Face Only obtains its control PIN from the first face enrollment.
-        if not self.control_pin.exists():
-            if self.control_pin.face:
-                self.tray.showMessage("LaptopScreenGuard", "Enroll your face and set its PIN first.")
-            return False
-        if time.monotonic() < self.auth_retry_after:
-            self.tray.showMessage("LaptopScreenGuard", "Too many incorrect attempts. Try again in 30 seconds.")
+        if self.auth_active or not self.control_pin.exists():
             return False
         self.auth_active = True
         self.input_guard.stop()
+        dialog = QtWidgets.QDialog()
+        dialog.setWindowTitle("LaptopScreenGuard | Enter app PIN")
+        dialog.setWindowIcon(self.app.windowIcon())
+        dialog.setWindowFlag(QtCore.Qt.WindowType.WindowStaysOnTopHint, True)
+        dialog.setMinimumWidth(400)
+        dialog.setStyleSheet("QDialog{background:#fff;} QLabel{color:#14273e;} QLineEdit{padding:12px;border:1px solid #dae1eb;border-radius:7px;} QPushButton{padding:10px 22px;}")
+        layout=QtWidgets.QVBoxLayout(dialog)
+        layout.addWidget(QtWidgets.QLabel(action))
+        field=QtWidgets.QLineEdit();field.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password);layout.addWidget(field)
+        error=QtWidgets.QLabel();error.setStyleSheet("color:#c62828");error.setWordWrap(True);layout.addWidget(error)
+        buttons=QtWidgets.QDialogButtonBox(QtWidgets.QDialogButtonBox.StandardButton.Cancel)
+        submit=buttons.addButton("Continue",QtWidgets.QDialogButtonBox.ButtonRole.ActionRole);layout.addWidget(buttons)
+        verified=[]
+        def refresh():
+            remaining=max(0,int(self.auth_retry_after-time.monotonic()+0.99))
+            submit.setEnabled(not remaining)
+            if remaining:error.setText(f"Too many attempts. Try again in {remaining} seconds.")
+            elif error.text().startswith("Too many"):error.setText("Enter your PIN to try again.")
+        def check():
+            if time.monotonic()<self.auth_retry_after:return
+            if self.control_pin.verify(field.text()):
+                verified.append(field.text());self.auth_failures=0;dialog.accept();return
+            self.auth_failures+=1
+            field.setStyleSheet("border:1px solid #d32f2f;padding:12px;border-radius:7px;")
+            error.setText("Incorrect PIN. Please try again.")
+            field.selectAll();field.setFocus();submit.setText("Try again")
+            if self.auth_failures>=5:
+                self.auth_failures=0;self.auth_retry_after=time.monotonic()+30
+            refresh()
+        submit.clicked.connect(check);field.returnPressed.connect(check);buttons.rejected.connect(dialog.reject)
+        timer=QtCore.QTimer(dialog);timer.timeout.connect(refresh);timer.start(200);refresh()
         try:
-            pin = self.pin_dialog(action, "Enter your app PIN to " + action.lower() + ".")
-            if pin is None:
-                return False
-            if self.control_pin.verify(pin):
-                self.auth_failures = 0
-                if on_verified is not None:
-                    on_verified(pin)
-                return True
-            self.auth_failures += 1
-            if self.auth_failures >= 5:
-                self.auth_retry_after = time.monotonic() + 30
-                self.auth_failures = 0
-            self.tray.showMessage("LaptopScreenGuard", "Incorrect PIN. Action canceled.")
-            return False
+            if dialog.exec()!=QtWidgets.QDialog.DialogCode.Accepted:return False
+            if on_verified is not None:on_verified(verified[0])
+            return True
         finally:
-            self.auth_active = False
+            self.auth_active=False
 
     def request_exit(self):
         if self.authorize_control("Exit LaptopScreenGuard"):

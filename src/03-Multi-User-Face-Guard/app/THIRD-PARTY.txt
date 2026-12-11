@@ -1,0 +1,9 @@
+Third-party components retain their original licenses.
+Python 3.12.10: https://www.python.org/psf/license/
+Qt / PySide6 Essentials 6.8.3: LGPLv3/GPLv3/commercial; https://doc.qt.io/qtforpython-6/licenses.html
+OpenCV 4.11 / OpenCV Zoo: https://github.com/opencv/opencv_zoo
+MediaPipe 0.10.21: Apache 2.0; https://github.com/google-ai-edge/mediapipe
+YuNet model: MIT; https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+SFace model: Apache 2.0; https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
+Wheel license files and distribution metadata are retained in runtime/Lib/site-packages.
+Bundled libraries remain separate replaceable DLLs/modules in the private runtime.

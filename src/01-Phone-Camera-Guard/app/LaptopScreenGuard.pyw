@@ -1,6 +1,7 @@
 """Local webcam phone detection for the signed-in Windows desktop."""
 import ctypes
 import logging
+import os
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 import threading
@@ -10,7 +11,10 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from control_security import ProtectedControls
 from privacy_overlay import PrivacyOverlay
 
-BASE = Path(__file__).resolve().parent
+ASSETS = Path(__file__).resolve().parent
+BASE = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "LaptopScreenGuard" / "PhoneCameraGuard"
+BASE.mkdir(parents=True, exist_ok=True)
+os.environ.setdefault("YOLO_CONFIG_DIR",str(BASE / "detector-config"))
 logging.basicConfig(
     handlers=[RotatingFileHandler(BASE / "LaptopScreenGuard.log", maxBytes=250_000, backupCount=1)],
     level=logging.INFO,
@@ -78,6 +82,9 @@ class Detector(threading.Thread):
         self.last_phone = float("-inf")
         self.status = "Opening camera"
         self.model_status = "Loading phone detector"
+        self.model_ready = False
+        self.camera_index = 0
+        self.reconnect_requested = threading.Event()
 
     def publish_unusable(self):
         self.camera_state = (time.monotonic(), False)
@@ -90,11 +97,12 @@ class Detector(threading.Thread):
             threading.Thread(target=self.detect_phones, daemon=True).start()
             while not self.stop.is_set():
                 self.status = "Opening camera"
-                capture = cv2.VideoCapture(CAMERA_INDEX, cv2.CAP_DSHOW)
+                self.reconnect_requested.clear()
+                capture = cv2.VideoCapture(self.camera_index, cv2.CAP_DSHOW)
                 try:
                     capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
                     capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-                    while capture.isOpened() and not self.stop.is_set():
+                    while capture.isOpened() and not self.stop.is_set() and not self.reconnect_requested.is_set():
                         ok, frame = capture.read()
                         if not ok or frame is None or not frame.size:
                             self.publish_unusable()
@@ -128,12 +136,13 @@ class Detector(threading.Thread):
             torch.set_num_threads(2)
             from ultralytics import YOLO
 
-            model_file = BASE / "yolo11n.pt"
+            model_file = ASSETS / "yolo11n.pt"
             if not model_file.is_file():
                 raise FileNotFoundError(model_file)
             model = YOLO(str(model_file))
             phone_class = next(key for key, name in model.names.items() if name == "cell phone")
             self.model_status = ""
+            self.model_ready = True
             last_processed = None
             while not self.stop.is_set():
                 sample = self.latest_frame
@@ -150,6 +159,7 @@ class Detector(threading.Thread):
                     self.last_phone = time.monotonic()
                 self.stop.wait(0.12)
         except Exception:
+            self.model_ready = False
             self.model_status = "Phone detector error. See LaptopScreenGuard.log."
             logging.exception("Phone detection stopped")
 
@@ -228,22 +238,30 @@ class Guard(ProtectedControls):
         self.app = app
         self.install_base = BASE
         self.auth_active = False
+        self.settings_panel = None
+        self._settings_pin = None
+        self._initial_settings = not (BASE / "control-pin.json").exists()
         self.paused = False
         self.hotkey_down = False
         self.input_guard = InputGuard()
         self.input_unavailable = False
         self.overlays = []
         self.detector = Detector()
+        from desktop_helpers import load_camera
+        self.detector.camera_index = load_camera(BASE)
+        self.camera_preview_active = False
         self.protection = ScreenProtection(time.monotonic())
         self.tray = QtWidgets.QSystemTrayIcon(
-            QtGui.QIcon(str(BASE / "LaptopScreenGuard.png")), app
+            QtGui.QIcon(str(ASSETS / "LaptopScreenGuard.png")), app
         )
         self.menu = QtWidgets.QMenu()
+        self.menu.addAction("Open LaptopScreenGuard",self.show_settings)
         self.pause_action = self.menu.addAction("Pause monitoring")
         self.pause_action.setCheckable(True)
         self.pause_action.toggled.connect(self.set_paused)
         self.menu.addAction("Exit LaptopScreenGuard", self.request_exit)
         self.tray.setContextMenu(self.menu)
+        self.tray.activated.connect(self.tray_activated)
         self.tray.show()
         app.screenAdded.connect(self.rebuild_overlays)
         app.screenRemoved.connect(self.rebuild_overlays)
@@ -255,6 +273,50 @@ class Guard(ProtectedControls):
         self.detector.start()
 
         self.init_controls(face=False)
+
+    def tray_activated(self, reason):
+        if reason == QtWidgets.QSystemTrayIcon.ActivationReason.DoubleClick:
+            self.show_settings()
+
+    def show_settings(self):
+        if self.settings_panel is not None:
+            self.settings_panel.showNormal()
+            self.settings_panel.raise_()
+            self.settings_panel.activateWindow()
+            return
+        pin = []
+        if self.control_pin.exists() and not self._initial_settings and not self.authorize_control("Open app settings", on_verified=pin.append):
+            return
+        self._initial_settings = False
+        self._settings_pin = pin[0] if pin else None
+        from phone_ui import SettingsWindow
+        self.settings_panel = SettingsWindow(self)
+        self.rebuild_overlays()
+        self.settings_panel.finished.connect(self.close_settings)
+        self.settings_panel.show()
+
+    def close_settings(self, _result):
+        panel = self.settings_panel
+        self.settings_panel = None
+        self._settings_pin = None
+        self.camera_preview_active = False
+        if panel is not None:
+            panel.refresh_timer.stop()
+            panel.deleteLater()
+
+    def authorize_control(self, action, on_verified=None):
+        reusable = ("Reconnect camera", "Test camera")
+        if action in reusable and self.settings_panel is not None and self._settings_pin is not None:
+            if on_verified is not None:
+                on_verified(self._settings_pin)
+            return True
+        return super().authorize_control(action, on_verified)
+
+    def request_exit(self):
+        if not self.control_pin.exists():
+            self.app.quit()
+        else:
+            super().request_exit()
 
     def rebuild_overlays(self, *_):
         for overlay in self.overlays:
@@ -274,7 +336,7 @@ class Guard(ProtectedControls):
 
         now = time.monotonic()
         cover = self.protection.update(
-            now, self.detector.camera_state, self.detector.last_phone, self.paused
+            now, self.detector.camera_state, self.detector.last_phone, self.paused or self.camera_preview_active or not self.control_pin.exists() or not self.detector.model_ready
         )
         # A camera block takes precedence when several triggers overlap.
         reason = ("cover" if PROTECTION_MODE == 3 else "camera") if self.protection.camera_blocked else "phone"
@@ -282,7 +344,7 @@ class Guard(ProtectedControls):
             active_overlay.set_reason(reason)
         if cover and not self.overlays:
             for screen in self.app.screens():
-                overlay = PrivacyOverlay(1, reason, BASE / "LaptopScreenGuard.png")
+                overlay = PrivacyOverlay(1, reason, ASSETS / "LaptopScreenGuard.png")
                 overlay.setWindowFlags(
                     QtCore.Qt.WindowType.FramelessWindowHint
                     | QtCore.Qt.WindowType.WindowStaysOnTopHint
@@ -313,7 +375,7 @@ class Guard(ProtectedControls):
 
 def main():
     from edition_runtime import run
-    run(Guard, BASE)
+    run(Guard, ASSETS, data_base=BASE)
 
 
 if __name__ == '__main__':

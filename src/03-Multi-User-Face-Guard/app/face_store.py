@@ -80,7 +80,7 @@ class FaceStore:
                     raise ValueError('Invalid face sample. Capture again.')
                 if replace_id is None:
                     if len(profiles) >= MAX_FACES:
-                        raise ValueError('Maximum four faces. Replace or remove one first.')
+                        raise ValueError('This edition allows one face. Use Replace to change it.')
                     replace_id = uuid.uuid4().hex
                     profiles.append((replace_id, name, f.copy()))
                 else:

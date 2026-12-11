@@ -1,7 +1,13 @@
 {
-  "id": "02-Personal-Face-Guard",
-  "name": "Personal Face Guard",
+  "key": "personal",
+  "title": "Personal Face Guard",
+  "data": "PersonalFaceGuard",
+  "id": "PersonalFaceGuard",
+  "install": "LaptopScreenGuard-Personal",
+  "reg": "LaptopScreenGuardPersonal",
+  "short": "Personal",
   "kind": "personal",
   "max_faces": 1,
-  "version": "1.0.3-preview"
+  "version": "1.3.1",
+  "name": "Personal Face Guard"
 }

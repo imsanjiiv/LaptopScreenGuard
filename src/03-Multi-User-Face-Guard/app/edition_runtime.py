@@ -48,15 +48,14 @@ Get-CimInstance Win32_Process -Filter "Name = 'pythonw.exe' OR Name = 'python.ex
 
 
 def activate_startup(base):
-    """Only the last selected edition starts at sign-in."""
-    startup = Path(os.environ['APPDATA']) / 'Microsoft/Windows/Start Menu/Programs/Startup'
-    startup.mkdir(parents=True, exist_ok=True)
-    pythonw = base / 'venv/Scripts/pythonw.exe'
-    (startup / 'LaptopScreenGuard-Selected.cmd').write_text(
-        '@start "" "' + str(pythonw) + '" "' + str(base / 'LaptopScreenGuard.pyw') + '"\r\n')
+    from app_ui import startup_enabled, set_startup
+    if startup_enabled():
+        set_startup(True)
 
 
-def run(guard_type, base):
+def run(guard_type, base, data_base=None):
+    import sys
+    data_base = data_base or base
     ROOT.mkdir(parents=True, exist_ok=True)
     app = QtWidgets.QApplication([])
     from PySide6 import QtGui
@@ -68,27 +67,23 @@ def run(guard_type, base):
     app.setQuitOnLastWindowClosed(False)
     lock = QtCore.QLockFile(str(ROOT / 'active.lock'))
     lock.setStaleLockTime(0)
-    if not lock.tryLock(0):
+    if not lock.tryLock(10000 if '--handoff' in sys.argv else 0):
         active = ROOT / 'active-edition.json'
         try:
             same_edition = json.loads(active.read_text())['id'] == config['id']
         except (OSError, ValueError, KeyError):
             same_edition = False
         if same_edition:
-            QtWidgets.QMessageBox.information(None, 'LaptopScreenGuard', 'This edition is already running. Open its menu from the system tray.')
+            if '--background' in sys.argv:
+                return
+            client = QtNetwork.QLocalSocket()
+            client.connectToServer(SOCKET)
+            if client.waitForConnected(1500):
+                client.write(b'show\n'); client.flush(); client.waitForBytesWritten(1000)
             return
-        answer = QtWidgets.QMessageBox.question(None, 'Switch LaptopScreenGuard edition',
-            'Another edition is active. Stop it and start ' + config['name']
-            + '?\nEnter the current edition PIN in its Exit prompt.')
-        if answer != QtWidgets.QMessageBox.StandardButton.Yes:
-            return
-        if not request_stop():
-            QtWidgets.QMessageBox.information(None, 'Switch canceled',
-                'The current edition did not authorize Exit. Close it using its tray menu and PIN, then open the new edition.')
-            return
-        if not lock.tryLock(5000):
-            QtWidgets.QMessageBox.warning(None, 'LaptopScreenGuard', 'The previous app is still closing. Try again in a moment.')
-            return
+        QtWidgets.QMessageBox.information(None, 'Another edition is active',
+            'Uninstall the other LaptopScreenGuard edition from Windows Settings > Apps before using this edition.')
+        return
     guard = None
     installation_lock = None
     server = None
@@ -97,7 +92,7 @@ def run(guard_type, base):
             QtWidgets.QMessageBox.information(None, 'Another instance is running',
                 'Exit the running LaptopScreenGuard using its tray menu and PIN, then open this edition again.')
             return
-        installation_lock = QtCore.QLockFile(str(base / 'LaptopScreenGuard.lock'))
+        installation_lock = QtCore.QLockFile(str(data_base / 'LaptopScreenGuard.lock'))
         installation_lock.setStaleLockTime(0)
         if not installation_lock.tryLock(0):
             QtWidgets.QMessageBox.information(None, 'LaptopScreenGuard', 'This edition is being updated. Try again when setup completes.')
@@ -115,9 +110,13 @@ def run(guard_type, base):
                 if not peer.canReadLine():
                     return
                 command = bytes(peer.readLine(64)).strip()
+                if command == b'show':
+                    guard.show_settings()
+                    peer.disconnectFromServer()
+                    return
                 if command != b'exit' or guard.auth_active:
                     peer.write(b'NO\n'); peer.flush(); return
-                allowed = guard.authorize_control('Exit LaptopScreenGuard')
+                allowed = not guard.control_pin.exists() or guard.authorize_control('Exit LaptopScreenGuard')
                 peer.write(b'OK\n' if allowed else b'NO\n')
                 peer.flush()
                 peer.waitForBytesWritten(1000)
@@ -131,9 +130,11 @@ def run(guard_type, base):
         server.newConnection.connect(connected)
         if not server.listen(SOCKET):
             import logging
-            logging.warning('Edition switching channel unavailable: %s', server.errorString())
-            guard.tray.showMessage('LaptopScreenGuard', 'To switch editions, Exit this app using its tray menu first.')
+            logging.warning('App control channel unavailable: %s', server.errorString())
+            guard.tray.showMessage('LaptopScreenGuard', 'App control channel unavailable. Exit using the tray menu before updating.')
         activate_startup(base)
+        if '--background' not in sys.argv or not guard.control_pin.exists():
+            QtCore.QTimer.singleShot(350, guard.show_settings)
         app.exec()
     except Exception as error:
         import logging

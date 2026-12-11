@@ -1,0 +1,97 @@
+name: Build Windows desktop apps
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'maintenance/desktop/**', 'maintenance/editions.json', '.github/workflows/desktop-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [phone, personal, multi]
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and Qt prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y nsis gcc-mingw-w64-x86-64 libegl1 libopengl0
+          python -m pip install numpy==1.26.4 PySide6-Essentials==6.8.3
+      - name: Stage source and run UI regression checks
+        run: |
+          python maintenance/desktop/build.py "${{ matrix.edition }}" --stage-only
+          if [ "${{ matrix.edition }}" = multi ]; then
+            python maintenance/desktop/test_multi.py build/multi
+          else
+            python maintenance/desktop/test_editions.py "${{ matrix.edition }}" "build/${{ matrix.edition }}"
+          fi
+      - name: Compile self-contained offline EXE
+        run: python maintenance/desktop/build.py "${{ matrix.edition }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.edition }}
+          path: build/release/*
+          compression-level: 0
+          retention-days: 7
+  windows-check:
+    needs: build
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: phone
+            install: LaptopScreenGuard-Phone
+          - edition: personal
+            install: LaptopScreenGuard-Personal
+          - edition: multi
+            install: LaptopScreenGuard-MultiUser
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer-${{ matrix.edition }}
+          path: installers
+      - name: Check checksum, install, import/model healthcheck and desktop UI
+        shell: pwsh
+        run: |
+          $line = (Get-Content "installers/${{ matrix.edition }}-SHA256.txt").Trim()
+          $parts = $line -split '\s+', 2
+          $exe = Join-Path (Resolve-Path installers) $parts[1]
+          if ((Get-FileHash $exe -Algorithm SHA256).Hash.ToLower() -ne $parts[0]) { throw 'Checksum mismatch' }
+          $process = Start-Process -FilePath $exe -ArgumentList '/S' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Setup failed: $($process.ExitCode)" }
+          $install = Join-Path $env:LOCALAPPDATA 'Programs/${{ matrix.install }}'
+          & "$install/runtime/python.exe" maintenance/desktop/windows_smoke.py "$install"
+          if ($LASTEXITCODE -ne 0) { throw 'Installed dashboard smoke check failed' }
+          $process = Start-Process -FilePath "$install/Uninstall.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw 'Uninstall failed' }
+          if (Test-Path "$install/LaptopScreenGuard.exe") { throw 'App was not removed' }
+  release:
+    needs: windows-check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          path: release
+          merge-multiple: true
+      - name: Publish verified Windows installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat release/*-SHA256.txt > release/SHA256SUMS.txt
+          rm release/*-SHA256.txt
+          gh release create v1.3.1 release/* --draft --target "$GITHUB_SHA" --title 'LaptopScreenGuard 1.3.1 — Windows desktop apps' --notes-file maintenance/desktop/RELEASE.md
+          gh release edit v1.3.1 --draft=false --latest

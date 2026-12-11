@@ -15,7 +15,9 @@ from privacy_overlay import PrivacyOverlay
 from face_store import FaceStore, authorized_present
 from monitoring import FacePresence, load_eyes_enabled, save_eyes_enabled
 
-BASE = Path(__file__).resolve().parent
+ASSETS = Path(__file__).resolve().parent
+BASE = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "LaptopScreenGuard" / "MultiUserFaceGuard"
+BASE.mkdir(parents=True, exist_ok=True)
 logging.basicConfig(
     handlers=[RotatingFileHandler(BASE / "LaptopScreenGuard.log", maxBytes=250_000, backupCount=1)],
     level=logging.INFO,
@@ -28,6 +30,8 @@ class Detector(threading.Thread):
         super().__init__(daemon=True)
         self.stop = threading.Event()
         self.latest_frame = None
+        self.camera_index = 0
+        self.reconnect_requested = threading.Event()
         self.status = "Opening webcam"
 
     def run(self):
@@ -35,11 +39,12 @@ class Detector(threading.Thread):
             import cv2
 
             while not self.stop.is_set():
-                capture = cv2.VideoCapture(CAMERA_INDEX, cv2.CAP_DSHOW)
+                self.reconnect_requested.clear()
+                capture = cv2.VideoCapture(self.camera_index, cv2.CAP_DSHOW)
                 try:
                     capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
                     capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-                    while capture.isOpened() and not self.stop.is_set():
+                    while capture.isOpened() and not self.stop.is_set() and not self.reconnect_requested.is_set():
                         ok, frame = capture.read()
                         if not ok or frame is None or not frame.size:
                             break
@@ -161,8 +166,8 @@ class OwnerFace:
             from attention import Attention
             attention = Attention()
             cv2.setNumThreads(1)
-            finder = cv2.FaceDetectorYN.create(str(BASE / "face_detection_yunet_2023mar.onnx"), "", (320, 240))
-            matcher = cv2.FaceRecognizerSF.create(str(BASE / "face_recognition_sface_2021dec.onnx"), "")
+            finder = cv2.FaceDetectorYN.create(str(ASSETS / "face_detection_yunet_2023mar.onnx"), "", (320, 240))
+            matcher = cv2.FaceRecognizerSF.create(str(ASSETS / "face_recognition_sface_2021dec.onnx"), "")
             self.store.load()  # Validate existing data; a corrupt store stays protected.
             previous = None
             while not self.detector.stop.wait(0.20):
@@ -228,6 +233,10 @@ class ScanPreview(QtWidgets.QLabel):
         self.animation.timeout.connect(self.update)
         self.animation.start(40)
 
+    def resizeEvent(self, event):
+        self.setFixedHeight(round(self.width()*3/4))
+        super().resizeEvent(event)
+
     def paintEvent(self, event):
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
@@ -276,7 +285,7 @@ class EnrollmentDialog(QtWidgets.QDialog):
         self.scan_last = None
         self.scan_identity = None
         self.setWindowTitle("LaptopScreenGuard | Face Enrollment")
-        self.setWindowIcon(QtGui.QIcon(str(BASE / "LaptopScreenGuard.png")))
+        self.setWindowIcon(QtGui.QIcon(str(ASSETS / "LaptopScreenGuard.png")))
         self.resize(940, 560)
         self.setMinimumSize(800, 500)
         self.setStyleSheet("""
@@ -328,8 +337,8 @@ class EnrollmentDialog(QtWidgets.QDialog):
         content.addLayout(camera_column, 3)
         content.addLayout(details_column, 2)
         self.image = ScanPreview()
-        self.image.setMinimumSize(380, 250)
-        self.image.setSizePolicy(QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Expanding)
+        self.image.setMinimumSize(240, 180)
+        self.image.setSizePolicy(QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Fixed)
         camera_column.addWidget(self.image, 1)
         self.scan_title = QtWidgets.QLabel("Position your face inside the frame")
         self.scan_title.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
@@ -518,7 +527,7 @@ class EnrollmentDialog(QtWidgets.QDialog):
         rgb = cv2.cvtColor(cv2.flip(view, 1), cv2.COLOR_BGR2RGB)
         image = QtGui.QImage(rgb.data, rgb.shape[1], rgb.shape[0], rgb.strides[0], QtGui.QImage.Format.Format_RGB888).copy()
         pixmap = QtGui.QPixmap.fromImage(image).scaled(self.image.size(), QtCore.Qt.AspectRatioMode.KeepAspectRatio, QtCore.Qt.TransformationMode.SmoothTransformation)
-        self.image.setPixmap(pixmap)
+        self.image.setPixmap(QtGui.QPixmap.fromImage(image))
         self.status.setText(text)
         self.frame_time = timestamp
         self.feature = feature if ready else None
@@ -669,19 +678,26 @@ class Guard(ProtectedControls):
         self.auth_active = False
         self.enrollment = None
         self.management = None
+        self.face_management_active = False
+        self.camera_preview_active = False
         self._management_pin = None
+        self.settings_panel = None
+        self._settings_pin = None
         self.paused = False
         self.hotkey_down = False
         self.input_guard = InputGuard()
         self.input_unavailable = False
         self.overlays = []
         self.detector = Detector()
+        from desktop_helpers import load_camera
+        self.detector.camera_index = load_camera(BASE)
         self.owner = OwnerFace(self.detector)
         self.owner_thread = None
         self.tray = QtWidgets.QSystemTrayIcon(
-            QtGui.QIcon(str(BASE / "LaptopScreenGuard.png")), app
+            QtGui.QIcon(str(ASSETS / "LaptopScreenGuard.png")), app
         )
         self.menu = QtWidgets.QMenu()
+        self.menu.addAction("Open LaptopScreenGuard", self.show_settings)
         self.pause_action = self.menu.addAction("Pause monitoring")
         self.pause_action.setCheckable(True)
         self.pause_action.toggled.connect(self.set_paused)
@@ -693,6 +709,7 @@ class Guard(ProtectedControls):
         self.menu.addAction("Manage Authorised Faces", self.manage_faces)
         self.menu.addAction("Exit LaptopScreenGuard", self.request_exit)
         self.tray.setContextMenu(self.menu)
+        self.tray.activated.connect(self.tray_activated)
         self.tray.show()
         app.screenAdded.connect(self.rebuild_overlays)
         app.screenRemoved.connect(self.rebuild_overlays)
@@ -706,10 +723,57 @@ class Guard(ProtectedControls):
             self.start_owner()
 
         self.init_controls(face=True)
+
+
+    def tray_activated(self, reason):
+        if reason == QtWidgets.QSystemTrayIcon.ActivationReason.DoubleClick:
+            self.show_settings()
+
+    def show_settings(self):
+        if self.settings_panel is not None:
+            self.settings_panel.showNormal()
+            self.settings_panel.raise_()
+            self.settings_panel.activateWindow()
+            return
+        pin = []
+        if self.owner.enabled and not self.authorize_control("Open app settings", on_verified=pin.append):
+            return
+        self._settings_pin = pin[0] if pin else None
+        from app_ui import SettingsWindow
+        self.settings_panel = SettingsWindow(self)
+        self.rebuild_overlays()
+        self.settings_panel.finished.connect(self.close_settings)
+        self.settings_panel.show()
+
+    def close_settings(self, _result):
+        panel = self.settings_panel
+        self.settings_panel = None
+        self.face_management_active = False
+        self.camera_preview_active = False
+        self._settings_pin = None
+        if panel is not None:
+            panel.refresh_timer.stop()
+            panel.deleteLater()
+
+    def authorize_control(self, action, on_verified=None):
+        reusable = ("Manage authorized faces", "Change eyes-close detection", "Open face enrollment", "Reconnect camera", "Test camera")
+        if action in reusable and self.settings_panel is not None and self._settings_pin is not None:
+            if on_verified is not None:
+                on_verified(self._settings_pin)
+            return True
+        return super().authorize_control(action, on_verified)
+
+    def request_exit(self):
         if not self.owner.enabled:
-            QtCore.QTimer.singleShot(300, self.enroll_face)
+            self.app.quit()
+        else:
+            super().request_exit()
 
     def set_eyes_enabled(self, enabled):
+        if not self.owner.enabled:
+            with QtCore.QSignalBlocker(self.eyes_action):
+                self.eyes_action.setChecked(False)
+            return
         previous = self.owner.presence.eyes_enabled
         if enabled == previous:
             return
@@ -739,7 +803,7 @@ class Guard(ProtectedControls):
             self.enrollment.raise_()
             self.enrollment.activateWindow()
             return
-        authorized_pin = getattr(self, "_management_pin", None) if self.management is not None else None
+        authorized_pin = self._settings_pin or (getattr(self, "_management_pin", None) if self.management is not None else None)
         if self.owner.enabled and authorized_pin is None:
             verified = []
             if not self.authorize_control("Open face enrollment", on_verified=verified.append):
@@ -749,40 +813,20 @@ class Guard(ProtectedControls):
         self.enrollment = EnrollmentDialog(self, replace_id, display_name, authorized_pin)
         self.rebuild_overlays()
         self.enrollment.finished.connect(self.finish_enrollment)
-        self.enrollment.show()
-        self.enrollment.raise_()
-        self.enrollment.activateWindow()
+        if self.settings_panel is None:
+            self.show_settings()
+        self.settings_panel.embed_enrollment(self.enrollment)
 
     def remember_management_pin(self, pin):
         self._management_pin = pin
 
     def manage_faces(self):
-        if self.management is not None:
-            self.management.raise_()
-            self.management.activateWindow()
-            return
-        if not self.owner.enabled:
-            self.enroll_face()
-            return
-        self._management_pin = None
-        if not self.authorize_control("Manage authorized faces", on_verified=self.remember_management_pin):
-            return
-        try:
-            dialog = FaceManager(self)
-            self.management = dialog
-            self.rebuild_overlays()
-            dialog.finished.connect(self.finish_management)
-            dialog.show()
-            dialog.raise_()
-            dialog.activateWindow()
-        except Exception as error:
-            self.management = None
-            self._management_pin = None
-            logging.exception("Unable to open authorized face manager")
-            QtWidgets.QMessageBox.warning(
-                None, "Manage authorized faces",
-                "Unable to open the face manager: " + str(error)
-                + "\nSee LaptopScreenGuard.log for details.")
+        if self.settings_panel is None:
+            self.show_settings()
+        if self.settings_panel is not None:
+            if self.owner.enabled and not self.authorize_control("Manage authorized faces"):
+                return
+            self.settings_panel.select_page(1)
 
     def finish_management(self, _result):
         dialog = self.management
@@ -795,15 +839,16 @@ class Guard(ProtectedControls):
         dialog = self.enrollment
         self.enrollment = None
         if not self.owner.enabled:
-            self.app.quit()
+            self.show_settings()
         if dialog is not None:
             dialog.refresh_timer.stop()
             dialog.pin.clear()
             if dialog.confirm is not None:
                 dialog.confirm.clear()
             dialog.deleteLater()
-        if self.management is not None:
-            self.management.refresh_profiles()
+        if self.settings_panel is not None:
+            self.settings_panel.finish_embedded()
+            self.settings_panel.refresh()
 
     def rebuild_overlays(self, *_):
         for overlay in self.overlays:
@@ -826,11 +871,13 @@ class Guard(ProtectedControls):
         if message is not None and self.enrollment is None:
             self.owner.message = None
             self.tray.showMessage("LaptopScreenGuard", message)
+        self.pause_action.setEnabled(self.owner.enabled)
+        self.eyes_action.setEnabled(self.owner.enabled)
         owner_away = self.owner.enabled and self.owner.presence.away(now)
-        cover = owner_away and not self.paused and self.enrollment is None and self.management is None
+        cover = owner_away and not self.paused and self.enrollment is None and self.management is None and not self.face_management_active and not self.camera_preview_active
         if cover and not self.overlays:
             for screen in self.app.screens():
-                overlay = PrivacyOverlay(3, "multi", BASE / "LaptopScreenGuard.png")
+                overlay = PrivacyOverlay(3, "multi", ASSETS / "LaptopScreenGuard.png")
                 overlay.setWindowFlags(
                     QtCore.Qt.WindowType.FramelessWindowHint
                     | QtCore.Qt.WindowType.WindowStaysOnTopHint
@@ -860,7 +907,7 @@ class Guard(ProtectedControls):
 
 def main():
     from edition_runtime import run
-    run(Guard, BASE)
+    run(Guard, ASSETS, data_base=BASE)
 
 
 if __name__ == '__main__':
