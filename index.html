@@ -1907,10 +1907,11 @@
       border-radius:50%;
       background:var(--orange-dark);
       color:#fff;
-      font:700 23px/1 system-ui,sans-serif;
       box-shadow:0 3px 12px rgba(9,38,71,.2);
       cursor:pointer;
     }
+    .page-scroll-button svg {display:block;}
+    .page-scroll-button[data-direction="up"] svg {transform:rotate(180deg);}
     .page-scroll-button[hidden] {display:none;}
     .page-scroll-button:focus-visible {outline:3px solid var(--navy);outline-offset:3px;}
   </style>
@@ -2594,19 +2595,20 @@
     })();
   </script>
   <button class="page-scroll-button" type="button" aria-label="Scroll to bottom" hidden>
-    <span aria-hidden="true">↓</span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
   </button>
   <script>
     (() => {
       const button = document.querySelector('.page-scroll-button');
-      const arrow = button.querySelector('span');
       const page = document.scrollingElement;
       const maxScroll = () => page.scrollHeight - page.clientHeight;
       const towardTop = () => page.scrollTop > maxScroll() / 2;
       function updateButton() {
         button.hidden = maxScroll() <= 1;
         const up = towardTop();
-        arrow.textContent = up ? '↑' : '↓';
+        button.dataset.direction = up ? 'up' : 'down';
         button.setAttribute('aria-label', up ? 'Scroll to top' : 'Scroll to bottom');
       }
       button.addEventListener('click', () => {
