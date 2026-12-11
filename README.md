@@ -4,7 +4,7 @@
 
 # LaptopScreenGuard
 
-### Your screen. Your space.
+### Your screen. Your space. Your privacy.
 
 **Webcam-triggered screen privacy for Windows.**
 
