@@ -1688,7 +1688,6 @@
     #downloads .edition-card .download:hover { background:#164575; }
     .download-note { font-size:12px; color:var(--muted); text-align:center; margin-top:8px; }
 
-    .back-top { white-space:nowrap; }
     @media(max-width:900px) { .use-grid,.requirements-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .privacy-wrap { gap:28px; } }
     @media(max-width:680px) { .privacy-wrap,.use-grid { grid-template-columns:1fr; } .trust-strip { gap:8px 14px; } .requirements { padding:18px; } .requirements-grid { gap:16px; } }
 
@@ -1876,7 +1875,6 @@
     .site-footer a:focus-visible {outline:3px solid var(--orange);outline-offset:4px;border-radius:4px;}
     .footer-bottom {display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--border);padding-top:18px;}
     .footer-bottom a {color:var(--orange-dark);text-underline-offset:3px;}
-    .site-footer .back-top {display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:600;}
     @media(max-width:680px) {
       .footer-inner {padding:28px 20px 18px;}
       .footer-top {flex-direction:column;align-items:center;text-align:center;gap:18px;padding-bottom:18px;}
@@ -1884,16 +1882,6 @@
       .footer-brand img {flex-basis:52px;width:52px;height:52px;}
       .footer-tagline {font-size:12px;}
       .footer-bottom {flex-direction:column;align-items:center;text-align:center;gap:6px;}
-      .footer-bottom .back-top {align-self:flex-end;}
-      .back-top-arrow {
-        display:inline-grid;
-        place-items:center;
-        width:44px;
-        height:44px;
-        border-radius:50%;
-        background:var(--orange-dark);
-        color:#fff;
-      }
     }
 
     .hero h1 .hero-privacy {color:var(--orange-dark);}
@@ -1907,6 +1895,25 @@
     }
     .site-footer .creator-credit {display:inline-flex;align-items:center;gap:7px;vertical-align:middle;}
     .creator-credit img {width:28px;height:28px;flex:0 0 28px;object-fit:contain;}
+    .page-scroll-button {
+      position:fixed;
+      right:max(16px, env(safe-area-inset-right));
+      bottom:calc(16px + env(safe-area-inset-bottom));
+      z-index:30;
+      display:grid;
+      place-items:center;
+      width:48px;
+      height:48px;
+      border:0;
+      border-radius:50%;
+      background:var(--orange-dark);
+      color:#fff;
+      font:700 23px/1 system-ui,sans-serif;
+      box-shadow:0 3px 12px rgba(9,38,71,.2);
+      cursor:pointer;
+    }
+    .page-scroll-button[hidden] {display:none;}
+    .page-scroll-button:focus-visible {outline:3px solid var(--navy);outline-offset:3px;}
   </style>
 </head>
 
@@ -2407,7 +2414,6 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> LaptopScreenGuard · Created by <a class="creator-credit" href="https://imsanjiiv.github.io/"><img src="assets/sanjeev-portfolio-logo.png" width="28" height="28" alt="" loading="lazy" decoding="async"><span>Sanjeev Kumar</span></a></span>
-        <a class="back-top" href="#main-content">Back to top <span class="back-top-arrow" aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
@@ -2586,6 +2592,34 @@
 
       showScene(sceneIndex);
       schedule();
+    })();
+  </script>
+  <button class="page-scroll-button" type="button" aria-label="Scroll to bottom" hidden>
+    <span aria-hidden="true">↓</span>
+  </button>
+  <script>
+    (() => {
+      const button = document.querySelector('.page-scroll-button');
+      const arrow = button.querySelector('span');
+      const page = document.scrollingElement;
+      const maxScroll = () => page.scrollHeight - page.clientHeight;
+      const towardTop = () => page.scrollTop > maxScroll() / 2;
+      function updateButton() {
+        button.hidden = maxScroll() <= 1;
+        const up = towardTop();
+        arrow.textContent = up ? '↑' : '↓';
+        button.setAttribute('aria-label', up ? 'Scroll to top' : 'Scroll to bottom');
+      }
+      button.addEventListener('click', () => {
+        window.scrollTo({
+          top: towardTop() ? 0 : maxScroll(),
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+        });
+      });
+      window.addEventListener('scroll', updateButton, {passive:true});
+      window.addEventListener('resize', updateButton);
+      window.addEventListener('load', updateButton);
+      updateButton();
     })();
   </script>
 </body>
