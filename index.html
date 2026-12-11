@@ -1274,21 +1274,6 @@
       line-height: 1.85;
     }
 
-    .cta {
-      padding: 80px 24px;
-      background: var(--surface);
-      text-align: center;
-    }
-
-    .cta h2 {
-      margin-bottom: 24px;
-    }
-
-    .cta p {
-      margin-bottom: 26px;
-      color: var(--muted);
-      font-size: 16px;
-    }
 
     footer {
       display: flex;
@@ -1702,11 +1687,7 @@
     #downloads .edition-card .download { justify-content:center; gap:9px; padding:12px 16px; background:var(--navy); color:#fff; border-radius:14px; text-align:center; text-decoration:none; }
     #downloads .edition-card .download:hover { background:#164575; }
     .download-note { font-size:12px; color:var(--muted); text-align:center; margin-top:8px; }
-    .cta { background:var(--navy); color:#fff; }
-    .cta p { color:#d4e1ef; }
-    .cta .pill.orange { background:#fff; color:var(--navy); }
-    .cta .pill.orange:hover { background:#edf3f8; }
-    .cta p.cta-note { margin:18px 0 0; font-size:13px; }
+
     .back-top { white-space:nowrap; }
     @media(max-width:900px) { .use-grid,.requirements-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .privacy-wrap { gap:28px; } }
     @media(max-width:680px) { .privacy-wrap,.use-grid { grid-template-columns:1fr; } .trust-strip { gap:8px 14px; } .requirements { padding:18px; } .requirements-grid { gap:16px; } }
@@ -1804,8 +1785,7 @@
       .faq { max-width:100%; padding:0; }
       .faq summary { min-height:48px; font-size:16px; gap:10px; }
       .faq details p { overflow-wrap:anywhere; font-size:15px; }
-      .cta { padding:48px 16px; }
-      .cta .pill { width:100%; max-width:420px; min-height:50px; }
+
       footer { flex-direction:column; gap:8px; padding:24px 16px; font-size:13px; overflow-wrap:anywhere; }
       footer a { display:inline-flex; min-height:44px; align-items:center; }
     }
@@ -1837,8 +1817,8 @@
       .card h3,.steps h3,.requirements h3,.edition-comparison h3 { font-size:21px; }
       .use-card h3 { font-size:19px; }
       .creator h2 { font-size:clamp(26px,7.4vw,34px); }
-      .faq summary,.hero .actions .link,.cta p { font-size:15px; }
-      .hero .actions .pill,.cta .pill { font-size:14px; }
+      .faq summary,.hero .actions .link { font-size:15px; }
+      .hero .actions .pill { font-size:14px; }
     }
 
     /* Current three-edition lineup. */
@@ -1901,6 +1881,24 @@
       .footer-tagline {font-size:12px;}
       .footer-bottom {flex-direction:column;align-items:flex-start;gap:6px;}
     }
+
+    .hero h1 .hero-privacy {color:var(--orange-dark);}
+    .footer-cta {display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--border);}
+    .footer-cta h2 {margin:0 0 6px;color:var(--ink);font-size:clamp(23px,2.8vw,30px);font-weight:700;line-height:1.25;letter-spacing:-.6px;}
+    .footer-cta p {margin:0;color:var(--muted);font-size:14px;}
+    .site-footer .footer-cta .pill.orange {display:inline-flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0;min-height:48px;padding:12px 22px;border-radius:14px;background:#c45109;color:#fff;font-size:14px;text-decoration:none;}
+    .site-footer .footer-cta .pill.orange:hover {background:#a94106;color:#fff;}
+    @media(max-width:680px) {
+      .footer-cta {flex-direction:column;align-items:flex-start;gap:16px;padding-bottom:22px;margin-bottom:22px;}
+      .site-footer .footer-cta .pill.orange {width:100%;}
+    }
+    /* A native CSS cursor, restricted to precise desktop pointers. */
+    @media(hover:hover) and (pointer:fine) {
+      html,body {cursor:url("assets/lsg-cursor.svg") 2 2,auto;}
+      p,h1,h2,h3,h4,h5,h6,li,blockquote,figcaption,td,th,label,input,textarea,[contenteditable="true"] {cursor:text;}
+      a,a *,button,button *,summary,summary *,[role="button"],[role="button"] *,input[type="checkbox"],input[type="radio"] {cursor:pointer;}
+      button:disabled,input:disabled {cursor:not-allowed;}
+    }
   </style>
 </head>
 
@@ -1961,8 +1959,9 @@
         <span class="sr-only">
           LaptopScreenGuard — Webcam Screen Privacy for Windows.
         </span>
-        Your work.<br>
-        <span class="soft">For your eyes only.</span>
+        Your screen.<br>
+        Your space.<br>
+        <span class="hero-privacy">Your privacy.</span>
       </h1>
 
       <p>
@@ -2370,18 +2369,6 @@
       </div>
     </section>
 
-    <section class="cta" aria-labelledby="cta-title">
-      <h2 id="cta-title">
-        Your work deserves privacy.
-      </h2>
-
-      <p>Take control of what others can see. Choose your privacy edition and experience LaptopScreenGuard today.</p>
-
-      <a class="pill orange" href="#downloads">
-        Get LaptopScreenGuard — Free
-      </a>
-      <p class="cta-note">Built for Windows. Designed for everyday privacy.</p>
-    </section>
   </main>
   <script>
     (() => {
@@ -2396,6 +2383,13 @@
 
   <footer class="site-footer" aria-label="Site footer">
     <div class="footer-inner">
+      <div class="footer-cta">
+        <div>
+          <h2>Your work deserves privacy.</h2>
+          <p>Choose the screen privacy app that suits you.</p>
+        </div>
+        <a class="pill orange" href="#downloads">Download Free <span aria-hidden="true">↓</span></a>
+      </div>
       <div class="footer-top">
         <a class="footer-brand" href="#main-content" aria-label="LaptopScreenGuard — back to top">
           <img src="assets/laptop-shield-logo-96.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
