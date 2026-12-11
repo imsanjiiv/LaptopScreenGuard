@@ -1961,6 +1961,9 @@
       .footer-bottom {padding-top:10px;}
       .page-scroll-button {width:44px;height:44px;}
     }
+    .faq details {margin:0;}
+    .faq summary {min-height:44px;padding-block:12px;line-height:1.4;}
+    .faq details p {margin:0;padding-block:0 12px;line-height:1.55;}
   </style>
 </head>
 
@@ -2414,20 +2417,11 @@
     >
       <div class="faq">
         <h2 id="faq-title">Good to know.</h2>
-<details><summary>Can I register another trusted person?</summary><p>Multi-User Face Guard supports one required face and three optional faces. Any recognized authorized person can restore visibility. If eyes-close detection is enabled, an authorized open-eyed person keeps the view visible. Personal Face Guard supports one person; use Replace to change that face.</p></details>
-<details><summary>Which editions detect closed eyes?</summary><p>Personal Face Guard and Multi-User Face Guard offer optional eyes-close detection, OFF by default. Enable it from app Settings or the tray menu using your app PIN. Eyes must remain continuously closed for 1.5 seconds to activate the overlay; reopening resets the timer. Face recognition stays ON regardless of this option. Phone &amp; Camera Guard has no eye-detection rule.</p></details>
-<details><summary>How do I enroll or replace a face?</summary><p>Use Manage Authorised Faces from the tray and enter your app PIN once. Choose Add Face (Multi-User) or Replace, enter the name, and follow the automatic pose scan. The camera is on the left and details are on the right. No manual Capture click is needed.</p></details>
-<details id="pin-controls"><summary>Which actions require my PIN?</summary><p>Pause, Exit, opening Manage Faces and uninstalling require the app PIN. Manage Faces stays authorized until you close it; Add/Replace do not repeat the PIN prompt. Removing a profile asks for the PIN once. Resume does not require a PIN.</p></details>
-<details><summary>Can I install a different edition?</summary><p>Yes. Uninstall the current edition through Windows Settings &gt; Apps, then install your chosen edition. Setup detects other editions and asks you to remove them first. Each edition keeps its own PIN and local data.</p></details>
-<details><summary>Can I reopen the app without signing out?</summary><p>Yes. Use the Desktop or Start Menu shortcut. If already running, this opens its dashboard. Recreate a deleted shortcut from Settings.</p></details>
-<details><summary>How do I update or uninstall?</summary><p>Run the newer Setup EXE for the same edition to update/repair it while keeping local PIN, faces and preferences. Uninstall through Windows Settings &gt; Apps and choose whether to keep or delete saved data.</p></details>
-<details><summary>Does it work offline, and are photos uploaded?</summary><p>After initial library/model downloads, monitoring runs locally. Both face editions keep names, small profile photos, embeddings and a salted PIN hash in a local file. The phone edition does not save camera photos. Do not share your enrollment or PIN files.</p></details>
-<details><summary>What happens when I close the shutter?</summary><p>Phone &amp; Camera Guard checks for a dark, uniform, missing or covered camera feed. In the face editions, an unusable camera means the authorized face cannot be recognized and triggers the normal absence rule.</p></details>
-<details><summary>Will it start automatically?</summary><p>Only the last selected new edition is configured to start for that Windows account. Sign out and back in to test it. Each Windows account has separate setup and data.</p></details>
-<details><summary>What happens after an incorrect PIN?</summary><p>An incorrect or canceled PIN does not authorize the action. Five incorrect control-PIN attempts cause a 30-second retry delay. A saved PIN cannot be viewed or reset through the app interface.</p></details>
-<details><summary>Does this secure my Windows account?</summary><p>This is a visual privacy overlay. It does not replace Windows locking, prevent all photography, or block screenshots and recording. Webcam face matching is not hardware-backed Windows Hello. Use Windows + L when leaving your laptop.</p></details>
-<details><summary>How do I recover if the screen is hidden?</summary><p>Use Ctrl + Shift + F12 and enter your app PIN to pause. Ctrl + Alt + Delete remains available for Windows recovery. Open the camera shutter and look at the webcam if using a face edition.</p></details>
-<details><summary>What should I test before relying on it?</summary><p>Test installation, face/eye or phone detection, PIN controls, input recovery, Windows sign-in startup, update and uninstall on your laptop. Lighting, glasses, partial covers and CPU usage can affect your experience.</p></details>
+<details><summary>How do I add or replace a face?</summary><p>From the tray, open Manage Authorised Faces and enter your PIN. Select Add Face or Replace, then follow the guided scan. Adding another face requires Multi-User Face Guard.</p></details>
+<details id="pin-controls"><summary>When do I need my PIN?</summary><p>Pause, Exit, Manage Faces, profile removal and uninstall require your PIN. Five incorrect attempts trigger a 30-second wait.</p></details>
+<details><summary>How do I update or switch editions?</summary><p>To update, run the new installer for your edition. To switch, uninstall the current edition from Windows Settings → Apps, then install the one you want.</p></details>
+<details><summary>Does the app lock Windows?</summary><p>The app covers the screen with a privacy overlay. Use Windows + L to lock your session.</p></details>
+<details><summary>How do I recover a hidden screen?</summary><p>Press Ctrl + Shift + F12 and enter your PIN to pause. Ctrl + Alt + Delete is available for Windows recovery.</p></details>
       </div>
     </section>
 
