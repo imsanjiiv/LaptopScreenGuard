@@ -2316,7 +2316,7 @@
  <span class="download-note">Free · Windows x64 · Offline Setup EXE</span></article></div>
  <div class="edition-comparison"><h3>Which edition is right for you?</h3><p class="table-mobile-hint">Swipe sideways to compare all three editions.</p><div class="edition-table-scroll" tabindex="0" role="region" aria-label="Edition comparison table"><table><thead><tr><th scope="col">Feature</th><th scope="col">01 · Phone &amp; Camera</th><th scope="col">02 · Personal Face</th><th scope="col">03 · Multi-User Face</th></tr></thead><tbody><tr><th scope="row">Phone detected</th><td>Yes</td><td>No</td><td>No</td></tr><tr><th scope="row">Shutter / covered or unavailable camera</th><td>Direct feed check</td><td>Face becomes unavailable</td><td>Face becomes unavailable</td></tr><tr><th scope="row">Eyes-close detection</th><td>No</td><td>Optional · default OFF</td><td>Optional · default OFF</td></tr><tr><th scope="row">Registered faces</th><td>Not used</td><td>1</td><td>1–4</td></tr><tr><th scope="row">Automatic guided enrollment</th><td>Not needed</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Install / Update / Uninstall</th><td>Included</td><td>Included</td><td>Included</td></tr></tbody></table></div><p>Face absence hides the screen after about two seconds. Eyes-close detection is OFF by default. Right-click the tray icon → Enable eyes-close detection and verify your app PIN to turn it on. When enabled, eyes must stay continuously closed for 1.5 seconds; reopening resets the timer. The setting is remembered after restart/update. You can also enable it from the app dashboard or Settings. Detection depends on lighting, camera angle and glasses. The app uses a visual overlay, not monitor power-off or Windows locking.</p></div>
  <section class="screen-previews" aria-labelledby="screen-previews-title"><h3 id="screen-previews-title">A simpler desktop app.</h3><p>Bold, clear controls. Face management stays inside the app; camera tests, shortcut repair and logs are in Settings.</p><div class="screen-preview-grid"><figure><img src="assets/dashboard-phone.webp" width="1220" height="760" alt="Phone &amp; Camera Guard desktop dashboard" loading="lazy" decoding="async"><figcaption><strong>Phone &amp; Camera Guard</strong><span>Clear controls, local processing and Settings in one app.</span></figcaption></figure><figure><img src="assets/dashboard-personal.webp" width="1220" height="760" alt="Personal Face Guard desktop dashboard" loading="lazy" decoding="async"><figcaption><strong>Personal Face Guard</strong><span>Clear controls, local processing and Settings in one app.</span></figcaption></figure><figure><img src="assets/dashboard-multi.webp" width="1220" height="760" alt="Multi-User Face Guard desktop dashboard" loading="lazy" decoding="async"><figcaption><strong>Multi-User Face Guard</strong><span>Clear controls, local processing and Settings in one app.</span></figcaption></figure></div><p class="edition-note">Desktop interface examples. Profile names and camera status are demonstration data. <a href="https://github.com/imsanjiiv/LaptopScreenGuard/releases/download/v1.3.1/SHA256SUMS.txt">Verify downloads with SHA-256</a>.</p></section>
- <div class="shortcut" style="align-items:flex-start"><div><strong>Privacy controls. Protected by your PIN.</strong><br><small>Pause and Exit require your app PIN. Manage profiles from Authorised faces inside the desktop app.</small></div><a class="link" href="#pin-controls">How PIN protection works</a></div>
+ <div class="shortcut" style="align-items:flex-start"><div><strong>Privacy controls. Protected by your PIN.</strong><br><small>Pause and Exit require your app PIN. Manage profiles from Authorised faces inside the desktop app.</small></div><a class="link" href="#pin-controls">Trying it during your workday</a></div>
  <p class="subnote">Windows 10/11 Intel/AMD x64. Runtime, libraries and models are bundled in each offline EXE installer. Install one edition at a time; uninstall it before choosing another. Test detection and input recovery on your laptop.</p>
  </div></section>
 
@@ -2457,24 +2457,25 @@
       <div class="faq">
         <h2 id="faq-title">Good to know.</h2>
         <details>
-          <summary>Which edition fits my laptop?</summary>
-          <p>Choose Phone &amp; Camera Guard for phone or camera obstruction detection, Personal Face Guard for one registered person, or Multi-User Face Guard for up to four people. Each edition has its own Windows Setup EXE.</p>
+          <summary>What happens to my screen when I step away?</summary>
+          <p>With a Face Guard edition, LaptopScreenGuard covers your screen when it no longer recognises an authorised face. When you return and the camera recognises you again, your screen becomes visible.</p>
         </details>
         <details>
-          <summary>How do I set up face recognition?</summary>
-          <p>Install a face edition and open LaptopScreenGuard from Start or your desktop shortcut. In the app, open <strong>Authorised faces</strong>, choose <strong>Add face</strong> or <strong>Replace</strong>, and follow the guided camera scan. The app captures and saves your face automatically.</p>
+          <summary>Which edition should I try?</summary>
+          <p>Choose <strong>Personal Face Guard</strong> if you’re the only one using the laptop. Pick <strong>Multi-User Face Guard</strong> if you share it with trusted people. If your main concern is someone pointing a phone at your screen, try <strong>Phone &amp; Camera Guard</strong>.</p>
         </details>
         <details>
-          <summary>Do I need internet or a separate Python install?</summary>
-          <p>Download the Setup EXE once. It includes the runtime, libraries and models, so installation and everyday monitoring work offline. Face profiles and webcam processing stay on your PC.</p>
+          <summary>How do I get started?</summary>
+          <p>Download and run the Setup EXE for your edition, then open LaptopScreenGuard. In a face edition, select <strong>Authorised faces → Add face</strong> and follow the guided camera scan. The app captures your face automatically.</p>
+        </details>
+        <details>
+          <summary>Can I use it offline?</summary>
+          <p>Yes. Once you’ve downloaded the installer, setup and everyday monitoring work offline. Webcam processing and saved face profiles stay on your PC.</p>
         </details>
         <details id="pin-controls">
-          <summary>How do I pause or get my screen back?</summary>
-          <p>Clear the trigger that hid your screen. For example, move the phone out of view or look back at the webcam in a face edition. To pause manually, press <strong>Ctrl + Shift + F12</strong> and enter your app PIN. Pause and Exit are PIN-protected. Use <strong>Windows + L</strong> when you want to lock your Windows session.</p>
-        </details>
-        <details>
-          <summary>Can I update or change editions later?</summary>
-          <p>Run the newer Setup EXE for the same edition to keep your saved settings and profiles. To change editions, uninstall your current one from Windows Settings → Apps, then install the edition you want.</p>
+          <summary>Can I try it during my normal workday?</summary>
+          <p>Yes. Start with the situation you care about most. In a face edition, step away from the webcam and return to see how the screen responds. You can pause monitoring from the app whenever you need to.</p>
+          <p><a class="link" href="#downloads">Choose your edition</a></p>
         </details>
       </div>
     </section>
