@@ -1707,13 +1707,12 @@
       .nav .pill { padding:10px 14px; white-space:nowrap; }
       .mobile-nav { display:block; flex:none; position:static; padding:0; border:0; }
       .mobile-nav summary { display:flex; align-items:center; gap:6px; justify-content:center; min-height:44px; padding:8px 10px; font-size:13px; font-weight:600; border:1px solid var(--border); border-radius:12px; background:#fff; list-style:none; cursor:pointer; }
-      .mobile-nav summary::after { content:none; }
+      .mobile-nav summary::after, .mobile-nav[open] summary::after { content:none; }
+      .mobile-nav summary { width:44px; }
+      .mobile-nav summary span { font-size:22px; line-height:1; }
       .mobile-nav summary::-webkit-details-marker { display:none; }
       .mobile-nav-panel { position:absolute; z-index:40; top:100%; left:12px; right:12px; padding:8px; background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:0 12px 30px rgba(9,38,71,.14); max-height:calc(100vh - 85px); overflow-y:auto; }
       .mobile-nav-panel a { display:flex; align-items:center; min-height:48px; padding:10px 14px; border-radius:8px; font-size:15px; }
-      .mobile-nav-panel .mobile-menu-download {justify-content:center;background:var(--navy);color:#fff;}
-      .mobile-nav-panel .mobile-menu-download:hover,
-      .mobile-nav-panel .mobile-menu-download:focus-visible {background:#164575;color:#fff;}
       .mobile-nav-panel a:hover, .mobile-nav-panel a:focus-visible { background:var(--surface); }
       .wrap { padding-block:64px; }
       .section-head p { max-width:100%; }
@@ -1939,10 +1938,10 @@
       </a>
 
       <details class="mobile-nav">
-        <summary aria-label="Open navigation menu"><span aria-hidden="true">☰</span> Menu</summary>
+        <summary aria-label="Navigation menu"><span aria-hidden="true">☰</span></summary>
         <div class="mobile-nav-panel">
           <a href="#experience">How it works</a>
-          <a href="#downloads" class="pill mobile-menu-download">Download</a>
+          <a href="#downloads">Download</a>
           <a href="#use-cases">Everyday privacy</a>
           <a href="#privacy">Privacy &amp; security</a>
           <a href="#setup">Setup guide</a>
