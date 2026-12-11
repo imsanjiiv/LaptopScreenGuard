@@ -1703,7 +1703,7 @@
       .nav { position:relative; gap:10px; padding-inline:16px; height:66px; }
       .brand { margin-right:auto; min-width:0; font-size:clamp(13px,2.7vw,17px); gap:6px; }
       .brand img { flex:none; width:34px; height:34px; }
-      .nav .links { flex:none; }
+      .nav .links { display:none; }
       .nav .links > a:not(.pill) { display:none; }
       .nav .pill { padding:10px 14px; white-space:nowrap; }
       .mobile-nav { display:block; flex:none; position:static; padding:0; border:0; }
@@ -1712,6 +1712,9 @@
       .mobile-nav summary::-webkit-details-marker { display:none; }
       .mobile-nav-panel { position:absolute; z-index:40; top:100%; left:12px; right:12px; padding:8px; background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:0 12px 30px rgba(9,38,71,.14); max-height:calc(100vh - 85px); overflow-y:auto; }
       .mobile-nav-panel a { display:flex; align-items:center; min-height:48px; padding:10px 14px; border-radius:8px; font-size:15px; }
+      .mobile-nav-panel .mobile-menu-download {justify-content:center;background:var(--navy);color:#fff;}
+      .mobile-nav-panel .mobile-menu-download:hover,
+      .mobile-nav-panel .mobile-menu-download:focus-visible {background:#164575;color:#fff;}
       .mobile-nav-panel a:hover, .mobile-nav-panel a:focus-visible { background:var(--surface); }
       .wrap { padding-block:64px; }
       .section-head p { max-width:100%; }
@@ -1932,7 +1935,7 @@
         <summary aria-label="Open navigation menu"><span aria-hidden="true">☰</span> Menu</summary>
         <div class="mobile-nav-panel">
           <a href="#experience">How it works</a>
-          <a href="#downloads">Choose your edition</a>
+          <a href="#downloads" class="pill mobile-menu-download">Download</a>
           <a href="#use-cases">Everyday privacy</a>
           <a href="#privacy">Privacy &amp; security</a>
           <a href="#setup">Setup guide</a>
