@@ -13,7 +13,7 @@ Automatically hide your workspace when your selected privacy trigger is detected
 [![Windows](https://img.shields.io/badge/Windows_10_/_11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#install-and-start)
 [![Python](https://img.shields.io/badge/Python_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](#install-and-start)
 [![PIN Protection](https://img.shields.io/badge/PIN_Protected_Controls-092647?style=for-the-badge)](#controls-and-local-data)
-[![Status](https://img.shields.io/badge/Preview_Release-F47621?style=for-the-badge)](#limits-and-troubleshooting)
+[![Status](https://img.shields.io/badge/Desktop_v1.3.1-F47621?style=for-the-badge)](#requirements-and-limits)
 
 <br>
 
@@ -29,136 +29,98 @@ Automatically hide your workspace when your selected privacy trigger is detected
 
 ---
 
-## About
+## Your privacy, with clear controls
 
-LaptopScreenGuard covers your workspace with a branded privacy overlay while your selected webcam trigger is active. Choose **Phone & Camera Guard**, **Personal Face Guard**, or **Multi-User Face Guard**. Webcam processing stays on your laptop after setup.
+LaptopScreenGuard automatically covers your workspace while your chosen webcam trigger is active. Choose one of three **standalone Windows apps**, with a clean white/orange dashboard, bold headings and sidebar icons.
 
-Every edition includes **Install**, **Update** and **Uninstall** controls. Install also starts an already installed app. The face editions include automatic guided enrollment and optional eyes-close detection, **OFF by default**.
-
-> A visual privacy overlay complements Windows security. It does not replace Windows + L or prevent screenshots, recording, Task Manager termination or administrator actions.
-
-<table>
-<tr>
-<td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-phone-camera.svg" width="260" alt="Phone and Camera Guard"></a><br><strong>01 · Phone &amp; Camera</strong><br>Phone, shutter and lens cover</td>
-<td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-personal-face.svg" width="260" alt="Personal Face Guard"></a><br><strong>02 · Personal Face</strong><br>One face + optional eyes detection</td>
-<td align="center" width="33%"><a href="#choose-your-edition"><img src="assets/edition-multi-user-face.svg" width="260" alt="Multi-User Face Guard"></a><br><strong>03 · Multi-User Face</strong><br>Up to four faces + optional eyes detection</td>
-</tr>
-</table>
+**One Setup EXE per edition. Runtime, camera libraries and models are included. No separate Python install or dependency download is needed.**
 
 ## Choose your edition
 
-| Edition | What hides the screen | Authorized faces | Download |
+| App | What hides the workspace | Registered faces | Windows x64 download |
 | --- | --- | --- | --- |
-| **01 Phone & Camera Guard** | Detected phone; shutter, covered lens or unusable camera feed | Not used | [Download](downloads/LaptopScreenGuard-01-Phone-Camera-Guard.zip) |
-| **02 Personal Face Guard** | Your registered face is not recognized; optional eyes-close rule | 1 | [Download](downloads/LaptopScreenGuard-02-Personal-Face-Guard.zip) |
-| **03 Multi-User Face Guard** | No registered person is recognized; optional eyes-close rule | 1 required + 3 optional | [Download](downloads/LaptopScreenGuard-03-Multi-User-Face-Guard.zip) |
+| **01 · Phone & Camera Guard** | A detected phone, dark/shutter view, blocked or unavailable camera | None | [Download Setup EXE](https://github.com/imsanjiiv/LaptopScreenGuard/releases/download/v1.3.1/LaptopScreenGuard-Phone-v1.3.1-Setup.exe) |
+| **02 · Personal Face Guard** | Your registered face is not recognised; optional eyes-close rule | 1 | [Download Setup EXE](https://github.com/imsanjiiv/LaptopScreenGuard/releases/download/v1.3.1/LaptopScreenGuard-Personal-v1.3.1-Setup.exe) |
+| **03 · Multi-User Face Guard** | No registered person is recognised; optional eyes-close rule | Up to 4 | [Download Setup EXE](https://github.com/imsanjiiv/LaptopScreenGuard/releases/download/v1.3.1/LaptopScreenGuard-MultiUser-v1.3.1-Setup.exe) |
 
-Eyes-close detection is optional **only in editions 02 and 03**, and **OFF by default**, including updates from versions without this option. Face recognition remains active. To enable it, right-click the tray icon → **Enable eyes-close detection** and verify your app PIN. The setting is saved per edition and remembered after restart/update.
+[Release notes and checksums](https://github.com/imsanjiiv/LaptopScreenGuard/releases/tag/v1.3.1) · [Website](https://laptopscreenguard.vercel.app/)
 
-When enabled, eyes must stay continuously closed for **1.5 seconds** to activate privacy; reopening resets the timer. In Multi-User, any recognized authorized person with open eyes keeps the screen visible. With either setting, no recognized authorized face for about **two seconds** hides the screen. Camera/recognition conditions can affect detection.
+Eyes-close detection is **OFF by default** in both face apps. Enable it from the dashboard, Settings or tray menu. A normal blink does not activate it: eyes must stay continuously closed for **1.5 seconds**. Face recognition remains active. No recognised face for about **two seconds** hides the workspace. Recognition depends on lighting, camera angle, glasses and laptop performance.
 
-Phone/camera checks infer conditions from the feed. A dark image, partial cover, camera permissions or other conditions can affect detection.
+## A simpler desktop app
+
+<img src="assets/dashboard-multi.webp" width="100%" alt="Multi-User Face Guard dashboard with example profiles">
+
+*Interface example with demonstration profiles and camera status.*
+
+- **Overview:** live monitoring status, registered faces, Pause/Resume, optional eyes detection and Windows startup.
+- **Authorised faces:** add, replace and remove faces inside the app, using the same profile rows as Overview. Phone & Camera Guard has a **Protection** page instead.
+- **Settings:** camera selection/test/reconnect, recreate Desktop and Start Menu shortcuts, startup, local logs, diagnostic export and installed components.
+- **About:** app/version details, creator information and Website/GitHub/Help links.
+- Native **Minimise, Maximise and Restore**, with scrolling for smaller screens. Logs are inside Settings.
 
 ## Install and start
 
-1. Download your edition and **extract the complete ZIP**.
-2. Exit any running LaptopScreenGuard instance through their tray menu and PIN.
-3. Double-click **Install.cmd** and keep the window open until setup completes.
-4. Set your app PIN. Face editions also guide you through enrollment.
-5. Start it later using its desktop shortcut or **Install.cmd** again.
+1. Download the **Setup EXE** for your chosen app.
+2. Uninstall another LaptopScreenGuard edition first, if present. Setup detects known other editions and asks you to remove them.
+3. Run Setup. Follow its component-installation progress and verification.
+4. Open the app from Start Menu or the optional Desktop shortcut.
+5. Set an app PIN of at least six digits. Face apps guide you through automatic enrollment inside the dashboard.
 
-Windows 10/11 **Intel/AMD x64**, a working webcam and internet for first setup are required. Setup checks for Python 3.12 x64 and installs the official signed Python installer for your Windows account if needed. No separate manual Python install is normally needed. The phone edition downloads CPU PyTorch and can take longer to install. After library/model setup, monitoring works locally without internet.
+Installation and monitoring work offline after downloading the EXE. The app appears in **Windows Settings → Apps → Installed apps**.
 
-Every ZIP has exactly these five top-level items:
-
-| Item | Purpose |
-| --- | --- |
-| `Install.cmd` | First install + start; starts an already installed edition |
-| `Update.cmd` | Applies the downloaded newer package and preserves local PIN/faces |
-| `Uninstall.cmd` | Removes that edition, with an option to keep or delete data |
-| `README.txt` | Short installation and usage guide |
-| `app/` | Required program files and resources |
-
-Keep the `app/` folder beside all three CMD files. Run the scripts from the extracted folder, not from inside the ZIP.
+Incomplete setup stays open so you can return to it. Wrong control PIN entries show an inline error and allow another attempt, without closing the app. Five incorrect attempts cause a 30-second retry delay.
 
 ## Automatic face enrollment
 
-The camera preview stays **on the left**, with name/details and controls **on the right**, using the navy and orange design.
+The camera view stays on the **left**, with your name/details and controls on the **right**. The view fills its frame without the previous side bars.
 
-- On first setup, enter your name and choose/confirm an app PIN of at least six digits.
-- Look straight, turn slightly left, turn slightly right, then look straight again.
-- Follow progress. Saving is automatic; there is no Capture button to click.
-- Click **Continue**, then **Done · Resume monitoring**.
+Look straight, turn slightly left, turn slightly right, then look straight again. Follow the scan progress; your face is saved automatically, without a Capture button.
 
-To manage profiles later, open tray → **Manage Authorised Faces**. Enter your PIN **once to open the manager**. **Add/Replace do not ask again during that open session.** Remove asks for the PIN **once**, plus the removal confirmation. Closing the manager clears the in-memory authorization; reopening it requires the PIN again. The last registered face cannot be removed; use Replace instead.
+Open **Authorised faces** to manage profiles. Verify your PIN once for the open management session; Add/Replace reuse that session. Removing a profile asks for the PIN once and confirms removal. The last face cannot be removed; use Replace instead. Personal Face Guard allows one face only.
 
-## Multiple editions and switching
+Face management and camera testing pause monitoring. Returning to Overview resumes normal monitoring unless you manually paused it. Closing the dashboard clears the PIN session and leaves the app running in the tray.
 
-All three can coexist under the same Windows account. Each has a separate folder, data and desktop shortcut:
+## Update, repair and uninstall
 
-| Edition | Installation folder |
-| --- | --- |
-| Phone & Camera | `%LOCALAPPDATA%\LaptopScreenGuard\01-Phone-Camera-Guard` |
-| Personal Face | `%LOCALAPPDATA%\LaptopScreenGuard\02-Personal-Face-Guard` |
-| Multi-User Face | `%LOCALAPPDATA%\LaptopScreenGuard\03-Multi-User-Face-Guard` |
+**Update/repair:** exit the app through its PIN-protected Exit control and run the newer Setup EXE for the same edition. Local PIN, profiles and preferences are kept.
 
-Only **one edition monitors the webcam at a time**. Starting a different edition offers to stop the active app; approve its normal PIN-protected Exit prompt before the new one starts. If automatic handoff is unavailable, exit the active app manually using its tray menu and PIN.
+**Uninstall:** use **Windows Settings → Apps → Installed apps → LaptopScreenGuard → Uninstall**. Verify the app PIN and choose whether to keep or delete its saved data.
 
-Only the **last selected edition** starts at Windows sign-in. Different editions do not share PINs or face data.
+**Choose another edition:** uninstall the current app, then install the chosen one. There is no edition-switch control. PINs and face data are kept separately per edition.
 
-## Update, backup and uninstall
-
-**Update:** download and extract the new ZIP for the **same edition**, then run **Update.cmd**. Exit the active edition or authorize its Exit prompt. The script applies the files in that downloaded package; it is not an automatic online updater. Local PIN/faces and the eyes-close preference are preserved. Application/data backups are saved under the installation's `update-backups` folder. Dependency downloads may require internet; dependency/environment changes are not part of the application-file rollback.
-
-**Uninstall:** run **Uninstall.cmd** from the extracted package. Verify the edition's app PIN, confirm removal, and press Enter to keep saved data or type `DELETE` to delete it. Only that edition is removed; other editions and shared Python stay. Kept data is stored in `%LOCALAPPDATA%\LaptopScreenGuard\saved-data\<edition-id>` for reinstall. Windows cleanup finishes after the helper exits; check the edition's `-uninstall.log` in `%LOCALAPPDATA%\LaptopScreenGuard` if needed. Keep the extracted ZIP/scripts until removal completes.
+| App | Installation folder | Local data folder |
+| --- | --- | --- |
+| Phone & Camera | `%LOCALAPPDATA%\Programs\LaptopScreenGuard-Phone` | `%LOCALAPPDATA%\LaptopScreenGuard\PhoneCameraGuard` |
+| Personal Face | `%LOCALAPPDATA%\Programs\LaptopScreenGuard-Personal` | `%LOCALAPPDATA%\LaptopScreenGuard\PersonalFaceGuard` |
+| Multi-User Face | `%LOCALAPPDATA%\Programs\LaptopScreenGuard-MultiUser` | `%LOCALAPPDATA%\LaptopScreenGuard\MultiUserFaceGuard` |
 
 ## Controls and local data
 
-- **Pause / Exit:** require the app PIN. **Resume:** does not.
-- **Ctrl + Shift + F12:** pause/resume through the normal app controls.
-- **Ctrl + Alt + Delete:** remains available for Windows recovery.
-- Five incorrect control-PIN attempts cause a 30-second retry delay.
-- The phone edition stores a salted PIN hash in `control-pin.json`.
-- Face editions store names, small profile photos, embeddings and a salted PIN hash in `owner-face.npz` locally. Do not share it or commit it to Git.
-- Face photos/templates are not encrypted by the app. Session authorization keeps the PIN only in process memory until the manager closes, without writing the plaintext PIN to disk.
-- The privacy-screen footer has **no edition number**.
+- Pause and Exit require the app PIN; Resume does not. **Ctrl + Shift + F12** uses the normal PIN-protected Pause/Resume flow.
+- **Ctrl + Alt + Delete** remains available for Windows recovery.
+- Webcam processing stays on the PC. Face apps store profile names, small photos, embeddings and a salted PIN hash locally. The phone app stores a salted PIN hash.
+- Do not share PIN/profile files or commit them to Git. Face templates/photos are not encrypted by the app.
+- Diagnostic export excludes face profile and PIN files. Review logs before sharing them.
 
-## Limits and troubleshooting
+## Requirements and limits
 
-This is a **preview** visual privacy aid, not a Windows security boundary or hardware-backed Windows Hello. It does not physically power off the monitor, guarantee prevention of photography, or prevent screenshots/recording. Face matching may be fooled. Use **Windows + L** when leaving your device.
+**Windows 10/11 Intel/AMD x64**, a working webcam and sufficient disk space for the private runtime. Close apps competing for the webcam. Installers are currently unsigned.
 
-Lighting, glasses, camera angle, background, partial covers and CPU load can affect recognition and eye detection. Keyboard/mouse blocking is attempted while an overlay is visible; verify recovery on your laptop.
+This is a visual privacy overlay, not monitor power-off, Windows locking or hardware-backed Windows Hello. It cannot prevent all photography, screenshots, recording, administrator actions or process termination. Use **Windows + L** when leaving your PC.
 
-If setup fails, preserve the exact console error. If the app fails, inspect `LaptopScreenGuard.log` in its installation folder. Verify camera permissions and close apps that compete for the webcam. Keep your PIN safe; there is no built-in forgotten-PIN reset flow.
+Live recognition and input recovery depend on your hardware, lighting and permissions. Keep your PIN safe; there is no forgotten-PIN reset in the app. For camera issues, use Settings → Preview/Test camera, Reconnect camera and View logs.
 
-Package/data/UI checks are included in CI. Clean Windows install, live webcam behavior, handoff, multi-monitor recovery, sign-in startup and uninstall still need target-PC acceptance testing. See [maintenance guide](maintenance/README.md).
+## Source and builds
 
-## Repository
+`src/` contains the three current app sources and their native installer definitions. Build helpers, pinned dependency/model hashes and regression checks are under [`maintenance/desktop/`](maintenance/desktop/).
 
-[`maintenance/`](maintenance/) groups the extra guides, tests and package-building helpers.
+GitHub Actions builds the offline installers, checks UI flows, verifies installation and bundled imports/models on Windows, checks the installed dashboard with a stub camera/input hooks, and verifies uninstall before publishing a release. Live webcam behaviour and physical input hooks still need target-PC testing.
 
-`src/` contains exactly the three edition folders, each with the same five-item structure as its ZIP. `downloads/` contains the three packages and [SHA-256 checksums](downloads/SHA256SUMS.txt). Run `python maintenance/tools/package_editions.py` to rebuild downloads after changing source.
-
-## Dependencies and licenses
-
-Dependencies and models retain their own terms: [Ultralytics](https://www.ultralytics.com/license), [OpenCV Zoo](https://github.com/opencv/opencv_zoo), [MediaPipe](https://github.com/google-ai-edge/mediapipe), and [Qt for Python](https://doc.qt.io/qtforpython-6/licenses.html).
-
-## Report an issue
-
-Share your edition, Windows version, laptop model, steps and relevant log messages in [GitHub Issues](https://github.com/imsanjiiv/LaptopScreenGuard/issues). Do not upload PIN files, face profiles or personal camera images.
+Dependencies keep their own licences, including Qt/PySide6, OpenCV, MediaPipe, PyTorch and Ultralytics/YOLO. See each app's `THIRD-PARTY.txt`, bundled package licence files and [build guide](maintenance/README.md).
 
 ---
 
-<div align="center">
+**Created by Sanjeev Kumar · IT Engineer & System Administrator**
 
-## 🌐 Explore LaptopScreenGuard
-
-[![Visit Website](https://img.shields.io/badge/Visit_Website-092647?style=for-the-badge&logo=googlechrome&logoColor=white)](https://laptopscreenguard.vercel.app/)
-[![GitHub Repository](https://img.shields.io/badge/GitHub_Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/imsanjiiv/LaptopScreenGuard)
-
-
-💬 **Feedback, testing suggestions and contributions are welcome.**
-
-⭐ **Found this useful? Give LaptopScreenGuard a star on GitHub!**
-
-</div>
+[Website](https://laptopscreenguard.vercel.app/) · [GitHub](https://github.com/imsanjiiv/LaptopScreenGuard) · [Report an issue](https://github.com/imsanjiiv/LaptopScreenGuard/issues) · [LinkedIn](https://www.linkedin.com/in/imsanjiiv/)

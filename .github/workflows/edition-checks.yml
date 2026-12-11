@@ -11,3 +11,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python maintenance/desktop/check_source.py
+      - name: Desktop, tablet and mobile layout
+        run: |
+          python -m pip install playwright
+          python maintenance/site-check.py

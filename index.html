@@ -89,14 +89,15 @@
         "https://laptopscreenguard.vercel.app/assets/laptop-1040.webp"
       ],
       "downloadUrl": "https://laptopscreenguard.vercel.app/#downloads",
-      "softwareRequirements": "Windows 10 or 11 Intel/AMD x64, webcam and first-install internet; setup installs Python 3.12 x64 if needed",
+      "softwareVersion": "1.3.1",
+      "softwareRequirements": "Windows 10 or 11 Intel/AMD x64 and webcam; Python, libraries and models included in the offline installer",
       "featureList": [
         "Phone, shutter and lens-cover detection in Phone & Camera Guard",
         "One registered face in Personal Face Guard",
         "One to four authorized faces in Multi-User Face Guard",
         "Optional eyes-close detection in both face editions; OFF by default",
         "Automatic guided face enrollment",
-        "Install, Update and Uninstall scripts in all three packages",
+        "Standalone offline Windows EXE installers with update/repair and uninstall",
         "PIN-protected controls with management-session authorization",
         "Local webcam processing after setup"
       ],
@@ -1951,7 +1952,7 @@
       </div>
 
       <p class="compat">
-        Windows 10 / 11 x64 · Python 3.12 · PIN-protected controls · Preview build
+        Windows 10 / 11 x64 · Offline EXE installer · PIN-protected controls · v1.3.1
       </p>
 
       <ul class="trust-strip" aria-label="Download and privacy highlights">
@@ -2152,7 +2153,7 @@
               <h3>You step away.<br>Your work stays hidden.</h3>
 
               <p>
-                The face editions hide your workspace when no authorized face is recognized. Eyes-close detection is OFF by default. Enable it from the tray menu if you want sustained eye closure to activate privacy too.
+                The face editions hide your workspace when no authorized face is recognized. Eyes-close detection is OFF by default. Enable it from app Settings or the tray menu if you want sustained eye closure to activate privacy too.
               </p>
 
               <span class="story-tag">Enrolled-face monitoring</span>
@@ -2174,22 +2175,22 @@
  <img class="edition-image" src="assets/edition-phone-camera.svg" width="640" height="400" alt="Phone &amp; Camera Guard feature illustration" loading="lazy" decoding="async">
  <span class="edition-number">Edition 01</span><h3>Phone &amp; Camera Guard</h3><p>Hide your work when a phone is detected, the camera shutter is closed, or the lens is covered. Clear the trigger to restore visibility.</p>
  <ul class="edition-checks"><li>Phone detection</li><li>Shutter, dark feed and lens-cover checks</li><li>PIN-protected Pause and Exit</li><li>No face enrollment or eyes-close rule</li></ul>
- <a class="download" href="downloads/LaptopScreenGuard-01-Phone-Camera-Guard.zip" download><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download Edition 01</span></a>
- <span class="download-note">Free preview · Windows x64 · ZIP package</span></article><article class="card edition-card" id="edition-2">
+ <a class="download" href="https://github.com/imsanjiiv/LaptopScreenGuard/releases/download/v1.3.1/LaptopScreenGuard-Phone-v1.3.1-Setup.exe"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download Edition 01</span></a>
+ <span class="download-note">Free · Windows x64 · Offline Setup EXE</span></article><article class="card edition-card" id="edition-2">
  <img class="edition-image" src="assets/edition-personal-face.svg" width="640" height="400" alt="Personal Face Guard feature illustration" loading="lazy" decoding="async">
  <span class="edition-number">Edition 02</span><h3>Personal Face Guard</h3><p>For your own laptop. Register one person with an automatic guided scan. Your screen hides when your face is no longer recognized. Eyes-close detection is optional and OFF by default.</p>
  <ul class="edition-checks"><li>One registered face</li><li>Optional eyes-close detection · OFF by default</li><li>Automatic horizontal enrollment preview</li><li>Manage once with PIN; replace without re-entering it</li></ul>
- <a class="download" href="downloads/LaptopScreenGuard-02-Personal-Face-Guard.zip" download><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download Edition 02</span></a>
- <span class="download-note">Free preview · Windows x64 · ZIP package</span></article><article class="card edition-card" id="edition-3">
+ <a class="download" href="https://github.com/imsanjiiv/LaptopScreenGuard/releases/download/v1.3.1/LaptopScreenGuard-Personal-v1.3.1-Setup.exe"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download Edition 02</span></a>
+ <span class="download-note">Free · Windows x64 · Offline Setup EXE</span></article><article class="card edition-card" id="edition-3">
  <img class="edition-image" src="assets/edition-multi-user-face.svg" width="640" height="400" alt="Multi-User Face Guard feature illustration" loading="lazy" decoding="async">
  <span class="edition-number">Edition 03</span><h3>Multi-User Face Guard</h3><p>For people you trust. Register one person or up to three more. Any recognized authorized person can restore the screen. Eyes-close detection is optional and OFF by default.</p>
  <ul class="edition-checks"><li>One required face + three optional faces</li><li>Optional eyes-close detection · OFF by default</li><li>Local profile names and photos</li><li>Add/Replace within one PIN-verified session</li></ul>
- <a class="download" href="downloads/LaptopScreenGuard-03-Multi-User-Face-Guard.zip" download><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download Edition 03</span></a>
- <span class="download-note">Free preview · Windows x64 · ZIP package</span></article></div>
- <div class="edition-comparison"><h3>Which edition is right for you?</h3><p class="table-mobile-hint">Swipe sideways to compare all three editions.</p><div class="edition-table-scroll" tabindex="0" role="region" aria-label="Edition comparison table"><table><thead><tr><th scope="col">Feature</th><th scope="col">01 · Phone &amp; Camera</th><th scope="col">02 · Personal Face</th><th scope="col">03 · Multi-User Face</th></tr></thead><tbody><tr><th scope="row">Phone detected</th><td>Yes</td><td>No</td><td>No</td></tr><tr><th scope="row">Shutter / covered or unavailable camera</th><td>Direct feed check</td><td>Face becomes unavailable</td><td>Face becomes unavailable</td></tr><tr><th scope="row">Eyes-close detection</th><td>No</td><td>Optional · default OFF</td><td>Optional · default OFF</td></tr><tr><th scope="row">Registered faces</th><td>Not used</td><td>1</td><td>1–4</td></tr><tr><th scope="row">Automatic guided enrollment</th><td>Not needed</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Install / Update / Uninstall</th><td>Included</td><td>Included</td><td>Included</td></tr></tbody></table></div><p>Face absence hides the screen after about two seconds. Eyes-close detection is OFF by default. Right-click the tray icon → Enable eyes-close detection and verify your app PIN to turn it on. When enabled, eyes must stay continuously closed for 1.5 seconds; reopening resets the timer. The setting is remembered after restart/update. Detection depends on lighting, camera angle and glasses. The app uses a visual overlay, not monitor power-off or Windows locking.</p></div>
- <section class="screen-previews" aria-labelledby="screen-previews-title"><h3 id="screen-previews-title">Your screen is protected.</h3><p>A clear privacy message covers your workspace while the trigger is active. The on-screen footer has no edition number.</p><div class="screen-preview-grid"><figure><img src="assets/privacy-phone-camera.png" width="1280" height="720" alt="Phone &amp; Camera Guard privacy screen" loading="lazy" decoding="async"><figcaption><strong>Phone &amp; Camera Guard</strong><span>Camera view covered or unavailable</span></figcaption></figure><figure><img src="assets/privacy-personal-face.png" width="1280" height="720" alt="Personal Face Guard privacy screen" loading="lazy" decoding="async"><figcaption><strong>Personal Face Guard</strong><span>Waiting for your registered face</span></figcaption></figure><figure><img src="assets/privacy-multi-user-face.png" width="1280" height="720" alt="Multi-User Face Guard privacy screen" loading="lazy" decoding="async"><figcaption><strong>Multi-User Face Guard</strong><span>Waiting for an authorized face</span></figcaption></figure></div><p class="edition-note">Actual offscreen UI renders; detection performance depends on the laptop.</p></section>
+ <a class="download" href="https://github.com/imsanjiiv/LaptopScreenGuard/releases/download/v1.3.1/LaptopScreenGuard-MultiUser-v1.3.1-Setup.exe"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download Edition 03</span></a>
+ <span class="download-note">Free · Windows x64 · Offline Setup EXE</span></article></div>
+ <div class="edition-comparison"><h3>Which edition is right for you?</h3><p class="table-mobile-hint">Swipe sideways to compare all three editions.</p><div class="edition-table-scroll" tabindex="0" role="region" aria-label="Edition comparison table"><table><thead><tr><th scope="col">Feature</th><th scope="col">01 · Phone &amp; Camera</th><th scope="col">02 · Personal Face</th><th scope="col">03 · Multi-User Face</th></tr></thead><tbody><tr><th scope="row">Phone detected</th><td>Yes</td><td>No</td><td>No</td></tr><tr><th scope="row">Shutter / covered or unavailable camera</th><td>Direct feed check</td><td>Face becomes unavailable</td><td>Face becomes unavailable</td></tr><tr><th scope="row">Eyes-close detection</th><td>No</td><td>Optional · default OFF</td><td>Optional · default OFF</td></tr><tr><th scope="row">Registered faces</th><td>Not used</td><td>1</td><td>1–4</td></tr><tr><th scope="row">Automatic guided enrollment</th><td>Not needed</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Install / Update / Uninstall</th><td>Included</td><td>Included</td><td>Included</td></tr></tbody></table></div><p>Face absence hides the screen after about two seconds. Eyes-close detection is OFF by default. Right-click the tray icon → Enable eyes-close detection and verify your app PIN to turn it on. When enabled, eyes must stay continuously closed for 1.5 seconds; reopening resets the timer. The setting is remembered after restart/update. You can also enable it from the app dashboard or Settings. Detection depends on lighting, camera angle and glasses. The app uses a visual overlay, not monitor power-off or Windows locking.</p></div>
+ <section class="screen-previews" aria-labelledby="screen-previews-title"><h3 id="screen-previews-title">A simpler desktop app.</h3><p>Bold, clear controls. Face management stays inside the app; camera tests, shortcut repair and logs are in Settings.</p><div class="screen-preview-grid"><figure><img src="assets/dashboard-phone.webp" width="1220" height="760" alt="Phone &amp; Camera Guard desktop dashboard" loading="lazy" decoding="async"><figcaption><strong>Phone &amp; Camera Guard</strong><span>Clear controls, local processing and Settings in one app.</span></figcaption></figure><figure><img src="assets/dashboard-personal.webp" width="1220" height="760" alt="Personal Face Guard desktop dashboard" loading="lazy" decoding="async"><figcaption><strong>Personal Face Guard</strong><span>Clear controls, local processing and Settings in one app.</span></figcaption></figure><figure><img src="assets/dashboard-multi.webp" width="1220" height="760" alt="Multi-User Face Guard desktop dashboard" loading="lazy" decoding="async"><figcaption><strong>Multi-User Face Guard</strong><span>Clear controls, local processing and Settings in one app.</span></figcaption></figure></div><p class="edition-note">Desktop interface examples. Profile names and camera status are demonstration data. <a href="https://github.com/imsanjiiv/LaptopScreenGuard/releases/download/v1.3.1/SHA256SUMS.txt">Verify downloads with SHA-256</a>.</p></section>
  <div class="shortcut" style="align-items:flex-start"><div><strong>Privacy controls. Protected by your PIN.</strong><br><small>Pause and Exit require your app PIN. Manage Faces asks once per open window; Add/Replace do not ask again. Remove asks once.</small></div><a class="link" href="#pin-controls">How PIN protection works</a></div>
- <p class="subnote">Windows 10/11 Intel/AMD x64. Internet for first setup; Python is installed automatically when needed. Multiple editions can be installed, with one monitoring at a time. Test detection and input recovery on your laptop.</p>
+ <p class="subnote">Windows 10/11 Intel/AMD x64. Runtime, libraries and models are bundled in each offline EXE installer. Install one edition at a time; uninstall it before choosing another. Test detection and input recovery on your laptop.</p>
  </div></section>
 
     <section class="wrap use-cases" id="use-cases" aria-labelledby="use-cases-title">
@@ -2210,9 +2211,9 @@
             <li><i class="fa-solid fa-laptop" aria-hidden="true"></i> <div><strong>Local processing</strong><p>Webcam frames are processed on your laptop after setup. The face editions save small profile photos locally; the phone edition does not save webcam photos.</p></div></li>
             <li><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <div><strong>Face data stays local</strong><p>Both face editions store names, small profile photos, face embeddings and a salted PIN hash locally. These files are not uploaded by the app.</p></div></li>
             <li><i class="fa-solid fa-lock" aria-hidden="true"></i> <div><strong>PIN-protected controls</strong><p>Pause and Exit require your app PIN. Resume does not require a PIN.</p></div></li>
-            <li><i class="fa-solid fa-wifi" aria-hidden="true"></i> <div><strong>Offline monitoring</strong><p>Internet is needed to download dependencies and models during installation, not for normal monitoring after setup.</p></div></li>
+            <li><i class="fa-solid fa-wifi" aria-hidden="true"></i> <div><strong>Offline monitoring</strong><p>Download the Setup EXE once. Runtime libraries and models are included; installation and normal monitoring work offline.</p></div></li>
           </ul>
-          <aside class="privacy-note"><strong>Good to know:</strong> This preview adds a visual privacy overlay, not a Windows security boundary. It cannot prevent all photography, screenshots or recording. Face matching can be fooled; use Windows + L to secure your session.</aside>
+          <aside class="privacy-note"><strong>Good to know:</strong> This app adds a visual privacy overlay, not a Windows security boundary. It cannot prevent all photography, screenshots or recording. Face matching can be fooled; use Windows + L to secure your session.</aside>
         </div>
       </div>
     </section>
@@ -2240,11 +2241,11 @@
 
       <div class="requirements" aria-labelledby="requirements-title"><h3 id="requirements-title">Before you install</h3><div class="requirements-grid">
  <div><i class="fa-solid fa-desktop" aria-hidden="true"></i><strong>Windows 10 or 11</strong><span>Intel/AMD x64 account</span></div>
- <div><i class="fa-solid fa-code" aria-hidden="true"></i><strong>Automatic Python setup</strong><span>Installs Python 3.12 x64 if needed</span></div>
+ <div><i class="fa-solid fa-code" aria-hidden="true"></i><strong>Self-contained app</strong><span>Private runtime and dependencies included</span></div>
  <div><i class="fa-solid fa-camera" aria-hidden="true"></i><strong>Working webcam</strong><span>Allow camera access and close apps that compete for the webcam</span></div>
- <div><i class="fa-solid fa-globe" aria-hidden="true"></i><strong>First-install internet</strong><span>Downloads libraries and models; monitoring works locally afterward</span></div></div>
- <p>Phone &amp; Camera Guard downloads CPU PyTorch, so first setup is larger and can take longer. Keep the installer open until it finishes.</p></div>
- <div class="steps"><div><span class="step-label">Download</span><h3>Choose and extract.</h3><p>Download your edition ZIP and extract the entire folder. Keep <strong>Install.cmd</strong>, <strong>Update.cmd</strong>, <strong>Uninstall.cmd</strong>, <strong>README.txt</strong> and <strong>app/</strong> together.</p></div><div><span class="step-label">Install</span><h3>One double-click.</h3><p>Run <strong>Install.cmd</strong>. It checks Python, installs requirements, creates a desktop shortcut and starts the app. Running it again starts your installed edition.</p></div><div><span class="step-label">Personalize</span><h3>Set your PIN.</h3><p>Choose a six-digit-or-longer app PIN. Face editions also guide you through an automatic face scan. No Capture click is needed.</p></div></div>
+ <div><i class="fa-solid fa-globe" aria-hidden="true"></i><strong>Offline installation</strong><span>Download once; install and monitor without internet</span></div></div>
+ <p>Setup displays installation progress, verifies its bundled components and adds the app to Windows Installed Apps. Keep it open until verification completes.</p></div>
+ <div class="steps"><div><span class="step-label">Download</span><h3>Choose your app.</h3><p>Download the Setup EXE for Phone &amp; Camera, Personal Face or Multi-User Face Guard. Install one edition at a time.</p></div><div><span class="step-label">Install</span><h3>Run Setup.</h3><p>Follow the installation progress. Runtime libraries and models are bundled. Open the app from your Desktop or Start Menu shortcut.</p></div><div><span class="step-label">Personalize</span><h3>Set your PIN.</h3><p>Choose a PIN of at least six digits. Face editions guide you through an automatic face scan inside the app. Eyes-close detection is optional and OFF by default.</p></div></div>
 
       <div class="shortcut">
         <div>
@@ -2266,9 +2267,9 @@
       <div class="shortcut" id="desktop-shortcut" style="align-items:flex-start;">
         <div>
           <strong>Closed the app? Start it from your Desktop.</strong><br>
-          <small>Every edition creates a branded LaptopScreenGuard Desktop shortcut during installation. Double-click it whenever
+          <small>Choose the Desktop shortcut during installation; Setup also creates a Start Menu entry. Double-click it whenever
           you want to launch the app again no sign-out required.</small>
-          <small>No separate shortcut download is needed. If monitoring is only paused, use the tray control or Ctrl + Shift + F12 to resume.</small>
+          <small>Deleted a shortcut? Recreate it in Settings. If monitoring is paused, use Resume or Ctrl + Shift + F12.</small>
         </div>
         <span class="download-note">Included with every edition</span>
       </div>
@@ -2329,19 +2330,19 @@
       <div class="faq">
         <h2 id="faq-title">Good to know.</h2>
 <details><summary>Can I register another trusted person?</summary><p>Multi-User Face Guard supports one required face and three optional faces. Any recognized authorized person can restore visibility. If eyes-close detection is enabled, an authorized open-eyed person keeps the view visible. Personal Face Guard supports one person; use Replace to change that face.</p></details>
-<details><summary>Which editions detect closed eyes?</summary><p>Personal Face Guard and Multi-User Face Guard offer optional eyes-close detection, OFF by default. Enable it from the tray menu using your app PIN. Eyes must remain continuously closed for 1.5 seconds to activate the overlay; reopening resets the timer. Face recognition stays ON regardless of this option. Phone &amp; Camera Guard has no eye-detection rule.</p></details>
+<details><summary>Which editions detect closed eyes?</summary><p>Personal Face Guard and Multi-User Face Guard offer optional eyes-close detection, OFF by default. Enable it from app Settings or the tray menu using your app PIN. Eyes must remain continuously closed for 1.5 seconds to activate the overlay; reopening resets the timer. Face recognition stays ON regardless of this option. Phone &amp; Camera Guard has no eye-detection rule.</p></details>
 <details><summary>How do I enroll or replace a face?</summary><p>Use Manage Authorised Faces from the tray and enter your app PIN once. Choose Add Face (Multi-User) or Replace, enter the name, and follow the automatic pose scan. The camera is on the left and details are on the right. No manual Capture click is needed.</p></details>
 <details id="pin-controls"><summary>Which actions require my PIN?</summary><p>Pause, Exit, opening Manage Faces and uninstalling require the app PIN. Manage Faces stays authorized until you close it; Add/Replace do not repeat the PIN prompt. Removing a profile asks for the PIN once. Resume does not require a PIN.</p></details>
-<details><summary>Can multiple editions be installed?</summary><p>Yes. Each has its own folder, PIN, data and desktop shortcut. Only one edition monitors the webcam at a time. Opening another offers a PIN-protected handoff. If handoff is unavailable, exit the current app from its tray menu first.</p></details>
-<details><summary>Can I reopen the app without signing out?</summary><p>Yes. Use the desktop shortcut or Install.cmd. If the edition is already active, it tells you to use its tray menu. If only paused, use Resume or Ctrl + Shift + F12.</p></details>
-<details><summary>How do I update or uninstall?</summary><p>Download and extract the newer ZIP, then run Update.cmd. It preserves PIN/faces and makes a local backup. Uninstall.cmd removes only that edition and asks whether to keep or delete saved data. Shared Python and other editions are kept.</p></details>
+<details><summary>Can I install a different edition?</summary><p>Yes. Uninstall the current edition through Windows Settings &gt; Apps, then install your chosen edition. Setup detects other editions and asks you to remove them first. Each edition keeps its own PIN and local data.</p></details>
+<details><summary>Can I reopen the app without signing out?</summary><p>Yes. Use the Desktop or Start Menu shortcut. If already running, this opens its dashboard. Recreate a deleted shortcut from Settings.</p></details>
+<details><summary>How do I update or uninstall?</summary><p>Run the newer Setup EXE for the same edition to update/repair it while keeping local PIN, faces and preferences. Uninstall through Windows Settings &gt; Apps and choose whether to keep or delete saved data.</p></details>
 <details><summary>Does it work offline, and are photos uploaded?</summary><p>After initial library/model downloads, monitoring runs locally. Both face editions keep names, small profile photos, embeddings and a salted PIN hash in a local file. The phone edition does not save camera photos. Do not share your enrollment or PIN files.</p></details>
 <details><summary>What happens when I close the shutter?</summary><p>Phone &amp; Camera Guard checks for a dark, uniform, missing or covered camera feed. In the face editions, an unusable camera means the authorized face cannot be recognized and triggers the normal absence rule.</p></details>
 <details><summary>Will it start automatically?</summary><p>Only the last selected new edition is configured to start for that Windows account. Sign out and back in to test it. Each Windows account has separate setup and data.</p></details>
-<details><summary>What happens after an incorrect PIN?</summary><p>An incorrect or canceled PIN does not authorize the action. Five incorrect control-PIN attempts cause a 30-second retry delay. A saved PIN cannot be viewed or reset through this preview interface.</p></details>
+<details><summary>What happens after an incorrect PIN?</summary><p>An incorrect or canceled PIN does not authorize the action. Five incorrect control-PIN attempts cause a 30-second retry delay. A saved PIN cannot be viewed or reset through the app interface.</p></details>
 <details><summary>Does this secure my Windows account?</summary><p>This is a visual privacy overlay. It does not replace Windows locking, prevent all photography, or block screenshots and recording. Webcam face matching is not hardware-backed Windows Hello. Use Windows + L when leaving your laptop.</p></details>
 <details><summary>How do I recover if the screen is hidden?</summary><p>Use Ctrl + Shift + F12 and enter your app PIN to pause. Ctrl + Alt + Delete remains available for Windows recovery. Open the camera shutter and look at the webcam if using a face edition.</p></details>
-<details><summary>What should I test before relying on it?</summary><p>This is a preview build. Test installation, face/eye or phone detection, PIN controls, input recovery, edition switching, Windows sign-in startup, update and uninstall on your laptop. Lighting, glasses, partial covers and CPU usage can affect your experience.</p></details>
+<details><summary>What should I test before relying on it?</summary><p>Test installation, face/eye or phone detection, PIN controls, input recovery, Windows sign-in startup, update and uninstall on your laptop. Lighting, glasses, partial covers and CPU usage can affect your experience.</p></details>
       </div>
     </section>
 
