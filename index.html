@@ -363,13 +363,6 @@
       text-transform: uppercase;
     }
 
-    .hero h1 {
-      margin: 20px 0 24px;
-      font-size: clamp(46px, 6.2vw, 88px);
-      font-weight: 700;
-      letter-spacing: -0.065em;
-      line-height: 1.04;
-    }
 
     .hero h1 .soft {
       color: #777a80;
@@ -1437,9 +1430,6 @@
         padding: 52px 16px 0;
       }
 
-      .hero h1 {
-        font-size: clamp(36px, 10vw, 49px);
-      }
 
       .hero p {
         font-size: 17px;
@@ -1759,7 +1749,6 @@
     }
     @media (max-width:680px) {
       .hero { padding:38px 16px 0; }
-      .hero h1 { font-size:clamp(32px,8.7vw,52px); line-height:1.08; margin:16px 0 20px; }
       .hero p { font-size:16px; line-height:1.65; }
       .hero .compat { font-size:12px; line-height:1.65; }
       .hero .actions { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; max-width:420px; margin-inline:auto; }
@@ -1843,7 +1832,6 @@
     }
     /* Slightly more compact typography on phones and small displays */
     @media (max-width:680px) {
-      .hero h1 { font-size:clamp(30px,8vw,47px); }
       .hero p { font-size:15px; }
       h2 { font-size:clamp(27px,7.2vw,39px); }
       .section-head p,.story-panel p,.card p,.edition-checks,.use-card p,.privacy-wrap p,.steps p,.faq details p { font-size:14px; }
@@ -1917,7 +1905,6 @@
       .footer-bottom {flex-direction:column;align-items:center;text-align:center;gap:6px;}
     }
 
-    .hero h1 .hero-privacy {color:var(--orange-dark);}
 
     /* A native CSS cursor, restricted to precise desktop pointers. */
     @media(hover:hover) and (pointer:fine) {
@@ -1950,7 +1937,6 @@
     .page-scroll-button:focus-visible {outline:3px solid var(--navy);outline-offset:3px;}
     @media (max-width:680px) {
       body {font-size:14px;}
-      .hero h1 {font-size:clamp(26px, 7.2vw, 38px);}
       main h2, .creator h2 {font-size:clamp(23px, 6vw, 32px);}
       main h3, .story-panel h3, .card h3, .steps h3,
       .requirements h3, .edition-comparison h3, .use-card h3,
@@ -1968,7 +1954,6 @@
       .nav {height:56px;}
       .brand img {width:26px;height:26px;}
       .hero {padding-top:26px;}
-      .hero h1 {margin-block:12px;}
       .hero p {margin-bottom:14px;}
       .hero .actions .pill, #downloads .edition-card .download {min-height:44px;padding:8px 12px;}
       .trust-strip {gap:6px;}
@@ -2041,6 +2026,9 @@
     .hero #hero-title {
       margin: 20px auto 24px;
       max-width: 1100px;
+      font-size: clamp(46px, 6.2vw, 88px);
+      font-weight: 700;
+      letter-spacing: -0.065em;
       line-height: 1.08;
     }
     .hero #hero-title .hero-main-line {
@@ -2059,7 +2047,7 @@
       color: var(--orange-dark);
     }
     @media (max-width: 680px) {
-      .hero #hero-title { margin: 16px auto 20px; }
+      .hero #hero-title { margin: 16px auto 20px; font-size: clamp(26px, 7.2vw, 38px); }
       .hero #hero-title .hero-main-line { font-size: clamp(23px, 5.9vw, 40px); }
       .hero #hero-title .hero-privacy { font-size: clamp(38px, 9.5vw, 64px); }
     }
