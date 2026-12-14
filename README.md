@@ -29,10 +29,6 @@ Automatically hide your workspace when your selected privacy trigger is detected
 
 ---
 
-## Security and trust
-
-[Trust Center](https://laptopscreenguard.vercel.app/security.html) · [Privacy Policy](https://laptopscreenguard.vercel.app/privacy-policy.html) · [Verify SHA-256](https://laptopscreenguard.vercel.app/verify-download.html) · [Security reporting](SECURITY.md) · [Support](https://laptopscreenguard.vercel.app/support.html)
-
 ## Your privacy, with clear controls
 
 LaptopScreenGuard automatically covers your workspace while your chosen webcam trigger is active. Choose one of three **standalone Windows apps**, with a clean white/orange dashboard, bold headings and sidebar icons.

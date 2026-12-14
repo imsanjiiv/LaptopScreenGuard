@@ -4,8 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <script defer src="/assets/analytics-consent.js"></script>
-  <style>#analytics-choice[hidden]{display:none!important}#analytics-choice{position:fixed;bottom:16px;left:16px;right:16px;max-width:650px;z-index:9999;background:white;color:#092647;border:1px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 6px 30px #0002;font-size:14px}#analytics-choice button{padding:10px 16px;margin:8px 8px 0 0;border:1px solid #092647;border-radius:8px;background:white;color:#092647;cursor:pointer;font:inherit}#analytics-settings{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}</style>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrszqgs1o1");
+  </script>
 
   <title>Free Screen Privacy App for Windows | LaptopScreenGuard</title>
 
@@ -2364,7 +2369,7 @@
         <div class="privacy-details">
           <ul>
             <li><i class="fa-solid fa-laptop" aria-hidden="true"></i> <div><strong>Local processing</strong><p>Webcam frames are processed on your laptop after setup. The face editions save small profile photos locally; the phone edition does not save webcam photos.</p></div></li>
-            <li><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <div><strong>Face data stays local</strong><p>Both face editions store names, small profile photos, face embeddings and a salted PIN hash locally. These files are not uploaded by the app. Face templates and thumbnails are not encrypted by the current app.</p></div></li>
+            <li><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <div><strong>Face data stays local</strong><p>Both face editions store names, small profile photos, face embeddings and a salted PIN hash locally. These files are not uploaded by the app.</p></div></li>
             <li><i class="fa-solid fa-lock" aria-hidden="true"></i> <div><strong>PIN-protected controls</strong><p>Pause and Exit require your app PIN. Resume does not require a PIN.</p></div></li>
             <li><i class="fa-solid fa-wifi" aria-hidden="true"></i> <div><strong>Offline monitoring</strong><p>Download the Setup EXE once. Runtime libraries and models are included; installation and normal monitoring work offline.</p></div></li>
           </ul>
@@ -2373,7 +2378,6 @@
       </div>
     </section>
 
-    <section class="wrap" id="trust" aria-labelledby="trust-title"><div class="section-head"><h2 id="trust-title">Security &amp;<br><span>Trust Center.</span></h2><p>Know what you install. Verify your download and understand the limits.</p></div><div class="steps"><div><span class="step-label">Transparency</span><h3>Public source.</h3><p>Inspect the code and build workflows on GitHub.</p><a class="link" href="https://github.com/imsanjiiv/LaptopScreenGuard">View source</a></div><div><span class="step-label">Integrity</span><h3>Verify downloads.</h3><p>Compare SHA-256 hashes of the official release installers. Current installers are unsigned.</p><a class="link" href="/verify-download.html">Verification guide</a></div><div><span class="step-label">Privacy</span><h3>Know the limits.</h3><p>Local processing, PIN-protected controls and clear biometric storage disclosures.</p><a class="link" href="/security.html">Security details</a></div></div></section>
     <section
       class="wrap"
       id="setup"
@@ -2535,15 +2539,6 @@
           <a href="https://laptopscreenguard.vercel.app/">Website</a>
           <a href="https://github.com/imsanjiiv/LaptopScreenGuard" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/imsanjiiv/LaptopScreenGuard#readme" target="_blank" rel="noopener noreferrer">Setup guide</a>
-        <a href="/security.html">Trust Center</a>
-<a href="/privacy-policy.html">Privacy</a>
-<a href="/verify-download.html">Verify downloads</a>
-<a href="/support.html">Support</a>
-<a href="/changelog.html">Release history</a>
-<a href="/terms.html">Terms</a>
-<a href="/faq.html">FAQ</a>
-<a href="/contact.html">Contact</a>
-<button id="analytics-settings" type="button">Privacy settings</button>
         </nav>
       </div>
       <div class="footer-bottom">
@@ -2757,7 +2752,6 @@
       updateButton();
     })();
   </script>
-<aside id="analytics-choice" aria-label="Optional website analytics" hidden><strong>Your privacy choices</strong><p>Allow optional Microsoft Clarity analytics, including session recordings and interaction data? The website works without analytics. <a href="/privacy-policy.html">Privacy policy</a></p><button id="analytics-deny" type="button">Reject analytics</button><button id="analytics-allow" type="button">Allow analytics</button></aside>
 </body>
 </html>
 
