@@ -2036,6 +2036,34 @@
       .faq summary {padding-inline:12px;}
       .faq details p {padding:0 12px 12px;}
     }
+  
+    /* Compact two-line hero typography; all other sections unchanged. */
+    .hero #hero-title {
+      margin: 20px auto 24px;
+      max-width: 1100px;
+      line-height: 1.08;
+    }
+    .hero #hero-title .hero-main-line {
+      display: block;
+      font-size: clamp(26px, 5.1vw, 74px);
+      font-weight: 600;
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+    }
+    .hero #hero-title .hero-privacy {
+      display: block;
+      margin-top: 6px;
+      font-size: clamp(42px, 8vw, 112px);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      color: var(--orange-dark);
+    }
+    @media (max-width: 680px) {
+      .hero #hero-title { margin: 16px auto 20px; }
+      .hero #hero-title .hero-main-line { font-size: clamp(23px, 5.9vw, 40px); }
+      .hero #hero-title .hero-privacy { font-size: clamp(38px, 9.5vw, 64px); }
+    }
+
   </style>
 </head>
 
@@ -2096,8 +2124,7 @@
         <span class="sr-only">
           LaptopScreenGuard — Free Laptop Screen Privacy Software for Windows.
         </span>
-        Your screen.<br>
-        Your space.<br>
+        <span class="hero-main-line">Your screen. Your space.</span>
         <span class="hero-privacy">Your privacy.</span>
       </h1>
 
